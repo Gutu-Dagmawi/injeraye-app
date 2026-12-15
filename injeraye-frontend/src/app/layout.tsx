@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { LanguageProvider } from "@/shared/i18n";
 import { requestLanguage } from "./language";
 import { appMessages } from "./messages";
+import "./fonts.css";
 import "./tokens.css";
 import "./globals.css";
 

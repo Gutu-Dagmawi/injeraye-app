@@ -1,0 +1,89 @@
+import type { ReactElement } from "react";
+import { cx } from "@/ui/classNames";
+import styles from "./icon.module.css";
+
+/**
+ * The icons a screen may use: a thin stroke in the colour of the words beside them. Drawn on a 24 by 24 grid; a new
+ * icon arrives with the design proposal that needs it.
+ */
+const SHAPES = {
+  alert: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5v5.5M12 16.2v.3" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
+      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+    </>
+  ),
+  check: <path d="M4.5 12.5l4.5 4.5 10.5-11" />,
+  "chevron-left": <path d="M14.5 5.5L8 12l6.5 6.5" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+    </>
+  ),
+  phone: <path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16l4 4" />
+    </>
+  ),
+  sort: <path d="M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3" />,
+} satisfies Record<string, ReactElement>;
+
+export type IconName = keyof typeof SHAPES;
+
+export interface IconProps {
+  readonly name: IconName;
+  readonly size?: "regular" | "small";
+  /** A heavier stroke, for a tick or a warning that carries the meaning beside small words. */
+  readonly strong?: boolean;
+  /**
+   * Words for an icon that stands alone, read by a screen reader. Leave it out when words sit beside the icon: the
+   * icon is then hidden, so the words are not read twice.
+   */
+  readonly label?: string;
+}
+
+export function Icon({ name, size = "regular", strong = false, label }: IconProps) {
+  const naming = label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": label };
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strong ? 2.2 : 1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cx(styles.icon, size === "small" && styles.small)}
+      {...naming}
+    >
+      {SHAPES[name]}
+    </svg>
+  );
+}

@@ -71,6 +71,16 @@ is forwarded to the backend (`INJERAYE_API_ORIGIN`, default `http://localhost:80
   `src/app/tokens.css`. The proposal comes before the plan, and the plan before the code.
 - **Every colour is a token.** A raw colour (hex, `rgb()`, `hsl()` and the like) anywhere but `tokens.css` fails
   `rawColours.test.ts`. A new token arrives only through an accepted proposal.
-- The tokens are placeholders until the design direction is chosen (gate 3 of the initiation plan).
+- **The direction is Jacaranda** (`docs/design.md`): the main action is ink, violet marks only what is current,
+  selected or focused, and a state is said in colour, a sign and words. `designTokens.test.ts` proves every pair of
+  words and ground passes WCAG AA, and refuses a `var(--name)` that `tokens.css` does not declare.
+- **Build screens from `src/ui`:** `controls` (Button, TextField, ChoiceGroup, Segmented, TextLink), `content`
+  (Status, Badge, Notice, Monogram, Steps, Surface) and `icon`. Join class names with `cx` from `@/ui/classNames`:
+  a CSS module's class is `string | undefined` under our compiler settings. `pnpm dev`, then `/design`, shows them
+  all; it answers 404 in production.
+- A prop that takes a keyword, not words (`variant`, `size`, `icon`, `tone`), is listed in `noHardcodedText.test.ts`;
+  any other string given to a prop counts as text.
+- **Fonts** are self-hosted in `src/app/fonts/` and declared in `src/app/fonts.css`: Instrument Sans (Latin, 30 KB)
+  and Noto Sans Ethiopic (Ethiopic, 194 KB, fetched only when Ethiopic is on the page). No font from another site.
 - Usable from 360px, mobile first; 44px touch targets; never disable zoom or a focus outline; every control is
   reachable and named. Public pages stay small: they load on 3G.

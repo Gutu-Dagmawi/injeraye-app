@@ -263,7 +263,8 @@ sequenceDiagram
   import that goes the wrong way.
 - **Design first.** Every UI change is first proposed on a design canvas, drawn from the current tokens, and built only
   after it is chosen. Colours, sizes and spacing come only from tokens; a test refuses a raw colour. Components are
-  built on React Aria Components, which are unstyled and accessible, and styled with our own tokens.
+  built on React Aria Components, which are unstyled and accessible, and styled with our own tokens. The direction,
+  the tokens and the components are in [design.md](design.md).
 
 ## 12. Two languages
 
@@ -278,8 +279,10 @@ sequenceDiagram
 - **Dates and times.** Dates show in the Ethiopian or the Gregorian calendar, as the person chooses (NF-05). An interview
   notice shows the time on the Ethiopian clock beside the international one: 9:00 is **ጠዋት 3:00** on the Ethiopian
   clock, and showing both stops anyone arriving six hours late.
-- **Fonts.** Phones use the Ethiopic fonts Android already has, so no font is downloaded on 3G. Ethiopic text needs a
-  line height of at least 1.5. Printed papers embed Noto Sans Ethiopic through `trivium-document`.
+- **Fonts.** Screens use Instrument Sans for Latin and Noto Sans Ethiopic for Ethiopic, served from our own host. The
+  Ethiopic file (194 KB) is fetched only for a page with Ethiopic on it, and text shows at once in the phone's own font
+  until it arrives, so it never holds up the first view on 3G ([design.md](design.md)). Ethiopic text needs a line
+  height of at least 1.5. Printed papers embed Noto Sans Ethiopic through `trivium-document`.
 - **Amharic SMS cost more.** An SMS in Amharic uses Unicode, which fits 70 characters per message instead of 160. A
   test checks that each SMS template fits one message in both languages. (Planned with `messaging`.)
 - **The language comes from Telegram or the browser,** and a person can switch it at any time.

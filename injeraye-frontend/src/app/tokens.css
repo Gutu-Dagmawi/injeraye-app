@@ -1,34 +1,101 @@
 /*
- * The design tokens: every colour, space and type setting a screen may use. PLACEHOLDERS until the design
- * direction is chosen (gate 3 of the initiation plan); the chosen direction replaces these values and adds what
- * it needs. A screen uses these and nothing else: a raw colour anywhere outside this file fails rawColours.test.ts,
- * and a new token arrives only through an accepted /propose-design proposal.
+ * The design tokens of direction D, Jacaranda, chosen by the owner on 15 December 2026 (docs/design.md): calm
+ * precision. White, ink and one soft violet; type and spacing do the work.
+ *
+ * A screen uses these and nothing else. A raw colour anywhere outside this file fails rawColours.test.ts, a name
+ * that is not declared here fails designTokens.test.ts, and every pair of text and ground below is proven there to
+ * pass WCAG AA. A new token arrives only through an accepted /propose-design proposal.
  */
 :root {
-  /* Colour: a few neutrals and one accent, nothing more until the design is chosen. */
+  /* Colour. The ratios are against the surface (white) unless said otherwise. */
   --colour-surface: #ffffff;
-  --colour-text: #1c1c1c;
-  --colour-text-muted: #595959;
-  --colour-line: #d6d6d6;
-  --colour-accent: #1f5f8b;
+  --colour-ground: #f6f4fa; /* paper: the page behind surfaces, quiet fills, the office navigation */
+  --colour-text: #1b1724; /* ink: 17.6:1 */
+  --colour-text-muted: #5e5a6b; /* 6.7:1; 6.1:1 on the ground */
+  --colour-line: #e7e4ee; /* dividers and the edge of a surface */
+  --colour-line-strong: #dcd8e6; /* the resting edge of a choice or a quiet button, which its words already name */
+  --colour-field: #8e88a0; /* the edge of a form control or radio ring: 3.4:1, over the 3:1 a control needs */
+  --colour-action: #1b1724; /* the main action is ink, never violet */
+  --colour-on-action: #ffffff;
+  --colour-accent: #5b3fd1; /* violet marks what is current, selected or focused: 6.8:1 */
+  --colour-accent-text: #4a30b8; /* links, and words on the accent's tints: 7.2:1 on the tint */
+  --colour-accent-tint: #ece6fd; /* bloom: the focus halo, monograms, a counter */
+  --colour-accent-wash: #f5f2fd; /* a selected row or choice */
+  --colour-ok: #1d7a4c; /* 5.3:1 */
+  --colour-warn: #8a5300; /* 6.3:1 */
+  --colour-warn-tint: #fbf0dc;
+  --colour-danger: #b42318; /* 6.6:1 */
+  --colour-watermark: rgb(74 48 184 / 4.5%); /* the shortlist's watermark: present, never in the way */
+
+  /* Elevation: an edge first, then a soft shadow the colour of ink. */
+  --shadow-edge: 0 0 0 1px var(--colour-line);
+  --shadow-lifted: 0 0 0 1px var(--colour-line), 0 1px 2px rgb(27 23 36 / 8%);
+  --shadow-raised: 0 0 0 1px var(--colour-line), 0 1px 2px rgb(27 23 36 / 4%), 0 12px 32px -12px rgb(27 23 36 / 10%);
+  --shadow-above: 0 -1px 0 var(--colour-line); /* a bar fixed at the bottom of a phone screen */
+
+  /* Focus is never hidden: a violet outline, and for a field a violet edge with a bloom halo. */
+  --focus-outline: 2px solid var(--colour-accent);
+  --focus-offset: 2px;
+  --focus-halo: 0 0 0 4px var(--colour-accent-tint);
+
+  /*
+   * Type: Instrument Sans for Latin letters and numbers, Noto Sans Ethiopic for Ethiopic. Both are served from our
+   * own host (fonts.css), so no request leaves for another site. A browser takes each letter from the first family
+   * that has it; until the fonts arrive, the system's own fonts stand in.
+   */
+  --font-body: "Instrument Sans", "Noto Sans Ethiopic", system-ui, -apple-system, "Segoe UI", Roboto, Ebrima, Nyala, Kefa, sans-serif;
+  --font-size-caption: 0.8125rem; /* 13px: dates, codes, who did what */
+  --font-size-small: 0.875rem; /* 14px: the office's body text, tables */
+  --font-size-label: 0.9375rem; /* 15px: labels, the employer's body text */
+  --font-size-body: 1rem; /* 16px: the phone's body text */
+  --font-size-input: 1.0625rem; /* 17px: what a person types; never below 16px, or a phone zooms in */
+  --font-size-title-3: 1.25rem; /* 20px */
+  --font-size-title-2: 1.5rem; /* 24px */
+  --font-size-title-1: 1.75rem; /* 28px */
+  --font-size-display: 2.25rem; /* 36px: an employer's page title */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+  --tracking-title: -0.01em;
+  --tracking-display: -0.025em;
+  /* Ethiopic needs room: never below 1.5 for body text, 1.35 for headings. */
+  --line-height-body: 1.55;
+  --line-height-title: 1.35;
 
   /* Space, on a 4px step. */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
+  --space-7: 1.75rem;
   --space-8: 2rem;
+  --space-12: 3rem;
 
-  /*
-   * Type: the phone's own fonts, so nothing is downloaded on 3G. Latin first; a browser takes each Ethiopic letter
-   * from the first Ethiopic font it has: Noto Sans Ethiopic on Android, Nyala on Windows, Abyssinica SIL or Kefa
-   * elsewhere.
-   */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Ethiopic", Nyala, "Abyssinica SIL", Kefa, sans-serif;
-  --font-size-body: 1rem;
-  --font-size-title: 1.5rem;
-  /* Ethiopic needs room: never below 1.5 for body text, 1.35 for headings. */
-  --line-height-body: 1.5;
-  --line-height-title: 1.35;
+  /* Shape: rounder as a thing gets larger. */
+  --radius-inner: 8px; /* a segment inside a group */
+  --radius-small: 10px; /* a navigation item, a quiet button */
+  --radius-control: 12px; /* fields, buttons, choices */
+  --radius-large: 14px; /* the phone's main button, a summary card, a table's frame */
+  --radius-panel: 18px; /* a raised surface such as the shortlist */
+  --radius-round: 999px;
+
+  /* Size. Nothing a person presses is smaller than 44px. */
+  --size-target: 2.75rem; /* 44px */
+  --size-control: 3rem; /* 48px: buttons and fields on a desktop */
+  --size-control-large: 3.375rem; /* 54px: fields, choices and the main button on a phone */
+  --size-icon: 1.125rem; /* 18px */
+  --size-icon-small: 1rem; /* 16px */
+  --size-monogram: 3rem; /* 48px */
+  --size-border: 1px;
+  --size-border-strong: 1.5px; /* a selected choice, a focused field, an error */
+  --size-progress: 4px;
+  --width-phone: 22.5rem; /* 360px: the phone every public screen is drawn for first */
+  --width-page: 76rem; /* 1216px: the widest a page's content runs */
+  --width-reading: 40rem; /* a paragraph stays under about 80 letters a line */
+
+  /* States the canvas did not draw, made from what it did: a pressed or hovered action fades a little. */
+  --opacity-hover: 0.9;
+  --opacity-disabled: 0.45;
 }

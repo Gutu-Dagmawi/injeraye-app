@@ -1,0 +1,303 @@
+/* The controls of direction Jacaranda. Every value is a token; states come from React Aria's data attributes. */
+
+/* ------------------------------------------------------------------ button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding: 0 var(--space-5);
+  border: var(--size-border) solid transparent;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-title);
+  text-align: center;
+  cursor: pointer;
+}
+
+.button[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.button[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+.primary {
+  background: var(--colour-action);
+  color: var(--colour-on-action);
+}
+
+.primary[data-hovered],
+.primary[data-pressed] {
+  opacity: var(--opacity-hover);
+}
+
+.secondary {
+  border-color: var(--colour-line-strong);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+}
+
+.secondary[data-hovered],
+.secondary[data-pressed] {
+  border-color: var(--colour-field);
+}
+
+.quiet {
+  min-height: var(--size-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--colour-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.quiet[data-hovered],
+.quiet[data-pressed] {
+  background: var(--colour-ground);
+  color: var(--colour-text);
+}
+
+.large {
+  min-height: var(--size-control-large);
+  border-radius: var(--radius-large);
+  font-size: var(--font-size-input);
+}
+
+.wide {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ text field */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-body);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--size-control);
+  padding: 0 var(--space-4);
+  border: var(--size-border) solid var(--colour-field);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  font: inherit;
+  font-size: var(--font-size-input);
+}
+
+.area {
+  padding: var(--space-3) var(--space-4);
+  line-height: var(--line-height-body);
+  resize: vertical;
+}
+
+.inputLarge {
+  min-height: var(--size-control-large);
+}
+
+.input[data-hovered] {
+  border-color: var(--colour-text-muted);
+}
+
+/* A focused field shows a violet edge and a bloom halo in place of the outline: still plain to see. */
+.input[data-focused] {
+  outline: none;
+  border-color: var(--colour-accent);
+  box-shadow: var(--focus-halo);
+}
+
+.input[data-invalid] {
+  border-color: var(--colour-danger);
+}
+
+.input[data-disabled] {
+  opacity: var(--opacity-disabled);
+}
+
+.description {
+  font-size: var(--font-size-small);
+  color: var(--colour-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--colour-danger);
+}
+
+/* The sign sits on the first line when the words wrap. */
+.error svg {
+  margin-top: calc((var(--line-height-body) * 1em - var(--size-icon-small)) / 2);
+}
+
+/* ------------------------------------------------------------------ choice group */
+.choiceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.twoColumns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.choiceField {
+  display: flex;
+  min-width: 0;
+}
+
+.choice {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-3);
+  border: var(--size-border-strong) solid var(--colour-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-title);
+  cursor: pointer;
+}
+
+.choiceLarge {
+  min-height: var(--size-control-large);
+}
+
+.ring {
+  flex-shrink: 0;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: var(--size-border-strong) solid var(--colour-field);
+  border-radius: var(--radius-round);
+  background: var(--colour-surface);
+}
+
+.choice[data-hovered] {
+  border-color: var(--colour-field);
+}
+
+.choice[data-selected] {
+  border-color: var(--colour-accent);
+  background: var(--colour-accent-wash);
+  font-weight: var(--font-weight-strong);
+}
+
+.choice[data-selected] .ring {
+  border: calc(var(--space-1) + var(--size-border-strong)) solid var(--colour-accent);
+}
+
+.choice[data-invalid] {
+  border-color: var(--colour-danger);
+}
+
+.choice[data-invalid] .ring {
+  border-color: var(--colour-danger);
+}
+
+.choice[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.choice[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+/* ------------------------------------------------------------------ segmented control */
+.segmented {
+  align-self: flex-start;
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
+  background: var(--colour-ground);
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--colour-text-muted);
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.segment[data-hovered] {
+  color: var(--colour-text);
+}
+
+.segment[data-selected] {
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-lifted);
+  color: var(--colour-text);
+  font-weight: var(--font-weight-strong);
+}
+
+.segment[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.count {
+  color: var(--colour-text-muted);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ link */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--colour-accent-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link[data-hovered] {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
+.link[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-inner);
+}

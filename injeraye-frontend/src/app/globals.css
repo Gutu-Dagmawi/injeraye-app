@@ -12,11 +12,43 @@ body {
   line-height: var(--line-height-body);
   color: var(--colour-text);
   background: var(--colour-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-title);
+  letter-spacing: var(--tracking-title);
 }
 
 h1 {
-  font-size: var(--font-size-title);
-  line-height: var(--line-height-title);
+  font-size: var(--font-size-title-1);
+}
+
+h2 {
+  font-size: var(--font-size-title-2);
+}
+
+h3 {
+  font-size: var(--font-size-title-3);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--colour-accent-text);
+}
+
+/* Focus is never removed: whatever a keyboard reaches shows where it is. */
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 main {

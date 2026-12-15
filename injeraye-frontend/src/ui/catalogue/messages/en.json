@@ -1,0 +1,298 @@
+{
+  "catalogue.title": {
+    "message": "Design system",
+    "description": "The heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.intro": {
+    "message": "Jacaranda: calm precision. White, ink and one soft violet; type and spacing do the work. Every screen is built from what this page shows.",
+    "description": "The opening paragraph on the design system page, which shows staff and developers what every screen is built from. Jacaranda is the name of the design direction."
+  },
+  "catalogue.colour.title": {
+    "message": "Colour",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.colour.surface": {
+    "message": "Surface",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the white of cards and fields."
+  },
+  "catalogue.colour.ground": {
+    "message": "Ground",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the pale background behind surfaces."
+  },
+  "catalogue.colour.text": {
+    "message": "Ink",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the near-black of text and of the main button."
+  },
+  "catalogue.colour.text-muted": {
+    "message": "Quiet text",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the grey of less important text."
+  },
+  "catalogue.colour.line": {
+    "message": "Line",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: dividers."
+  },
+  "catalogue.colour.field": {
+    "message": "Field edge",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the border of a form field."
+  },
+  "catalogue.colour.accent": {
+    "message": "Violet",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the one accent colour."
+  },
+  "catalogue.colour.accent-text": {
+    "message": "Link",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the darker violet of links."
+  },
+  "catalogue.colour.accent-tint": {
+    "message": "Bloom",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: a pale violet, like a jacaranda flower."
+  },
+  "catalogue.colour.accent-wash": {
+    "message": "Selected",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the faint violet behind a selected choice."
+  },
+  "catalogue.colour.ok": {
+    "message": "Done",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the green of something done or met."
+  },
+  "catalogue.colour.warn": {
+    "message": "Waiting",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the amber of something still awaited."
+  },
+  "catalogue.colour.danger": {
+    "message": "Problem",
+    "description": "The name of a colour swatch on the design system page, which shows staff and developers what every screen is built from: the red of an error."
+  },
+  "catalogue.type.title": {
+    "message": "Type",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from, about type sizes."
+  },
+  "catalogue.type.sample": {
+    "message": "Waiter, 3 people",
+    "description": "Sample words shown at every type size on the design system page, which shows staff and developers what every screen is built from: a job title and how many people are wanted."
+  },
+  "catalogue.type.display": {
+    "message": "Page title",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from: the largest, for an employer's page title."
+  },
+  "catalogue.type.title1": {
+    "message": "Title",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.type.title2": {
+    "message": "Section",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.type.title3": {
+    "message": "Part",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.type.body": {
+    "message": "Body",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from: ordinary text."
+  },
+  "catalogue.type.label": {
+    "message": "Label",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from: the words above a field."
+  },
+  "catalogue.type.small": {
+    "message": "Small",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.type.caption": {
+    "message": "Caption",
+    "description": "The name of a type size on the design system page, which shows staff and developers what every screen is built from: the smallest, for dates and codes."
+  },
+  "catalogue.controls.title": {
+    "message": "Controls",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from, about buttons, fields and choices."
+  },
+  "catalogue.controls.buttons": {
+    "message": "Buttons",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.controls.fields": {
+    "message": "Fields",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from, about text fields."
+  },
+  "catalogue.controls.choices": {
+    "message": "Choices",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from, about picking one answer from a few."
+  },
+  "catalogue.controls.views": {
+    "message": "Views of a list",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from, about switching between parts of a list."
+  },
+  "catalogue.controls.links": {
+    "message": "Links",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.button.primary": {
+    "message": "Propose interview times",
+    "description": "A sample main button on the design system page, which shows staff and developers what every screen is built from, as an employer sees it on a shortlist."
+  },
+  "catalogue.button.secondary": {
+    "message": "Invite to interview",
+    "description": "A sample second button on the design system page, which shows staff and developers what every screen is built from, as an employer sees it beside a candidate."
+  },
+  "catalogue.button.quiet": {
+    "message": "Best fit first",
+    "description": "A sample quiet button on the design system page, which shows staff and developers what every screen is built from: the sort order of a recruiter's list."
+  },
+  "catalogue.button.large": {
+    "message": "Continue",
+    "description": "A sample large button on the design system page, which shows staff and developers what every screen is built from, as a jobseeker sees it at the foot of a form on a phone."
+  },
+  "catalogue.field.last-work.label": {
+    "message": "Where did you last work?",
+    "description": "A sample field label on the design system page, which shows staff and developers what every screen is built from, from the jobseeker's application."
+  },
+  "catalogue.field.last-work.value": {
+    "message": "A café near Piassa",
+    "description": "A sample answer typed in a field on the design system page, which shows staff and developers what every screen is built from. Piassa is a neighbourhood of Addis Ababa."
+  },
+  "catalogue.field.last-work.description": {
+    "message": "For example, a hotel, café or restaurant.",
+    "description": "A sample hint under a field on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.field.email.label": {
+    "message": "Email",
+    "description": "A sample field label on the design system page, which shows staff and developers what every screen is built from, from staff sign-in."
+  },
+  "catalogue.field.email.error": {
+    "message": "Enter an email address, such as name@example.com.",
+    "description": "A sample error under an empty field on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.field.note.label": {
+    "message": "Phone-screen note",
+    "description": "A sample field label on the design system page, which shows staff and developers what every screen is built from: a recruiter's note after phoning an applicant."
+  },
+  "catalogue.field.note.value": {
+    "message": "Spoke at 10:40. Three years at a coffee house in Bole; trained two new baristas.",
+    "description": "A sample note typed in a field on the design system page, which shows staff and developers what every screen is built from, about an invented applicant."
+  },
+  "catalogue.choice.years.label": {
+    "message": "How many years have you done this work?",
+    "description": "A sample question on the design system page, which shows staff and developers what every screen is built from, from the jobseeker's application."
+  },
+  "catalogue.choice.years.new": {
+    "message": "Just starting",
+    "description": "A sample answer on the design system page, which shows staff and developers what every screen is built from: no experience yet."
+  },
+  "catalogue.choice.years.one-to-two": {
+    "message": "1–2 years",
+    "description": "A sample answer on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.choice.years.three-to-five": {
+    "message": "3–5 years",
+    "description": "A sample answer on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.choice.years.over-five": {
+    "message": "Over 5 years",
+    "description": "A sample answer on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.choice.night.label": {
+    "message": "Can you work night shifts?",
+    "description": "A sample question on the design system page, which shows staff and developers what every screen is built from, from the jobseeker's application."
+  },
+  "catalogue.choice.night.yes": {
+    "message": "Yes, I can",
+    "description": "A sample answer on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.choice.night.no": {
+    "message": "No",
+    "description": "A sample answer on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.choice.night.error": {
+    "message": "Please choose one.",
+    "description": "A sample error on the design system page, which shows staff and developers what every screen is built from, shown when a question was left unanswered."
+  },
+  "catalogue.segmented.label": {
+    "message": "Stage",
+    "description": "The name of a sample control on the design system page, which shows staff and developers what every screen is built from that switches between the stages of a recruiter's applicant list."
+  },
+  "catalogue.segmented.new": {
+    "message": "New",
+    "description": "A sample stage on the design system page, which shows staff and developers what every screen is built from: applicants nobody has looked at yet."
+  },
+  "catalogue.segmented.screened": {
+    "message": "Screened",
+    "description": "A sample stage on the design system page, which shows staff and developers what every screen is built from: applicants a recruiter has phoned."
+  },
+  "catalogue.segmented.shortlisted": {
+    "message": "Shortlisted",
+    "description": "A sample stage on the design system page, which shows staff and developers what every screen is built from: applicants put forward to the employer."
+  },
+  "catalogue.segmented.not-suitable": {
+    "message": "Not suitable",
+    "description": "A sample stage on the design system page, which shows staff and developers what every screen is built from: applicants turned down."
+  },
+  "catalogue.segmented.count": {
+    "message": "{$count :trivium:count}",
+    "description": "How many applicants are in a stage, shown after its name on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.link.back": {
+    "message": "All requests",
+    "description": "A sample link back to a list on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.content.title": {
+    "message": "States and signs",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.content.states": {
+    "message": "States",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.content.notices": {
+    "message": "Notices",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.content.people": {
+    "message": "People",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.content.progress": {
+    "message": "Progress",
+    "description": "A small heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.status.ok": {
+    "message": "All met",
+    "description": "A sample state on the design system page, which shows staff and developers what every screen is built from: an applicant meets every must-have."
+  },
+  "catalogue.status.warn": {
+    "message": "Reference pending",
+    "description": "A sample state on the design system page, which shows staff and developers what every screen is built from: a reference call is still awaited."
+  },
+  "catalogue.status.danger": {
+    "message": "Could not be sent",
+    "description": "A sample state on the design system page, which shows staff and developers what every screen is built from: something failed."
+  },
+  "catalogue.badge.due": {
+    "message": "Shortlist due in 2 days",
+    "description": "A sample deadline on the design system page, which shows staff and developers what every screen is built from, as a recruiter sees it on a request."
+  },
+  "catalogue.notice.disclosure": {
+    "message": "Phone numbers, surnames and documents are shared when you confirm a hire.",
+    "description": "A sample notice on the design system page, which shows staff and developers what every screen is built from, as an employer sees it above a shortlist."
+  },
+  "catalogue.notice.view-only": {
+    "message": "View only, marked with your hotel's name and today's date.",
+    "description": "A sample notice on the design system page, which shows staff and developers what every screen is built from, as an employer sees it above a shortlist."
+  },
+  "catalogue.steps.form": {
+    "message": "Step 2 of 3",
+    "description": "Sample words for a progress bar on the design system page, which shows staff and developers what every screen is built from, as a jobseeker sees it on a form."
+  },
+  "catalogue.steps.trust": {
+    "message": "References checked: step 4 of 6",
+    "description": "Sample words for a trust level's place on its ladder on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.sample.candidate": {
+    "message": "Hanna",
+    "description": "An invented candidate's first name on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.sample.applicant": {
+    "message": "Liya Tesfaye",
+    "description": "An invented applicant's full name on the design system page, which shows staff and developers what every screen is built from."
+  }
+}

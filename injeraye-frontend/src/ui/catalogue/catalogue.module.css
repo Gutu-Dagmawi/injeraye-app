@@ -1,0 +1,191 @@
+/* The catalogue's own layout. Every value is a token. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) var(--space-12);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.intro {
+  max-width: var(--width-reading);
+  color: var(--colour-text-muted);
+  font-size: var(--font-size-title-3);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-12) * 3), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chip {
+  height: var(--space-12);
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-edge);
+}
+
+.swatchName {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-strong);
+}
+
+.token {
+  color: var(--colour-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.typeRows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.typeRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--width-phone) * 0.6), 100%), 1fr));
+  gap: var(--space-2) var(--space-6);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  box-shadow: 0 1px 0 var(--colour-line);
+}
+
+.typeName {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.sample {
+  line-height: var(--line-height-title);
+}
+
+.display {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--tracking-display);
+}
+
+.title1 {
+  font-size: var(--font-size-title-1);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--tracking-title);
+}
+
+.title2 {
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--tracking-title);
+}
+
+.title3 {
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-strong);
+}
+
+.body {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.label {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-body);
+}
+
+.small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+}
+
+.caption {
+  color: var(--colour-text-muted);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-body);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--width-phone), 100%), 1fr));
+  gap: var(--space-8);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* A group that needs the whole row, such as a control as wide as the office's list. */
+.wide {
+  grid-column: 1 / -1;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* As wide as a phone, to show a control at the size a jobseeker meets it. */
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--width-phone);
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.personName {
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: var(--tracking-title);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--width-phone);
+}
