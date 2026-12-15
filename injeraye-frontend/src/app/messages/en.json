@@ -1,0 +1,10 @@
+{
+  "site.name": {
+    "message": "injeraye",
+    "description": "The site's name while its brand name is still open. Shown in the browser tab, and as the name of the app on a phone's home screen."
+  },
+  "site.description": {
+    "message": "Hotel and hospitality jobs in Addis Ababa: real jobs, checked employers, and no fee for jobseekers.",
+    "description": "One plain sentence saying what the site is. Used as the page description in search results and link previews, such as a Telegram post."
+  }
+}

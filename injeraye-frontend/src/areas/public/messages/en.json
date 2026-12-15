@@ -1,0 +1,10 @@
+{
+  "public.title": {
+    "message": "Hotel and hospitality jobs",
+    "description": "The heading of the public home page, read by jobseekers who open the site, often from a Telegram post on a phone."
+  },
+  "public.coming-soon": {
+    "message": "This site opens soon. You will find real jobs from checked employers, and you never pay a fee.",
+    "description": "The one line under the heading while the site is not open yet. It promises what the service is: real jobs, checked employers, no fee for jobseekers."
+  }
+}

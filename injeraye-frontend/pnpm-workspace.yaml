@@ -1,0 +1,12 @@
+packages:
+  - '.'
+
+# Neither package needs its install script: sharp is only used by next/image optimisation
+# (injeraye serves no remote images yet) and unrs-resolver has a prebuilt binary.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

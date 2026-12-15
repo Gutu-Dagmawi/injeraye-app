@@ -1,0 +1,43 @@
+{
+  "name": "injeraye-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev --port 3090",
+    "build": "next build",
+    "start": "next start --port 3090",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "i18n:check": "trivium-i18n check src --policy am=draft",
+    "api:types": "node scripts/api-types.mjs write",
+    "api:check": "node scripts/api-types.mjs check"
+  },
+  "dependencies": {
+    "@gutu-dagmawi/trivium-i18n": "1.0.2",
+    "@internationalized/date": "3.12.4",
+    "next": "16.4.5",
+    "openapi-fetch": "0.17.0",
+    "react": "19.3.0",
+    "react-aria-components": "1.23.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "openapi-typescript": "7.13.0",
+    "typescript": "^6",
+    "typescript-eslint": "^8",
+    "vitest": "^4.1.10"
+  }
+}

@@ -1,0 +1,24 @@
+/* The few rules every page shares. Values come only from tokens.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--colour-text);
+  background: var(--colour-surface);
+}
+
+h1 {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+}
+
+main {
+  padding: var(--space-6) var(--space-4);
+}
