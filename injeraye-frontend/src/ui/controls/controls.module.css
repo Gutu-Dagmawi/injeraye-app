@@ -114,15 +114,30 @@
   border-color: var(--colour-text-muted);
 }
 
-/* A focused field shows a violet edge and a bloom halo in place of the outline: still plain to see. */
+/*
+ * A field that holds attention gets the strong edge, as the canvas drew it: red when its answer is wrong, violet
+ * when focused. The extra width is drawn inside the border, so the words in the field do not move.
+ */
+.input[data-invalid] {
+  border-color: var(--colour-danger);
+  box-shadow: inset 0 0 0 calc(var(--size-border-strong) - var(--size-border)) var(--colour-danger);
+}
+
+/* Focus wins over an error, which the words under the field still say. The violet edge stands in for the outline. */
 .input[data-focused] {
   outline: none;
   border-color: var(--colour-accent);
-  box-shadow: var(--focus-halo);
+  box-shadow:
+    inset 0 0 0 calc(var(--size-border-strong) - var(--size-border)) var(--colour-accent),
+    var(--focus-halo);
 }
 
-.input[data-invalid] {
-  border-color: var(--colour-danger);
+/* Forced colours drop every shadow and recolour every border, so there a focused field takes the outline back. */
+@media (forced-colors: active) {
+  .input[data-focused] {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
 }
 
 .input[data-disabled] {
