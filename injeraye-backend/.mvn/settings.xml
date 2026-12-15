@@ -1,0 +1,14 @@
+<!--
+  The build's own Maven settings, read through .mvn/maven.config. They name the packages token only as the
+  environment variable PACKAGES_TOKEN, never its value, so the same file serves a laptop, CI and a cloud session.
+  The token is a classic token with read:packages that can read Gutu-Dagmawi/trivium-packages.
+-->
+<settings>
+  <servers>
+    <server>
+      <id>trivium-packages</id>
+      <username>token</username>
+      <password>${env.PACKAGES_TOKEN}</password>
+    </server>
+  </servers>
+</settings>

@@ -1,0 +1,212 @@
+{
+  "emails.greeting": {
+    "message": "ጤና ይስጥልኝ፣",
+    "description": "The first line of every sign-in email. Polite form.",
+    "source": "dafe7694"
+  },
+  "emails.footer": {
+    "message": "ይህ ኢሜይል የተላከው በ{$product} ነው። ለዚህ ኢሜይል የሚላክ መልስ አይነበብም።",
+    "description": "The last line of every sign-in email. $product is the service's name, from a setting. Polite form.",
+    "source": "483a9679"
+  },
+  "emails.code-lasts": {
+    "message": ".input {$minutes :trivium:count}\n.match $minutes\n* {{ኮዱ ከተላከበት ጊዜ ጀምሮ ለ{$minutes} ደቂቃ ይሠራል።}}",
+    "description": "Under a code. $minutes is how long the code works. Polite form.",
+    "source": "1c1b166a"
+  },
+  "emails.not-asked": {
+    "message": "ይህን ኮድ ካልጠየቁ ይህን ኢሜይል ችላ ማለት ይችላሉ፤ ያለ ኮዱ ምንም አይቀየርም።",
+    "description": "For a person who did not ask for the code. Polite form.",
+    "source": "d7097ffc"
+  },
+  "emails.tell-someone": {
+    "message": "ይህን ለውጥ እርስዎ ካላደረጉት፣ ለ{$product} አስተዳዳሪ ወዲያውኑ ይንገሩ።",
+    "description": "For a person who did not make the change. $product is the service's name. Polite form.",
+    "source": "dd3bbb6f"
+  },
+  "emails.your-code.subject": {
+    "message": "የ{$product} ኮድዎ",
+    "description": "Subject of the email that carries a code to confirm an address. Polite form.",
+    "source": "85ff7f17"
+  },
+  "emails.your-code.body": {
+    "message": "ከታች ያለውን ኮድ በጠየቁበት ቦታ በ{$product} ውስጥ ያስገቡ። {$address} የእርስዎ ኢሜይል አድራሻ መሆኑን ያረጋግጣል።",
+    "description": "Above the code that confirms an address. $address is the email address. Polite form.",
+    "source": "0102f3f0"
+  },
+  "emails.reset-code.subject": {
+    "message": "የይለፍ ቃል ለመምረጥ የሚያስፈልግዎ ኮድ",
+    "description": "Subject of the email that carries the code to choose a password. The first administrator gets it too, to set their first password. Polite form.",
+    "source": "0960fc5a"
+  },
+  "emails.reset-code.body": {
+    "message": "የይለፍ ቃል ለመምረጥ {$product}ን ይክፈቱ፣ “የይለፍ ቃልዎን ረሱ?” የሚለውን ይምረጡ፣ ከታች ያለውን ኮድም ያስገቡ።",
+    "description": "Above the code to choose a password. The quoted words must match the sign-in page's link. Polite form.",
+    "source": "c49fbd95"
+  },
+  "emails.reset-code.opens-lock": {
+    "message": "ብዙ የተሳሳቱ የይለፍ ቃላት መግባትዎን ካስቆሙት፣ በዚህ ኮድ የመረጡት አዲስ የይለፍ ቃል እንደገና ያስገባዎታል።",
+    "description": "Under the code to choose a password. Polite form.",
+    "source": "cecec65b"
+  },
+  "emails.reset-code.not-asked": {
+    "message": "ይህን ኮድ ካልጠየቁ ይህን ኢሜይል ችላ ማለት ይችላሉ። የይለፍ ቃልዎ እንዳለ ይቆያል።",
+    "description": "At the end of the email with the code to choose a password. Polite form.",
+    "source": "ce4755cd"
+  },
+  "emails.temporary-password.subject": {
+    "message": "ጊዜያዊ የይለፍ ቃልዎ",
+    "description": "Subject of the email with a temporary password. Polite form.",
+    "source": "424cf132"
+  },
+  "emails.temporary-password.body": {
+    "message": "የ{$product} አስተዳዳሪ ከታች ያለውን ጊዜያዊ የይለፍ ቃል አዘጋጅተውልዎታል። በእሱ ይግቡ፤ ከዚያ የራስዎን እንዲመርጡ ይጠየቃሉ።",
+    "description": "Above a temporary password an administrator set. Polite form.",
+    "source": "d1eafede"
+  },
+  "emails.temporary-password.not-expected": {
+    "message": "ይህን ኢሜይል ካልጠበቁ፣ ለ{$product} አስተዳዳሪ ይንገሩ።",
+    "description": "At the end of the temporary password email. Polite form.",
+    "source": "905a896b"
+  },
+  "emails.password-changed.subject": {
+    "message": "የይለፍ ቃልዎ ተቀይሯል",
+    "description": "Subject of the email after a password changed. Polite form.",
+    "source": "08290c90"
+  },
+  "emails.password-changed.body": {
+    "message": "የ{$address} የይለፍ ቃል ተቀይሯል።",
+    "description": "After a password changed. $address is the email address. Polite form.",
+    "source": "db8235e7"
+  },
+  "emails.phone-changed.subject": {
+    "message": "የመግቢያ ስልክ ቁጥርዎ ተቀይሯል",
+    "description": "Subject of the email after the sign-in phone number changed. Polite form.",
+    "source": "2dcf4f04"
+  },
+  "emails.phone-changed.added": {
+    "message": "{$number} የሆነው ስልክ ቁጥር አሁን እንደ {$address} ለመግባት ሊያገለግል ይችላል።",
+    "description": "A phone number was added. $number is shown partly hidden; $address is the email address. Polite form.",
+    "source": "5aaab431"
+  },
+  "emails.phone-changed.removed": {
+    "message": "ስልክ ቁጥሩ ከ{$address} መግቢያ ተወግዷል።",
+    "description": "The phone number was removed. $address is the email address. Polite form.",
+    "source": "e2324ada"
+  },
+  "emails.address-change-code.subject": {
+    "message": "የመግቢያ ኢሜይልዎን ለመቀየር የሚያስፈልግዎ ኮድ",
+    "description": "Subject of the email with the code to move a sign-in to a new address. Polite form.",
+    "source": "e38d9600"
+  },
+  "emails.address-change-code.body": {
+    "message": "አንድ ሰው ከአሁን ጀምሮ በዚህ አድራሻ፣ {$address}፣ ለመግባት ጠይቋል። እርስዎ ከሆኑ ከታች ያለውን ኮድ በ{$product} ውስጥ ያስገቡ።",
+    "description": "Sent to the new address. $address is that address. Polite form.",
+    "source": "04c6e46b"
+  },
+  "emails.address-change-code.not-you": {
+    "message": "እርስዎ ካልሆኑ ይህን ኢሜይል ችላ ይበሉ፤ ምንም አይቀየርም።",
+    "description": "At the end of the email to the new address. Polite form.",
+    "source": "ea863cfa"
+  },
+  "emails.address-taken.subject": {
+    "message": "ምንም አልተቀየረም፦ ይህ አድራሻ የራሱ መግቢያ አለው",
+    "description": "Subject of the email to an address that already has a sign-in. Polite form.",
+    "source": "6b7c6466"
+  },
+  "emails.address-taken.body": {
+    "message": "አንድ ሰው ሌላ መግቢያን ወደዚህ አድራሻ፣ {$address}፣ ለማዛወር ጠይቋል። ይህ አድራሻ የራሱ መግቢያ ስላለው ምንም አልተቀየረም።",
+    "description": "Sent to an address that already has a sign-in. $address is that address. Polite form.",
+    "source": "5e1dbfa3"
+  },
+  "emails.address-taken.next": {
+    "message": "እርስዎ ከሆኑ፣ እንደተለመደው በዚህ አድራሻ ይግቡ። እርስዎ ካልሆኑ ምንም ማድረግ አያስፈልግዎትም።",
+    "description": "At the end of the email to an address that already has a sign-in. Polite form.",
+    "source": "68a60af0"
+  },
+  "emails.address-changed.subject": {
+    "message": "የመግቢያ ኢሜይልዎ ተቀይሯል",
+    "description": "Subject of the email to the old address after a sign-in moved. Polite form.",
+    "source": "e4ae0669"
+  },
+  "emails.address-changed.body": {
+    "message": "የመግቢያ ኢሜይልዎ ከ{$address} ወደ {$newAddress} ተቀይሯል። ከአሁን ጀምሮ ለመግባት አዲሱን አድራሻ ይጠቀሙ።",
+    "description": "Sent to the old address. $newAddress is shown partly hidden. Polite form.",
+    "source": "79b03396"
+  },
+  "emails.address-changed.undo": {
+    "message": ".input {$days :trivium:count}\n.match $days\n* {{ይህን ለውጥ እርስዎ ካላደረጉት፣ በ{$days} ቀን ውስጥ ለ{$product} አስተዳዳሪ ይንገሩ፤ ለውጡ አሁንም ሊመለስ ይችላል።}}",
+    "description": "At the end of the email to the old address. $days is how long the change can be undone. No link is sent: a link with a token is kept by histories and logs. Polite form.",
+    "source": "b19bd598"
+  },
+  "emails.second-factor-code.subject": {
+    "message": "ሁለተኛ የመግቢያ ደረጃ ለማዘጋጀት የሚያስፈልግዎ ኮድ",
+    "description": "Subject of the email with the code that starts setting up an authenticator app. Polite form.",
+    "source": "1938c707"
+  },
+  "emails.second-factor-code.body": {
+    "message": "ለ{$product} የማረጋገጫ መተግበሪያ ለማዘጋጀት ከታች ያለውን ኮድ በጠየቁበት ቦታ ያስገቡ።",
+    "description": "Above the code that starts setting up an authenticator app. Polite form.",
+    "source": "6ba3ee90"
+  },
+  "emails.second-factor-failed.subject": {
+    "message": "የተሳሳተ የመግቢያ ኮድ ገብቷል",
+    "description": "Subject of the email after a wrong authenticator code. Polite form.",
+    "source": "da9ff41f"
+  },
+  "emails.second-factor-failed.body": {
+    "message": "አንድ ሰው በይለፍ ቃልዎ ገብቶ ከዚያ ከማረጋገጫ መተግበሪያዎ የተሳሳተ ኮድ አስገብቷል።",
+    "description": "After a wrong authenticator code. Polite form.",
+    "source": "5d90053a"
+  },
+  "emails.second-factor-failed.next": {
+    "message": "እርስዎ ከሆኑ እንደገና ይሞክሩ። እርስዎ ካልሆኑ የይለፍ ቃልዎን አሁኑኑ ይቀይሩ፤ ሌላ ሰው ያውቀዋል።",
+    "description": "At the end of the email after a wrong authenticator code. Polite form.",
+    "source": "faaf5161"
+  },
+  "emails.recovery-code-used.subject": {
+    "message": "የመመለሻ ኮድ ጥቅም ላይ ውሏል",
+    "description": "Subject of the email after a recovery code was used to sign in. Polite form.",
+    "source": "baed9106"
+  },
+  "emails.recovery-code-used.body": {
+    "message": "ከመመለሻ ኮዶችዎ በአንዱ ገብተዋል። የቀሩ ኮዶች፦ {$left}።",
+    "description": "After a recovery code was used. $left is how many codes remain. Polite form.",
+    "source": "b3ddd7e4"
+  },
+  "emails.recovery-code-used.next": {
+    "message": "የማረጋገጫ መተግበሪያዎ ከጠፋብዎ ከመለያ ገጽዎ እንደገና ያዘጋጁት፤ አዲስ የመመለሻ ኮዶችም ያውጡ።",
+    "description": "At the end of the email after a recovery code was used. Polite form.",
+    "source": "85de4156"
+  },
+  "emails.second-factor-added.subject": {
+    "message": "ሁለተኛ የመግቢያ ደረጃ ተጨምሯል",
+    "description": "Subject of the email after a second step was added. Polite form.",
+    "source": "ee1ea7a6"
+  },
+  "emails.second-factor-added.body": {
+    "message": "ሁለተኛ ደረጃ አሁን የ{$address} መግቢያን ይጠብቃል።",
+    "description": "After a second step was added. $address is the email address. Polite form.",
+    "source": "a776f97c"
+  },
+  "emails.second-factor-removed.subject": {
+    "message": "ሁለተኛ የመግቢያ ደረጃ ተወግዷል",
+    "description": "Subject of the email after a second step was removed. Polite form.",
+    "source": "303b5511"
+  },
+  "emails.second-factor-removed.body": {
+    "message": "ሁለተኛ ደረጃ ከ{$address} መግቢያ ተወግዷል።",
+    "description": "After a second step was removed. $address is the email address. Polite form.",
+    "source": "6dca12e7"
+  },
+  "emails.second-factors-reset.subject": {
+    "message": "ሁለተኛ የመግቢያ ደረጃዎ ተሰርዟል",
+    "description": "Subject of the email after an administrator cleared a person's second steps. Polite form.",
+    "source": "ef9b571b"
+  },
+  "emails.second-factors-reset.body": {
+    "message": "የ{$product} አስተዳዳሪ የማረጋገጫ መተግበሪያዎን እና የመመለሻ ኮዶችዎን አጽድተዋል። በሚቀጥለው ጊዜ ሲገቡ አዲስ ያዘጋጃሉ።",
+    "description": "After an administrator cleared a person's second steps. Polite form.",
+    "source": "73bf4580"
+  }
+}

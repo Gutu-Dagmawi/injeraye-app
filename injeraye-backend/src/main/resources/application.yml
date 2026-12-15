@@ -1,0 +1,144 @@
+# injeraye's settings. Values that differ between machines come from the environment; application-dev.yml gives
+# the local ones. A setting with no default here must be set, or the application refuses to start.
+spring:
+  application:
+    name: injeraye
+  datasource:
+    # The application's login: no superuser, no BYPASSRLS, owning nothing.
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      data-source-properties:
+        logServerErrorDetail: false # a failed query's values never reach a log
+  jpa:
+    open-in-view: false # a request never holds a connection while its response is written
+    hibernate:
+      ddl-auto: validate # the schema belongs to the migrations; Hibernate only checks it
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    # The application's own modules keep one history; IAM and the shared modules keep theirs (IamConfig).
+    # Migrations run as the database's owner, never as the application.
+    url: ${spring.datasource.url}
+    user: ${DB_MIGRATION_USERNAME}
+    password: ${DB_MIGRATION_PASSWORD}
+    locations: classpath:db/migration
+    placeholders:
+      app_role: ${spring.datasource.username}
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      "[mail.smtp.starttls.enable]": true
+      "[mail.smtp.starttls.required]": true
+      "[mail.smtp.connectiontimeout]": 10000
+      "[mail.smtp.timeout]": 10000
+      "[mail.smtp.writetimeout]": 10000
+  mvc:
+    problem-details:
+      enabled: false # errors are JSON:API documents (trivium-api), not RFC 9457
+    log-request-details: false # a request's headers and parameters carry the sign-in
+
+server:
+  port: ${PORT:8090}
+  servlet:
+    context-path: /api # every route is under /api, on the same host as the web app, so cookies stay first-party
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health # nothing else; another endpoint needs a security review
+  endpoint:
+    health:
+      show-details: never
+  health:
+    mail:
+      enabled: false # a slow mail server must not make the application look down
+
+springdoc:
+  # The API's description is written to contracts/ in development and tests; production does not serve it.
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+trivium:
+  iam:
+    api-path-prefix: /auth # IAM's routes: /api/auth/**
+    trust-proxy-headers: false
+    jwt:
+      secret: ${JWT_SECRET}
+      issuer: injeraye
+      audience: injeraye
+      access-token-expiration: 15m # a stolen access token works at most this long
+      refresh-token-expiration: 1h # a session not used for an hour ends
+      absolute-session-lifetime: 12h # however busy, a session ends after a working day
+    session-cookie:
+      # The refresh token lives in an httpOnly cookie; the access token only in the page's memory.
+      enabled: true
+      allowed-origins: ${INJERAYE_WEB_ORIGIN}
+    session:
+      rotation-grace: 30s # a renewal whose answer was lost may be retried this long
+    rate-limit:
+      enabled: true
+      login-max-attempts: 30
+      refresh-max-attempts: 240
+      ott-max-attempts: 10
+      window: 60s
+    security:
+      password-history-depth: 3
+      max-failed-attempts: 5
+      reset-code-unlocks: true # the emailed code opens a lock, so nobody else has to
+      enforce-password-change: true # a password someone else chose is changed before anything else
+      email-verification-policy: DISABLED # staff are invited to an address the Company already knows
+      bcrypt-strength: 12
+    second-factor:
+      # Every member of staff signs in with an authenticator app as well as their password.
+      enabled: true
+      required-for-roles: [ADMINISTRATOR, OPERATIONS_LEAD, ACCOUNT_MANAGER, RECRUITER, DESK_OFFICER, FINANCE_OFFICER]
+      totp:
+        issuer: ${injeraye.product-name}
+    secrets:
+      # Seals the authenticator secrets in the database. 32 random bytes, base64. To rotate: add a key, make it
+      # active, keep the old one listed until nothing is sealed under it.
+      active-key: k1
+      keys:
+        k1: ${IAM_SECRETS_KEY_K1}
+    phone:
+      enabled: false # jobseekers' phone sign-in arrives with Collect
+    mail:
+      enabled: true
+      from: ${MAIL_FROM}
+      ott-expiry: 15m # the emails say this many minutes (BilingualEmails)
+      harvester-interval: 5s
+      max-attempts: 3
+    migration:
+      url: ${spring.flyway.url}
+      user: ${spring.flyway.user}
+      password: ${spring.flyway.password}
+      app-role: ${spring.datasource.username}
+      root-tenant: 0
+      tenant-setting: app.current_tenant
+  i18n:
+    # The server's words (today, IAM's emails), from every catalog under messages/. It refuses to start if a
+    # catalog lacks a language, a message or a variable.
+    source: en
+    translations: [am]
+    zone: Africa/Addis_Ababa
+
+injeraye:
+  # The service's name in emails and the authenticator app, until the brand is chosen.
+  product-name: ${INJERAYE_PRODUCT_NAME:injeraye}
+  seed:
+    # Made on the first start with this set, and emailed a code to choose a password (FirstAdministrator).
+    administrator-email: ${INJERAYE_FIRST_ADMINISTRATOR_EMAIL:}

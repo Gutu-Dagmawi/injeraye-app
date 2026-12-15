@@ -1,0 +1,27 @@
+# The tests' settings. The database logins come from PostgresContainer; IAM's emails go to CapturedMail.
+spring:
+  mail:
+    host: localhost # never reached: CapturedMail takes every email
+
+springdoc:
+  api-docs:
+    enabled: true
+
+trivium:
+  iam:
+    jwt:
+      secret: test-only-jwt-secret-opens-nothing-anywhere-0001
+    session-cookie:
+      allowed-origins: http://localhost:3090
+    secrets:
+      keys:
+        k1: dGVzdC1vbmx5LXNlYWxpbmcta2V5LTMyLWJ5dGVzISE=
+    security:
+      bcrypt-strength: 4 # fast hashes for tests only
+    mail:
+      from: injeraye <no-reply@injeraye.test>
+      harvester-interval: 200ms
+
+injeraye:
+  seed:
+    administrator-email: admin@injeraye.test

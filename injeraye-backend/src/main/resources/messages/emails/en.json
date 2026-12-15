@@ -1,0 +1,170 @@
+{
+  "emails.greeting": {
+    "message": "Hello,",
+    "description": "The first line of every sign-in email."
+  },
+  "emails.footer": {
+    "message": "This email was sent by {$product}. Replies to it are not read.",
+    "description": "The last line of every sign-in email. $product is the service's name, from a setting."
+  },
+  "emails.code-lasts": {
+    "message": ".input {$minutes :trivium:count}\n.match $minutes\none {{The code works for {$minutes} minute from when it was sent.}}\n* {{The code works for {$minutes} minutes from when it was sent.}}",
+    "description": "Under a code. $minutes is how long the code works."
+  },
+  "emails.not-asked": {
+    "message": "If you did not ask for this code, you can ignore this email: nothing changes without it.",
+    "description": "For a person who did not ask for the code."
+  },
+  "emails.tell-someone": {
+    "message": "If you did not make this change, tell the administrator of {$product} straight away.",
+    "description": "For a person who did not make the change. $product is the service's name."
+  },
+  "emails.your-code.subject": {
+    "message": "Your {$product} code",
+    "description": "Subject of the email that carries a code to confirm an address."
+  },
+  "emails.your-code.body": {
+    "message": "Enter the code below in {$product}, where you asked for it. It proves that {$address} is your email address.",
+    "description": "Above the code that confirms an address. $address is the email address."
+  },
+  "emails.reset-code.subject": {
+    "message": "Your code to choose a password",
+    "description": "Subject of the email that carries the code to choose a password. The first administrator gets it too, to set their first password."
+  },
+  "emails.reset-code.body": {
+    "message": "To choose a password, open {$product}, choose “Forgot your password?”, and enter the code below.",
+    "description": "Above the code to choose a password. The quoted words must match the sign-in page's link."
+  },
+  "emails.reset-code.opens-lock": {
+    "message": "If too many wrong passwords stopped you from signing in, a new password chosen with this code lets you in again.",
+    "description": "Under the code to choose a password."
+  },
+  "emails.reset-code.not-asked": {
+    "message": "If you did not ask for this code, you can ignore this email. Your password stays as it is.",
+    "description": "At the end of the email with the code to choose a password."
+  },
+  "emails.temporary-password.subject": {
+    "message": "Your temporary password",
+    "description": "Subject of the email with a temporary password."
+  },
+  "emails.temporary-password.body": {
+    "message": "An administrator of {$product} set the temporary password below for you. Sign in with it, and you will be asked to choose your own.",
+    "description": "Above a temporary password an administrator set."
+  },
+  "emails.temporary-password.not-expected": {
+    "message": "If you did not expect this email, tell the administrator of {$product}.",
+    "description": "At the end of the temporary password email."
+  },
+  "emails.password-changed.subject": {
+    "message": "Your password was changed",
+    "description": "Subject of the email after a password changed."
+  },
+  "emails.password-changed.body": {
+    "message": "The password for {$address} was changed.",
+    "description": "After a password changed. $address is the email address."
+  },
+  "emails.phone-changed.subject": {
+    "message": "Your sign-in phone number changed",
+    "description": "Subject of the email after the sign-in phone number changed."
+  },
+  "emails.phone-changed.added": {
+    "message": "The phone number {$number} can now be used to sign in as {$address}.",
+    "description": "A phone number was added. $number is shown partly hidden; $address is the email address."
+  },
+  "emails.phone-changed.removed": {
+    "message": "The phone number was removed from the sign-in of {$address}.",
+    "description": "The phone number was removed. $address is the email address."
+  },
+  "emails.address-change-code.subject": {
+    "message": "Your code to change your sign-in email",
+    "description": "Subject of the email with the code to move a sign-in to a new address."
+  },
+  "emails.address-change-code.body": {
+    "message": "Someone asked to sign in with this address, {$address}, from now on. If it was you, enter the code below in {$product}.",
+    "description": "Sent to the new address. $address is that address."
+  },
+  "emails.address-change-code.not-you": {
+    "message": "If it was not you, ignore this email: nothing changes.",
+    "description": "At the end of the email to the new address."
+  },
+  "emails.address-taken.subject": {
+    "message": "Nothing changed: this address already has a sign-in",
+    "description": "Subject of the email to an address that already has a sign-in."
+  },
+  "emails.address-taken.body": {
+    "message": "Someone asked to move another sign-in to this address, {$address}. It already has a sign-in of its own, so nothing changed.",
+    "description": "Sent to an address that already has a sign-in. $address is that address."
+  },
+  "emails.address-taken.next": {
+    "message": "If it was you, sign in with this address as you always do. If it was not you, you need do nothing.",
+    "description": "At the end of the email to an address that already has a sign-in."
+  },
+  "emails.address-changed.subject": {
+    "message": "Your sign-in email was changed",
+    "description": "Subject of the email to the old address after a sign-in moved."
+  },
+  "emails.address-changed.body": {
+    "message": "Your sign-in email was changed from {$address} to {$newAddress}. Use the new address to sign in from now on.",
+    "description": "Sent to the old address. $newAddress is shown partly hidden."
+  },
+  "emails.address-changed.undo": {
+    "message": ".input {$days :trivium:count}\n.match $days\none {{If you did not make this change, tell the administrator of {$product} within {$days} day: it can still be undone.}}\n* {{If you did not make this change, tell the administrator of {$product} within {$days} days: it can still be undone.}}",
+    "description": "At the end of the email to the old address. $days is how long the change can be undone. No link is sent: a link with a token is kept by histories and logs."
+  },
+  "emails.second-factor-code.subject": {
+    "message": "Your code to set up a second sign-in step",
+    "description": "Subject of the email with the code that starts setting up an authenticator app."
+  },
+  "emails.second-factor-code.body": {
+    "message": "To set up an authenticator app for {$product}, enter the code below where you asked for it.",
+    "description": "Above the code that starts setting up an authenticator app."
+  },
+  "emails.second-factor-failed.subject": {
+    "message": "A wrong sign-in code was entered",
+    "description": "Subject of the email after a wrong authenticator code."
+  },
+  "emails.second-factor-failed.body": {
+    "message": "Someone signed in with your password, then entered a wrong code from your authenticator app.",
+    "description": "After a wrong authenticator code."
+  },
+  "emails.second-factor-failed.next": {
+    "message": "If it was you, try again. If it was not you, change your password now: someone knows it.",
+    "description": "At the end of the email after a wrong authenticator code."
+  },
+  "emails.recovery-code-used.subject": {
+    "message": "A recovery code was used",
+    "description": "Subject of the email after a recovery code was used to sign in."
+  },
+  "emails.recovery-code-used.body": {
+    "message": "You signed in with one of your recovery codes. Codes left: {$left}.",
+    "description": "After a recovery code was used. $left is how many codes remain."
+  },
+  "emails.recovery-code-used.next": {
+    "message": "If you lost your authenticator app, set it up again from your account page, and make a new set of recovery codes.",
+    "description": "At the end of the email after a recovery code was used."
+  },
+  "emails.second-factor-added.subject": {
+    "message": "A second sign-in step was added",
+    "description": "Subject of the email after a second step was added."
+  },
+  "emails.second-factor-added.body": {
+    "message": "A second step now protects the sign-in of {$address}.",
+    "description": "After a second step was added. $address is the email address."
+  },
+  "emails.second-factor-removed.subject": {
+    "message": "A second sign-in step was removed",
+    "description": "Subject of the email after a second step was removed."
+  },
+  "emails.second-factor-removed.body": {
+    "message": "A second step was removed from the sign-in of {$address}.",
+    "description": "After a second step was removed. $address is the email address."
+  },
+  "emails.second-factors-reset.subject": {
+    "message": "Your second sign-in step was cleared",
+    "description": "Subject of the email after an administrator cleared a person's second steps."
+  },
+  "emails.second-factors-reset.body": {
+    "message": "An administrator of {$product} cleared your authenticator app and recovery codes. The next time you sign in, you will set up a new one.",
+    "description": "After an administrator cleared a person's second steps."
+  }
+}

@@ -1,0 +1,37 @@
+# Local development, with compose.yaml's PostgreSQL and Mailpit (./dev up). Every value here is for this machine
+# only and opens nothing anywhere else.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5490/injeraye
+    username: injeraye_app
+    password: injeraye_app_dev
+  flyway:
+    user: injeraye_owner
+    password: injeraye_owner_dev
+  mail:
+    host: localhost
+    port: 1090
+    properties:
+      "[mail.smtp.starttls.enable]": false
+      "[mail.smtp.starttls.required]": false
+
+springdoc:
+  api-docs:
+    enabled: true
+
+trivium:
+  iam:
+    jwt:
+      secret: dev-only-jwt-secret-for-this-machine-alone-0001
+    session-cookie:
+      allowed-origins: http://localhost:3090
+    secrets:
+      keys:
+        k1: ZGV2LW9ubHktc2VhbGluZy1rZXktMzItYnl0ZXMhISE=
+    mail:
+      from: injeraye <no-reply@injeraye.localhost>
+      harvester-interval: 1s
+
+injeraye:
+  seed:
+    administrator-email: admin@injeraye.localhost

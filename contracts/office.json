@@ -1,0 +1,175 @@
+{
+  "components" : {
+    "schemas" : {
+      "ErrorObject" : {
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "links" : {
+            "$ref" : "#/components/schemas/Links"
+          },
+          "meta" : {
+            "$ref" : "#/components/schemas/Meta"
+          },
+          "source" : {
+            "$ref" : "#/components/schemas/ErrorSource"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "ErrorSource" : {
+        "properties" : {
+          "header" : {
+            "type" : "string"
+          },
+          "parameter" : {
+            "type" : "string"
+          },
+          "pointer" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "IncludedResource" : {
+        "properties" : {
+          "attributes" : {
+            "additionalProperties" : { },
+            "type" : "object"
+          },
+          "id" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "links" : {
+            "$ref" : "#/components/schemas/Links"
+          },
+          "meta" : {
+            "$ref" : "#/components/schemas/Meta"
+          },
+          "relationships" : {
+            "additionalProperties" : {
+              "$ref" : "#/components/schemas/Relationship"
+            },
+            "type" : "object"
+          },
+          "type" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "JsonApiDocumentMeResource" : {
+        "properties" : {
+          "data" : {
+            "$ref" : "#/components/schemas/MeResource"
+          },
+          "errors" : {
+            "items" : {
+              "$ref" : "#/components/schemas/ErrorObject"
+            },
+            "type" : "array"
+          },
+          "included" : {
+            "items" : {
+              "$ref" : "#/components/schemas/IncludedResource"
+            },
+            "type" : "array"
+          },
+          "links" : {
+            "$ref" : "#/components/schemas/Links"
+          },
+          "meta" : {
+            "$ref" : "#/components/schemas/Meta"
+          }
+        },
+        "type" : "object"
+      },
+      "Links" : {
+        "properties" : {
+          "values" : {
+            "additionalProperties" : {
+              "type" : "string"
+            },
+            "type" : "object"
+          }
+        },
+        "type" : "object"
+      },
+      "MeResource" : {
+        "properties" : {
+          "email" : {
+            "type" : "string"
+          },
+          "roles" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          }
+        },
+        "required" : [ "email", "roles" ],
+        "type" : "object"
+      },
+      "Meta" : {
+        "properties" : {
+          "values" : {
+            "additionalProperties" : { },
+            "type" : "object"
+          }
+        },
+        "type" : "object"
+      },
+      "Relationship" : {
+        "properties" : {
+          "data" : { },
+          "links" : {
+            "$ref" : "#/components/schemas/Links"
+          }
+        },
+        "type" : "object"
+      }
+    }
+  },
+  "info" : {
+    "title" : "injeraye",
+    "version" : "1"
+  },
+  "openapi" : "3.1.0",
+  "paths" : {
+    "/office/me" : {
+      "get" : {
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/JsonApiDocumentMeResource"
+                }
+              }
+            },
+            "description" : "OK"
+          }
+        },
+        "tags" : [ "me-controller" ]
+      }
+    }
+  },
+  "servers" : [ {
+    "url" : "/api"
+  } ]
+}
