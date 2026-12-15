@@ -1,7 +1,7 @@
 # One workflow, one required check: ci-pass. It is green only when every job that had work to do passed.
-# The repository is public, so GitHub's standard runners cost nothing; the shared modules are private, so the
-# backend reads them with the PACKAGES_TOKEN secret (a classic token with read:packages only), and the frontend with
-# this run's own token. Pull requests from forks get no secrets; pull_request_target is never used.
+# The repository is public, so GitHub's standard runners cost nothing; the shared modules are private, so both halves
+# read them with the PACKAGES_TOKEN secret (a classic token with read:packages only). Pull requests from forks get no
+# secrets; pull_request_target is never used.
 name: CI
 
 on:
@@ -121,14 +121,12 @@ jobs:
     if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
-      packages: read
     defaults:
       run:
         working-directory: injeraye-frontend
     env:
-      PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The run's own token is refused for a package owned by a personal account, even with Actions access granted.
+      PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.3.0
         with:

@@ -17,8 +17,9 @@ Downloads made with such a token count against the registry owner's monthly allo
   environment variable `PACKAGES_TOKEN`. One variable works the same on a laptop, in CI and in a cloud session, and no
   token is ever written to a file. On a laptop, `./dev` takes it from `gh auth token` when it is not set.
 - **npm** reads `@gutu-dagmawi/trivium-i18n` from `npm.pkg.github.com`.
-- **CI** reads Maven with a secret, `PACKAGES_TOKEN`: a classic token that can only read packages. It reads npm with
-  its built-in token once the package grants this repository access.
+- **CI** reads Maven and npm with one secret, `PACKAGES_TOKEN`: a classic token that can only read packages. The
+  run's own token would cost nothing in transfer, but GitHub refused it for this package, which a personal account
+  owns, even with Actions access granted (15 Dec 2026).
 - **CI caches the downloads,** so a package is fetched only when its version changes.
 - **No workflow runs a fork's code with secrets.** Pull requests from forks get no secrets, and `pull_request_target`
   is never used.
