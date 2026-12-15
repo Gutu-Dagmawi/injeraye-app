@@ -1,0 +1,34 @@
+# Local development only: PostgreSQL 17 and a mail catcher, on ports that clash with no other Trivium project.
+# Started and stopped by ./dev up and ./dev down. Every password here opens a database on this machine alone.
+name: injeraye
+
+services:
+  postgres:
+    image: postgres:17-alpine # the one place the version is pinned; tests use the same
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev
+    ports:
+      - "127.0.0.1:5490:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./compose/postgres/roles.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d injeraye"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports:
+      - "127.0.0.1:1090:1025" # SMTP, where the backend sends
+      - "127.0.0.1:8095:8025" # the inbox, in a browser
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres:

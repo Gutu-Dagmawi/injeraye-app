@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Checks a commit message: a conventional subject, an optional "Refs: INJ-n" line, and no credit to an AI tool.
+# Turned on by ./dev check (git config core.hooksPath .githooks). CI runs the same check on every pull request.
+set -euo pipefail
+
+file="$1"
+subject="$(grep -v '^#' "$file" | head -n 1)"
+types='feat|fix|docs|refactor|test|build|ci|chore|perf|revert'
+
+if [[ "$subject" =~ ^(Merge|Revert\ \") ]]; then
+  exit 0
+fi
+if ! [[ "$subject" =~ ^($types)(\([a-z0-9-]+\))?!?:\ [^[:space:]].*$ ]]; then
+  echo "commit-msg: the subject must read 'type(scope): what changed', with type one of: ${types//|/, }" >&2
+  echo "  got: $subject" >&2
+  exit 1
+fi
+if (( ${#subject} > 72 )); then
+  echo "commit-msg: keep the subject to 72 characters (it has ${#subject})" >&2
+  exit 1
+fi
+if grep -v '^#' "$file" | grep -q -i -E '^refs:' && ! grep -v '^#' "$file" | grep -q -E '^Refs: INJ-[0-9]+(, INJ-[0-9]+)*$'; then
+  echo "commit-msg: write the issue line as 'Refs: INJ-12' (several: 'Refs: INJ-12, INJ-14')" >&2
+  exit 1
+fi
+if grep -v '^#' "$file" | grep -q -i -E 'co-authored-by:.*(claude|anthropic|copilot|openai|gpt|gemini|cursor|noreply@anthropic)|generated (with|by) .*(claude|ai\b|copilot|gpt)|🤖'; then
+  echo "commit-msg: no credit to an AI tool in a commit (the organization's rule)" >&2
+  exit 1
+fi

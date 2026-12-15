@@ -1,0 +1,49 @@
+# Weekly version updates, grouped so each ecosystem opens one pull request. Security updates arrive as soon as an
+# advisory lands, whatever the schedule. Each pull request runs CI like any other and merges only on ci-pass.
+# The shared modules are private: PACKAGES_TOKEN here is a Dependabot secret (the same read:packages token as the
+# Actions secret of that name).
+version: 2
+
+registries:
+  maven-trivium:
+    type: maven-repository
+    url: https://maven.pkg.github.com/Gutu-Dagmawi/trivium-packages
+    username: token
+    password: ${{ secrets.PACKAGES_TOKEN }}
+  npm-github:
+    type: npm-registry
+    url: https://npm.pkg.github.com
+    token: ${{ secrets.PACKAGES_TOKEN }}
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: maven
+    directory: /injeraye-backend
+    registries: [maven-trivium]
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    groups:
+      backend:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /injeraye-frontend
+    registries: [npm-github]
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+    groups:
+      frontend:
+        patterns: ["*"]

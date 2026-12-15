@@ -1,0 +1,18 @@
+# gitleaks's default rules, plus the values this repository commits on purpose. Each entry is one literal, with the
+# file that holds it and why it opens nothing: a literal can only excuse itself, where a path would excuse anything
+# pasted there later.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Development and test values that open nothing outside this machine or a test container"
+regexTarget = "secret"
+regexes = [
+  # injeraye-backend/src/main/resources/application-dev.yml: the local signing secret and sealing key.
+  '''^dev-only-jwt-secret-for-this-machine-alone-0001$''',
+  '''^ZGV2LW9ubHktc2VhbGluZy1rZXktMzItYnl0ZXMhISE=$''',
+  # injeraye-backend/src/test/resources/application-test.yml: the tests' signing secret and sealing key.
+  '''^test-only-jwt-secret-opens-nothing-anywhere-0001$''',
+  '''^dGVzdC1vbmx5LXNlYWxpbmcta2V5LTMyLWJ5dGVzISE=$''',
+]

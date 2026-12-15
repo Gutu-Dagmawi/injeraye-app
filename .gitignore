@@ -1,0 +1,23 @@
+# Local state of ./dev: process ids and logs
+.dev/
+
+# Secrets never live in the repository
+.env
+.env.*
+*.pem
+*.key
+
+# Java build output
+injeraye-backend/target/
+
+# Editors and systems
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Claude Code's personal settings (the shared ones are .claude/settings.json)
+.claude/settings.local.json
+
+# Python
+__pycache__/

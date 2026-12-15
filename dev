@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# The one entry point for local work. Run ./dev with no argument for the list.
+#
+# The shared modules come from a private registry, so Maven and pnpm read a token from PACKAGES_TOKEN. When it is
+# not set, this script takes it from the GitHub CLI's login (gh auth token), never printing it.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+backend="$root/injeraye-backend"
+frontend="$root/injeraye-frontend"
+state="$root/.dev"
+mkdir -p "$state"
+
+BACKEND_PORT=8090
+FRONTEND_PORT=3090
+POSTGRES_PORT=5490
+SMTP_PORT=1090
+INBOX_PORT=8095
+
+say() { printf '%s\n' "$*"; }
+fail() { printf 'dev: %s\n' "$*" >&2; exit 1; }
+
+packages_token() {
+  if [[ -z "${PACKAGES_TOKEN:-}" ]]; then
+    PACKAGES_TOKEN="$(gh auth token 2>/dev/null || true)"
+    [[ -n "$PACKAGES_TOKEN" ]] || fail "set PACKAGES_TOKEN to a token that can read packages, or sign in with: gh auth login"
+  fi
+  export PACKAGES_TOKEN
+}
+
+port_free() { ! (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+
+running() { [[ -f "$state/$1.pid" ]] && kill -0 "$(cat "$state/$1.pid")" 2>/dev/null; }
+
+stop() {
+  local name="$1"
+  if running "$name"; then
+    local pid
+    pid="$(cat "$state/$name.pid")"
+    # Each runs in its own process group (setsid), so the whole group stops: mvnw and its JVM, pnpm and next.
+    kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
+    for _ in $(seq 1 30); do kill -0 "$pid" 2>/dev/null || break; sleep 0.5; done
+    kill -KILL -- "-$pid" 2>/dev/null || true
+  fi
+  rm -f "$state/$name.pid"
+}
+
+wait_for() {
+  local what="$1" url="$2" log="$3"
+  for _ in $(seq 1 180); do
+    if curl -fsS -o /dev/null "$url" 2>/dev/null; then say "  $what is up: $url"; return 0; fi
+    sleep 1
+  done
+  fail "$what did not come up within 3 minutes; see $log"
+}
+
+cmd_check() {
+  local problems=0
+  need() {
+    local name="$1" have="$2" want="$3"
+    if [[ "$have" == "$want"* ]]; then say "  ok   $name $have"; else say "  FIX  $name: have '${have:-none}', need $want"; problems=$((problems + 1)); fi
+  }
+  say "This machine:"
+  need "Java" "$(java -version 2>&1 | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -1)" "25"
+  need "Node" "$(node --version 2>/dev/null | sed 's/^v//' | cut -d. -f1)" "24"
+  need "pnpm" "$(pnpm --version 2>/dev/null | cut -d. -f1)" "10"
+  need "Python" "$(python3 -c 'import sys; print(sys.version_info >= (3, 11))' 2>/dev/null)" "True"
+  if docker info >/dev/null 2>&1; then say "  ok   Docker is running"; else say "  FIX  Docker is not running"; problems=$((problems + 1)); fi
+  if [[ -n "${PACKAGES_TOKEN:-}" ]] || gh auth token >/dev/null 2>&1; then
+    say "  ok   a packages token (PACKAGES_TOKEN, or the GitHub CLI's login)"
+  else
+    say "  FIX  no packages token: set PACKAGES_TOKEN, or run gh auth login"; problems=$((problems + 1))
+  fi
+  git -C "$root" config core.hooksPath .githooks
+  say "  ok   commit messages are checked (.githooks)"
+  if (( problems > 0 )); then fail "$problems thing(s) to fix"; fi
+}
+
+cmd_up() {
+  packages_token
+  say "Starting PostgreSQL and Mailpit..."
+  docker compose -f "$root/compose.yaml" up -d --wait
+  if ! running backend; then
+    port_free "$BACKEND_PORT" || fail "port $BACKEND_PORT is taken by something else"
+    say "Starting the backend (log: .dev/backend.log)..."
+    (cd "$backend" && setsid ./mvnw -B -ntp -q spring-boot:run -Dspring-boot.run.profiles=dev \
+      >"$state/backend.log" 2>&1 & echo $! >"$state/backend.pid")
+  fi
+  if ! running frontend; then
+    port_free "$FRONTEND_PORT" || fail "port $FRONTEND_PORT is taken by something else"
+    say "Starting the frontend (log: .dev/frontend.log)..."
+    (cd "$frontend" && setsid pnpm dev >"$state/frontend.log" 2>&1 & echo $! >"$state/frontend.pid")
+  fi
+  wait_for "the backend" "http://localhost:$BACKEND_PORT/api/actuator/health" ".dev/backend.log"
+  wait_for "the frontend" "http://localhost:$FRONTEND_PORT/" ".dev/frontend.log"
+  say "  mail inbox: http://localhost:$INBOX_PORT"
+}
+
+cmd_down() {
+  stop frontend
+  stop backend
+  docker compose -f "$root/compose.yaml" stop
+  local port
+  for port in "$BACKEND_PORT" "$FRONTEND_PORT" "$POSTGRES_PORT" "$SMTP_PORT" "$INBOX_PORT"; do
+    port_free "$port" || fail "port $port is still taken"
+  done
+  say "Stopped; every port is free. (The database keeps its data: docker compose down -v forgets it.)"
+}
+
+cmd_status() {
+  docker compose -f "$root/compose.yaml" ps --format 'table {{.Service}}\t{{.Status}}'
+  local name
+  for name in backend frontend; do
+    if running "$name"; then say "$name: running (pid $(cat "$state/$name.pid"))"; else say "$name: stopped"; fi
+  done
+  if ! curl -fsS "http://localhost:$BACKEND_PORT/api/actuator/health" 2>/dev/null; then say "health: no answer"; else echo; fi
+}
+
+cmd_logs() {
+  case "${1:-backend}" in
+    backend | frontend) tail -n 200 -f "$state/$1.log" ;;
+    db | postgres) docker compose -f "$root/compose.yaml" logs -f postgres ;;
+    mail | mailpit) docker compose -f "$root/compose.yaml" logs -f mailpit ;;
+    *) fail "logs of what? backend, frontend, db or mail" ;;
+  esac
+}
+
+cmd_contracts() {
+  packages_token
+  say "Writing contracts/ from the code..."
+  (cd "$backend" && ./mvnw -B -ntp -q verify -Dcontracts.write=true -Dit.test=ContractSnapshotIT \
+    -Dtest=NoUnitTests -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true)
+  say "Generating the frontend's API types..."
+  (cd "$frontend" && pnpm -s api:types)
+}
+
+cmd_verify() {
+  packages_token
+  running backend && fail "stop the running backend first (./dev down): one heavy job at a time on this machine"
+  say "Backend: format, compile, unit and integration tests, coverage..."
+  (cd "$backend" && ./mvnw -B -ntp spotless:check verify)
+  say "Frontend: lint, types, tests, catalogs, API types, build..."
+  (cd "$frontend" && pnpm -s lint && pnpm -s typecheck && pnpm -s test && pnpm -s i18n:check && pnpm -s api:check \
+    && pnpm -s build)
+  say "Repository checks..."
+  python3 -I "$root/scripts/check_repo.py"
+  say "All green."
+}
+
+usage() {
+  cat <<EOF
+./dev check       is everything this machine needs here? (also turns on the commit-message check)
+./dev up          PostgreSQL and Mailpit in Docker, then the backend (:$BACKEND_PORT) and the frontend (:$FRONTEND_PORT)
+./dev down        stop all of it, and prove every port is free
+./dev status      what is running
+./dev logs [x]    follow a log: backend (default), frontend, db or mail
+./dev contracts   rewrite contracts/ from the code, then the frontend's API types
+./dev verify      everything CI checks, on this machine
+EOF
+}
+
+case "${1:-}" in
+  check) cmd_check ;;
+  up) cmd_up ;;
+  down) cmd_down ;;
+  status) cmd_status ;;
+  logs) shift; cmd_logs "$@" ;;
+  contracts) cmd_contracts ;;
+  verify) cmd_verify ;;
+  *) usage ;;
+esac

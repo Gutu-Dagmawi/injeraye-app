@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.jar binary
+# Generated from the code; reviewed as a whole, never merged by hand
+contracts/*.json linguist-generated=true
+injeraye-frontend/src/clients/api/*.ts linguist-generated=true
+injeraye-frontend/pnpm-lock.yaml linguist-generated=true -diff
