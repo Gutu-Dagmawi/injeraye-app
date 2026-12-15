@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] Docs that describe the changed thing are updated ([CONTRIBUTING](CONTRIBUTING.md#definition-of-done)).
+- [ ] Docs that describe the changed thing are updated (CONTRIBUTING.md, Definition of Done).
 - [ ] New words a person reads are in both catalogs, Amharic and English.
 - [ ] A UI change follows an accepted design proposal.
 - [ ] A route change carries its regenerated contract (`./dev contracts`).
