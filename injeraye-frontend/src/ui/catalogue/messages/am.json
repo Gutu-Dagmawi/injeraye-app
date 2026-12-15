@@ -1,0 +1,298 @@
+{
+  "catalogue.title": {
+    "message": "የዲዛይን ሥርዓት",
+    "source": "4a866105"
+  },
+  "catalogue.intro": {
+    "message": "ጃካራንዳ፦ ረጋ ያለ ጥንቃቄ። ነጭ፣ ጥቁር እና አንድ ለስላሳ ወይን ጠጅ ቀለም፤ ሥራውን የሚሠሩት ፊደልና ክፍተት ናቸው። እያንዳንዱ ገጽ የሚሠራው በዚህ ገጽ ላይ ካሉት ነው።",
+    "source": "02be781a"
+  },
+  "catalogue.colour.title": {
+    "message": "ቀለም",
+    "source": "3a9dfa58"
+  },
+  "catalogue.colour.surface": {
+    "message": "ገጽ",
+    "source": "0905f7f5"
+  },
+  "catalogue.colour.ground": {
+    "message": "መደብ",
+    "source": "151bf493"
+  },
+  "catalogue.colour.text": {
+    "message": "ጽሑፍ",
+    "source": "f089d622"
+  },
+  "catalogue.colour.text-muted": {
+    "message": "ቀላል ጽሑፍ",
+    "source": "26b55338"
+  },
+  "catalogue.colour.line": {
+    "message": "መስመር",
+    "source": "d7852cd0"
+  },
+  "catalogue.colour.field": {
+    "message": "የሳጥን ጠርዝ",
+    "source": "a3b04fcb"
+  },
+  "catalogue.colour.accent": {
+    "message": "ወይን ጠጅ",
+    "source": "2a364288"
+  },
+  "catalogue.colour.accent-text": {
+    "message": "ማገናኛ",
+    "source": "a6a32dbc"
+  },
+  "catalogue.colour.accent-tint": {
+    "message": "አበባ",
+    "source": "fe689170"
+  },
+  "catalogue.colour.accent-wash": {
+    "message": "የተመረጠ",
+    "source": "57fd7a0c"
+  },
+  "catalogue.colour.ok": {
+    "message": "ተሟልቷል",
+    "source": "11a6767d"
+  },
+  "catalogue.colour.warn": {
+    "message": "በመጠባበቅ ላይ",
+    "source": "6e293a8c"
+  },
+  "catalogue.colour.danger": {
+    "message": "ችግር",
+    "source": "a1c5ae7b"
+  },
+  "catalogue.type.title": {
+    "message": "ፊደል",
+    "source": "baaddf70"
+  },
+  "catalogue.type.sample": {
+    "message": "አስተናጋጅ፣ 3 ሰዎች",
+    "source": "be9476e8"
+  },
+  "catalogue.type.display": {
+    "message": "የገጽ ርዕስ",
+    "source": "02660ffe"
+  },
+  "catalogue.type.title1": {
+    "message": "ርዕስ",
+    "source": "7e8cd205"
+  },
+  "catalogue.type.title2": {
+    "message": "ክፍል",
+    "source": "dfca5da5"
+  },
+  "catalogue.type.title3": {
+    "message": "ንዑስ ክፍል",
+    "source": "8570a2e1"
+  },
+  "catalogue.type.body": {
+    "message": "ዋና ጽሑፍ",
+    "source": "6ccaa641"
+  },
+  "catalogue.type.label": {
+    "message": "መለያ",
+    "source": "0e66373f"
+  },
+  "catalogue.type.small": {
+    "message": "ትንሽ ጽሑፍ",
+    "source": "5263293f"
+  },
+  "catalogue.type.caption": {
+    "message": "ማብራሪያ",
+    "source": "87d296ec"
+  },
+  "catalogue.controls.title": {
+    "message": "መቆጣጠሪያዎች",
+    "source": "799c2691"
+  },
+  "catalogue.controls.buttons": {
+    "message": "አዝራሮች",
+    "source": "d452583a"
+  },
+  "catalogue.controls.fields": {
+    "message": "የመሙያ ሳጥኖች",
+    "source": "616f48c1"
+  },
+  "catalogue.controls.choices": {
+    "message": "ምርጫዎች",
+    "source": "2f75b64a"
+  },
+  "catalogue.controls.views": {
+    "message": "የዝርዝር እይታዎች",
+    "source": "659e8487"
+  },
+  "catalogue.controls.links": {
+    "message": "ማገናኛዎች",
+    "source": "9024c197"
+  },
+  "catalogue.button.primary": {
+    "message": "የቃለ መጠይቅ ሰዓቶችን ያቅርቡ",
+    "source": "3f363c40"
+  },
+  "catalogue.button.secondary": {
+    "message": "ለቃለ መጠይቅ ይጋብዙ",
+    "source": "d4b566d7"
+  },
+  "catalogue.button.quiet": {
+    "message": "ይበልጥ የሚስማሙ መጀመሪያ",
+    "source": "e8367553"
+  },
+  "catalogue.button.large": {
+    "message": "ቀጥል",
+    "source": "31fbef16"
+  },
+  "catalogue.field.last-work.label": {
+    "message": "በመጨረሻ የሠሩበት ቦታ",
+    "source": "fe8bd6fe"
+  },
+  "catalogue.field.last-work.value": {
+    "message": "ፒያሳ አካባቢ ያለ ካፌ",
+    "source": "71210b61"
+  },
+  "catalogue.field.last-work.description": {
+    "message": "ለምሳሌ፦ ሆቴል፣ ካፌ ወይም ምግብ ቤት።",
+    "source": "fb6764e3"
+  },
+  "catalogue.field.email.label": {
+    "message": "ኢሜይል",
+    "source": "969ccbd3"
+  },
+  "catalogue.field.email.error": {
+    "message": "የኢሜይል አድራሻ ያስገቡ፤ ለምሳሌ name@example.com።",
+    "source": "3eac588b"
+  },
+  "catalogue.field.note.label": {
+    "message": "የስልክ ቃለ መጠይቅ ማስታወሻ",
+    "source": "094e4db8"
+  },
+  "catalogue.field.note.value": {
+    "message": "10:40 ላይ ተነጋገርን። ቦሌ ባለ ቡና ቤት ሦስት ዓመት ሠርታለች፤ ሁለት አዳዲስ ባሬስታዎችን አሠልጥናለች።",
+    "source": "5dda1735"
+  },
+  "catalogue.choice.years.label": {
+    "message": "ይህን ሥራ ለስንት ዓመት ሠርተዋል?",
+    "source": "ec9c409b"
+  },
+  "catalogue.choice.years.new": {
+    "message": "ገና ጀማሪ ነኝ",
+    "source": "a2470829"
+  },
+  "catalogue.choice.years.one-to-two": {
+    "message": "1–2 ዓመት",
+    "source": "5924baa9"
+  },
+  "catalogue.choice.years.three-to-five": {
+    "message": "3–5 ዓመት",
+    "source": "e609e63f"
+  },
+  "catalogue.choice.years.over-five": {
+    "message": "ከ5 ዓመት በላይ",
+    "source": "3defefaa"
+  },
+  "catalogue.choice.night.label": {
+    "message": "የማታ ፈረቃ መሥራት ይችላሉ?",
+    "source": "a7f3f5c6"
+  },
+  "catalogue.choice.night.yes": {
+    "message": "አዎ፣ እችላለሁ",
+    "source": "9a48ca6e"
+  },
+  "catalogue.choice.night.no": {
+    "message": "አልችልም",
+    "source": "1ea442a1"
+  },
+  "catalogue.choice.night.error": {
+    "message": "እባክዎ አንዱን ይምረጡ።",
+    "source": "1c16ddf2"
+  },
+  "catalogue.segmented.label": {
+    "message": "ደረጃ",
+    "source": "de838855"
+  },
+  "catalogue.segmented.new": {
+    "message": "አዲስ",
+    "source": "18fdd549"
+  },
+  "catalogue.segmented.screened": {
+    "message": "የተመረመሩ",
+    "source": "a62f9212"
+  },
+  "catalogue.segmented.shortlisted": {
+    "message": "የተመረጡ",
+    "source": "2c39e9a0"
+  },
+  "catalogue.segmented.not-suitable": {
+    "message": "የማይመጥኑ",
+    "source": "a6fdeb70"
+  },
+  "catalogue.segmented.count": {
+    "message": "{$count :trivium:count}",
+    "source": "05cfbf39"
+  },
+  "catalogue.link.back": {
+    "message": "ሁሉም ጥያቄዎች",
+    "source": "f3b02766"
+  },
+  "catalogue.content.title": {
+    "message": "ሁኔታዎችና ምልክቶች",
+    "source": "1d24db4e"
+  },
+  "catalogue.content.states": {
+    "message": "ሁኔታዎች",
+    "source": "2f6e9dae"
+  },
+  "catalogue.content.notices": {
+    "message": "ማሳሰቢያዎች",
+    "source": "00a05fce"
+  },
+  "catalogue.content.people": {
+    "message": "ሰዎች",
+    "source": "7db20897"
+  },
+  "catalogue.content.progress": {
+    "message": "ሂደት",
+    "source": "4664827f"
+  },
+  "catalogue.status.ok": {
+    "message": "ሁሉም ተሟልቷል",
+    "source": "32edc52f"
+  },
+  "catalogue.status.warn": {
+    "message": "ማጣቀሻ በመጠባበቅ ላይ",
+    "source": "b52e9376"
+  },
+  "catalogue.status.danger": {
+    "message": "መላክ አልተቻለም",
+    "source": "b2f8ae95"
+  },
+  "catalogue.badge.due": {
+    "message": "የእጩዎች ዝርዝር በ2 ቀን ውስጥ ይጠበቃል",
+    "source": "2b0178ee"
+  },
+  "catalogue.notice.disclosure": {
+    "message": "ስልክ ቁጥሮች፣ የአባት ስሞችና ሰነዶች የሚጋሩት ቅጥሩን ሲያረጋግጡ ነው።",
+    "source": "f1d251da"
+  },
+  "catalogue.notice.view-only": {
+    "message": "ለማየት ብቻ፤ በሆቴልዎ ስምና በዛሬው ቀን ምልክት የተደረገበት።",
+    "source": "ef417438"
+  },
+  "catalogue.steps.form": {
+    "message": "ደረጃ 2 ከ3",
+    "source": "a239df1b"
+  },
+  "catalogue.steps.trust": {
+    "message": "ማጣቀሻዎች ተረጋግጠዋል፤ ከ6 ደረጃዎች 4ኛው",
+    "source": "6749d676"
+  },
+  "catalogue.sample.candidate": {
+    "message": "ሐና",
+    "source": "d3fc3547"
+  },
+  "catalogue.sample.applicant": {
+    "message": "ሊያ ተስፋዬ",
+    "source": "674e33e9"
+  }
+}
