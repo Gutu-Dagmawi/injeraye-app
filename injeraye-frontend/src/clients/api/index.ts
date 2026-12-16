@@ -10,6 +10,7 @@ import type { paths as AuthPaths } from "./auth";
 import type { paths as OfficePaths } from "./office";
 
 export type { components as AuthSchemas } from "./auth";
+export type AuthClient = Client<AuthPaths>;
 export type { components as OfficeSchemas } from "./office";
 
 export interface ClientOptions {
@@ -17,6 +18,8 @@ export interface ClientOptions {
   readonly baseUrl?: string;
   /** The access token, kept in memory only: never in storage a script could read later. */
   readonly accessToken?: () => string | undefined;
+  /** In place of the browser's `fetch`: a test answers as the backend would. */
+  readonly fetch?: typeof globalThis.fetch;
 }
 
 function bearer(accessToken: () => string | undefined): Middleware {
@@ -32,7 +35,11 @@ function bearer(accessToken: () => string | undefined): Middleware {
 }
 
 function client<Paths extends object>(options: ClientOptions): Client<Paths> {
-  const made = createClient<Paths>({ baseUrl: options.baseUrl ?? "/api", credentials: "same-origin" });
+  const made = createClient<Paths>({
+    baseUrl: options.baseUrl ?? "/api",
+    credentials: "same-origin",
+    ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
+  });
   if (options.accessToken !== undefined) {
     made.use(bearer(options.accessToken));
   }

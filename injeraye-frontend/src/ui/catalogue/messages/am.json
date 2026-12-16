@@ -294,5 +294,85 @@
   "catalogue.sample.applicant": {
     "message": "ሊያ ተስፋዬ",
     "source": "674e33e9"
+  },
+  "catalogue.controls.codes": {
+    "message": "ኮዶችና የይለፍ ቃሎች",
+    "source": "dc0f6473"
+  },
+  "catalogue.code.app": {
+    "message": "ከመተግበሪያው የተገኘ ኮድ",
+    "source": "109de3e8"
+  },
+  "catalogue.code.email": {
+    "message": "ከኢሜይሉ የደረሰዎት ኮድ",
+    "source": "5cab1e5c"
+  },
+  "catalogue.code.wrong": {
+    "message": "ኮዱ ትክክል አይደለም፣ ወይም ከ15 ደቂቃ በላይ ቆይቷል።",
+    "source": "8a0849bd"
+  },
+  "catalogue.password.label": {
+    "message": "አዲስ የይለፍ ቃል",
+    "source": "3dd9df44"
+  },
+  "catalogue.password.show": {
+    "message": "አሳይ",
+    "source": "0df6f1ca"
+  },
+  "catalogue.password.hide": {
+    "message": "ደብቅ",
+    "source": "ac20a57b"
+  },
+  "catalogue.content.problems": {
+    "message": "ችግሮችና ማረጋገጫ ዝርዝሮች",
+    "source": "3f8c1571"
+  },
+  "catalogue.alert.title": {
+    "message": "ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።",
+    "source": "8645fd17"
+  },
+  "catalogue.alert.body": {
+    "message": "በተከታታይ 5 ጊዜ ከተሳሳቱ መግባት ይቆማል።",
+    "source": "f93d153c"
+  },
+  "catalogue.checklist.title": {
+    "message": "የይለፍ ቃሉ የሚያስፈልገው",
+    "source": "2498c414"
+  },
+  "catalogue.checklist.length": {
+    "message": "ቢያንስ 12 ፊደላት፣ ቁጥሮች ወይም ምልክቶች",
+    "source": "eb3d243f"
+  },
+  "catalogue.checklist.sign": {
+    "message": "እንደ # ! ወይም ? ያለ ምልክት",
+    "source": "2398538b"
+  },
+  "catalogue.checklist.done": {
+    "message": "ተሟልቷል",
+    "source": "a4c3ed04"
+  },
+  "catalogue.checklist.todo": {
+    "message": "ገና ይቀራል",
+    "source": "fb7db169"
+  },
+  "catalogue.content.sign-in": {
+    "message": "የፊት በር",
+    "source": "e38ca850"
+  },
+  "catalogue.wordmark.product": {
+    "message": "እንጀራዬ",
+    "source": "05013468"
+  },
+  "catalogue.wordmark.place": {
+    "message": "ቢሮ",
+    "source": "5cc3f828"
+  },
+  "catalogue.qr.label": {
+    "message": "በማረጋገጫ መተግበሪያ የሚቃኝ ካሬ ኮድ",
+    "source": "f439e278"
+  },
+  "catalogue.language.name": {
+    "message": "አማርኛ",
+    "source": "ba118bf7"
   }
 }

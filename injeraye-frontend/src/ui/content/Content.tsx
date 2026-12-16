@@ -39,21 +39,101 @@ export function Badge({ tone, icon, children }: BadgeProps) {
 }
 
 export interface NoticeProps {
-  /** One or more short rules, each with its sign. */
-  readonly items: readonly { readonly icon: IconName; readonly text: ReactNode }[];
+  /** One or more short rules, each with its sign; `ok` colours the sign of something done, such as a saved password. */
+  readonly items: readonly { readonly icon: IconName; readonly text: ReactNode; readonly tone?: "ok" }[];
+  /** `status`: the notice reports what just happened, so a screen reader says it when it appears. */
+  readonly role?: "status";
 }
 
 /** A quiet line of rules the reader should know, such as what an employer cannot see yet. */
-export function Notice({ items }: NoticeProps) {
+export function Notice({ items, role }: NoticeProps) {
   return (
-    <div className={cx(styles.notice)}>
+    <div className={cx(styles.notice)} role={role}>
       {items.map((item, index) => (
-        <span key={index} className={cx(styles.noticeItem)}>
+        <span key={index} className={cx(styles.noticeItem, item.tone === "ok" && styles.noticeOk)}>
           <Icon name={item.icon} size="small" />
           {item.text}
         </span>
       ))}
     </div>
+  );
+}
+
+export interface AlertProps {
+  /** What went wrong, in one line. */
+  readonly title: string;
+  /** What it means and what to do now. */
+  readonly children?: ReactNode;
+}
+
+/**
+ * What went wrong with a whole form, such as a refused sign-in, above its fields. A screen reader says it as soon as
+ * it appears; a single field's problem is said under that field instead.
+ */
+export function Alert({ title, children }: AlertProps) {
+  return (
+    <div role="alert" className={cx(styles.alert)}>
+      <Icon name="alert" size="small" />
+      <span className={cx(styles.alertWords)}>
+        <span className={cx(styles.alertTitle)}>{title}</span>
+        {children !== undefined && <span>{children}</span>}
+      </span>
+    </div>
+  );
+}
+
+export interface ChecklistProps {
+  /** For a field to point at with `aria-describedby`, so a screen reader reads the list with it. */
+  readonly id?: string;
+  readonly title: string;
+  readonly items: readonly { readonly text: string; readonly done: boolean }[];
+  /** Words a screen reader says after each item, since the sign alone says it to the eye. */
+  readonly doneLabel: string;
+  readonly todoLabel: string;
+}
+
+/** What something still needs, ticked off as it is met, such as the rules of a new password while it is typed. */
+export function Checklist({ id, title, items, doneLabel, todoLabel }: ChecklistProps) {
+  return (
+    <div id={id} className={cx(styles.checklist)}>
+      <span className={cx(styles.checklistTitle)}>{title}</span>
+      <ul className={cx(styles.checklistItems)}>
+        {items.map((item) => (
+          <li key={item.text} className={cx(styles.checklistItem, item.done && styles.checklistDone)}>
+            <Icon name={item.done ? "check" : "circle"} size="small" strong={item.done} />
+            <span>
+              {item.text}
+              <span className={cx(styles.unseen)}>{item.done ? doneLabel : todoLabel}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export interface WordmarkProps {
+  /** The product's name, in the reader's language. */
+  readonly product: string;
+  /** Which part of the product this is, such as the office. */
+  readonly place: string;
+}
+
+/** The jacaranda flower and the product's name: the top of a page that has no navigation yet. */
+export function Wordmark({ product, place }: WordmarkProps) {
+  return (
+    <span className={cx(styles.wordmark)}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={cx(styles.flower)}>
+        <circle cx="12" cy="6.2" r="3.6" />
+        <circle cx="17.6" cy="10.3" r="3.6" className={cx(styles.petalLight)} />
+        <circle cx="15.5" cy="16.9" r="3.6" className={cx(styles.petalLighter)} />
+        <circle cx="8.5" cy="16.9" r="3.6" className={cx(styles.petalLight)} />
+        <circle cx="6.4" cy="10.3" r="3.6" className={cx(styles.petalLighter)} />
+        <circle cx="12" cy="12" r="2.2" className={cx(styles.flowerHeart)} />
+      </svg>
+      <span>{product}</span>
+      <span className={cx(styles.wordmarkPlace)}>{place}</span>
+    </span>
   );
 }
 

@@ -1,0 +1,179 @@
+/* Staff sign-in: one form a step, inside the office's sign-in card. Every value is a token. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  font-size: var(--font-size-title-2);
+}
+
+/* The heading takes focus only from the page, when a step opens with nothing to fill; no key can reach it. */
+.title:focus-visible {
+  outline: none;
+}
+
+.lead {
+  font-size: var(--font-size-label);
+  color: var(--colour-text-muted);
+}
+
+/* The first sign-in's three steps: the bar, then "Step 2 of 3". */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.caption {
+  font-size: var(--font-size-caption);
+  color: var(--colour-text-muted);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Links stacked under the main button, each a full touch target tall, all on one edge. */
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.links > * {
+  min-height: var(--size-target);
+  font-size: var(--font-size-label);
+}
+
+/* The app's set-up: numbered instructions whose contents span the card. */
+.instructions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.instruction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stepHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-regular);
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  border-radius: var(--radius-round);
+  background: var(--colour-ground);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-title);
+}
+
+/* The words sit on the number's middle line, however many lines they run to. */
+.stepWords {
+  padding-top: calc((var(--space-7) - var(--line-height-body) * 1em) / 2);
+}
+
+.scan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--colour-ground);
+}
+
+.key {
+  flex: 1 1 10rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--colour-text-muted);
+}
+
+/* The key in groups of four, two to a line, so it never breaks in the middle of a group. */
+.keyGroups {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  font-family: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-strong);
+  font-variant-numeric: tabular-nums;
+  color: var(--colour-text);
+}
+
+/* The recovery codes, two columns on the ground colour, with copy and print under them. */
+.codes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-control);
+  background: var(--colour-ground);
+}
+
+.codeList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: var(--font-weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.codeList li {
+  padding: var(--space-1) 0;
+}
+
+.codeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* On paper, only the codes and what they are for. */
+@media print {
+  .codeActions,
+  .actions {
+    display: none;
+  }
+}

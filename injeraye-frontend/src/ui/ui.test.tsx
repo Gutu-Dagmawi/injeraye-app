@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { initials, Steps } from "@/ui/content";
-import { Button, ChoiceGroup, TextField } from "@/ui/controls";
+import { Alert, Checklist, initials, QrCode, qrPath, Steps } from "@/ui/content";
+import { Button, ChoiceGroup, CodeField, normaliseCode, PasswordField, TextField } from "@/ui/controls";
 import { Icon } from "@/ui/icon";
 
 /**
@@ -12,7 +12,7 @@ import { Icon } from "@/ui/icon";
 
 const html = (element: React.ReactElement) => renderToStaticMarkup(element);
 const attribute = (markup: string, tag: string, name: string): string | undefined =>
-  new RegExp(`<${tag}\\b[^>]*\\s${name}="([^"]*)"`).exec(markup)?.[1];
+  new RegExp(`<${tag}\\b[^>]*\\s${name}="([^"]*)"`, "i").exec(markup)?.[1];
 
 describe("TextField", () => {
   it("ties its label to its input", () => {
@@ -85,5 +85,63 @@ describe("content", () => {
     expect(markup.match(/<span/g)).toHaveLength(3);
     expect(attribute(markup, "div", "aria-hidden")).toBe("true");
     expect(attribute(html(<Steps done={4} total={6} label="Step 4 of 6" />), "div", "aria-label")).toBe("Step 4 of 6");
+  });
+});
+
+describe("CodeField", () => {
+  it("is one field for the whole code, named by its label, with the boxes hidden from a screen reader", () => {
+    const markup = html(<CodeField label="Code" groups={[3, 3]} characters="digits" value="4829" onChange={() => undefined} />);
+    expect(markup.match(/<input\b/g)).toHaveLength(1);
+    expect(attribute(markup, "label", "for")).toBe(attribute(markup, "input", "id"));
+    expect(attribute(markup, "input", "autocomplete")).toBe("one-time-code");
+    expect(attribute(markup, "input", "inputmode")).toBe("numeric");
+    expect(markup).toContain('aria-hidden="true"');
+  });
+
+  it("forgives a pasted code's dash, spaces and small letters, and keeps no more than the boxes", () => {
+    expect(normaliseCode(" k7qm-3xpa ", "letters", 8)).toBe("K7QM3XPA");
+    expect(normaliseCode("482 931 7", "digits", 6)).toBe("482931");
+    expect(normaliseCode("48a2", "digits", 6)).toBe("482");
+  });
+});
+
+describe("PasswordField", () => {
+  it("hides the password, and offers a button to show it", () => {
+    const markup = html(<PasswordField label="Password" autoComplete="current-password" showLabel="Show" hideLabel="Hide" />);
+    expect(attribute(markup, "input", "type")).toBe("password");
+    expect(markup).toMatch(/<button\b[^>]*>.*Show<\/button>/);
+  });
+});
+
+describe("Alert and Checklist", () => {
+  it("says a refusal as soon as it appears", () => {
+    expect(attribute(html(<Alert title="The email or password is not right." />), "div", "role")).toBe("alert");
+  });
+
+  it("says each rule's state in words, not only by its sign", () => {
+    const markup = html(
+      <Checklist
+        title="Your password needs"
+        doneLabel="done"
+        todoLabel="still needed"
+        items={[
+          { text: "A number (0–9)", done: true },
+          { text: "A sign", done: false },
+        ]}
+      />,
+    );
+    expect(markup).toContain("done");
+    expect(markup).toContain("still needed");
+  });
+});
+
+describe("QrCode", () => {
+  it("draws the same code for the same address, named for a screen reader", () => {
+    const value = "otpauth://totp/injeraye:hana%40injeraye.test?secret=JBSWY3DPEHPK3PXP&issuer=injeraye";
+    expect(qrPath(value)).toEqual(qrPath(value));
+    expect(qrPath(value).path).toMatch(/^M\d/);
+    const markup = html(<QrCode value={value} label="Square code to scan" />);
+    expect(attribute(markup, "svg", "role")).toBe("img");
+    expect(attribute(markup, "svg", "aria-label")).toBe("Square code to scan");
   });
 });

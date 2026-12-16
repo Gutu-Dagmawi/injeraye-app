@@ -294,5 +294,85 @@
   "catalogue.sample.applicant": {
     "message": "Liya Tesfaye",
     "description": "An invented applicant's full name on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.controls.codes": {
+    "message": "Codes and passwords",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.code.app": {
+    "message": "Code from the app",
+    "description": "A sample label for the six boxes of an authenticator app's code, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.code.email": {
+    "message": "Code from the email",
+    "description": "A sample label for the eight boxes of an emailed code, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.code.wrong": {
+    "message": "That code is not right, or it is more than 15 minutes old.",
+    "description": "A sample error under an emailed code, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.password.label": {
+    "message": "New password",
+    "description": "A sample label for a password field, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.password.show": {
+    "message": "Show",
+    "description": "The button inside a sample password field that shows what was typed, on the design system page, which shows staff and developers what every screen is built from. Short: it sits inside the field."
+  },
+  "catalogue.password.hide": {
+    "message": "Hide",
+    "description": "The same button once the password shows, on the design system page, which shows staff and developers what every screen is built from. Short: it sits inside the field."
+  },
+  "catalogue.content.problems": {
+    "message": "Problems and checklists",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.alert.title": {
+    "message": "The email or password is not right.",
+    "description": "A sample problem with a whole form, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.alert.body": {
+    "message": "After 5 wrong tries in a row, sign-in stops.",
+    "description": "Under the sample problem, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.checklist.title": {
+    "message": "Your password needs",
+    "description": "Above a sample checklist, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.checklist.length": {
+    "message": "At least 12 letters, numbers or signs",
+    "description": "A sample line of a checklist, met, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.checklist.sign": {
+    "message": "A sign, such as # ! or ?",
+    "description": "A sample line of a checklist, not met yet, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.checklist.done": {
+    "message": "done",
+    "description": "Read by a screen reader after a met line of the sample checklist, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.checklist.todo": {
+    "message": "still needed",
+    "description": "Read by a screen reader after a line not met yet, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.content.sign-in": {
+    "message": "The front door",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from: the wordmark and the square code to scan."
+  },
+  "catalogue.wordmark.product": {
+    "message": "injeraye",
+    "description": "The product's name in the sample wordmark, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.wordmark.place": {
+    "message": "office",
+    "description": "Beside the product's name in the sample wordmark, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.qr.label": {
+    "message": "Square code to scan with the authenticator app",
+    "description": "Read by a screen reader for the sample QR code, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.language.name": {
+    "message": "English",
+    "description": "This language's own name, written in it, on a sample language switch on the design system page, which shows staff and developers what every screen is built from. Each switch shows its language's name in that language."
   }
 }

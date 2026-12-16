@@ -30,6 +30,22 @@ export const DEFAULT_LANGUAGE: RealLanguage = "am";
 /** The cookie that keeps a person's own choice of language. It holds the language's tag and nothing else. */
 export const LANGUAGE_COOKIE = "injeraye-language";
 
+/** The language a switch offers: English on an Amharic page, Amharic on any other. */
+export function otherLanguage(language: Language): RealLanguage {
+  return language === "am" ? "en" : "am";
+}
+
+/** A year, in seconds: how long the language cookie keeps a person's choice. */
+const LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365;
+
+/**
+ * Keeps a person's choice of language in {@link LANGUAGE_COOKIE}, for every page of the site. Runs in the browser,
+ * where the person chose; the next request reads it.
+ */
+export function rememberLanguage(language: RealLanguage): void {
+  document.cookie = `${LANGUAGE_COOKIE}=${language}; Path=/; Max-Age=${String(LANGUAGE_COOKIE_AGE)}; SameSite=Lax; Secure`;
+}
+
 /**
  * A unit's catalogs, under the unit's own name: its `messages/en.json` and `messages/am.json`. A missing language or
  * id is a compile error.

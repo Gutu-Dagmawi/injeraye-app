@@ -14,7 +14,21 @@ import { filesUnder, isSource, rel, SRC } from "./architecture/sourceTree";
  * `variant="primary"`, an icon's `name`, a status's `tone="ok"`, React Aria's `slot="description"`. The engine reads
  * every other string given to a prop as text.
  */
-const NON_TEXT_PROPS = ["variant", "size", "icon", "tone", "slot", "selectionMode", "strokeLinecap", "strokeLinejoin"];
+const NON_TEXT_PROPS = [
+  "variant",
+  "size",
+  "icon",
+  "tone",
+  "slot",
+  "selectionMode",
+  "strokeLinecap",
+  "strokeLinejoin",
+  "shapeRendering",
+  "characters",
+  "translate",
+  "autoCapitalize",
+  "autoCorrect",
+];
 
 describe("no screen text in code", () => {
   it("writes no word a person reads in a component", () => {

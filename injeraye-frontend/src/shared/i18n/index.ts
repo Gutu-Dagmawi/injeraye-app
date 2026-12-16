@@ -8,6 +8,8 @@ export {
   DEFAULT_LANGUAGE,
   LANGUAGE_COOKIE,
   LANGUAGES,
+  otherLanguage,
+  rememberLanguage,
   type Language,
   type LanguageSources,
   type RealLanguage,

@@ -107,3 +107,133 @@
   box-shadow: var(--shadow-raised);
   overflow: hidden;
 }
+
+/* A notice's sign for something done, such as a saved password. */
+.noticeOk svg {
+  color: var(--colour-ok);
+}
+
+/* What went wrong with a whole form: the red edge, the sign and the words. */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  box-shadow: inset 0 0 0 var(--size-border-strong) var(--colour-danger);
+  font-size: var(--font-size-small);
+}
+
+.alert svg {
+  flex-shrink: 0;
+  margin-top: calc((var(--line-height-body) * 1em - var(--size-icon-small)) / 2);
+  color: var(--colour-danger);
+}
+
+.alertWords {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.alertTitle {
+  color: var(--colour-danger);
+  font-weight: var(--font-weight-strong);
+}
+
+/* What something still needs, ticked off as it is met. */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-small);
+  color: var(--colour-text-muted);
+}
+
+.checklistItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklistItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.checklistItem svg {
+  flex-shrink: 0;
+  margin-top: calc((var(--line-height-body) * 1em - var(--size-icon-small)) / 2);
+  color: var(--colour-field);
+}
+
+.checklistDone {
+  color: var(--colour-text);
+}
+
+.checklistDone svg {
+  color: var(--colour-ok);
+}
+
+/* Words for a screen reader only. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The jacaranda flower and the product's name. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-input);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.wordmarkPlace {
+  color: var(--colour-text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
+.flower {
+  flex-shrink: 0;
+  width: var(--space-6);
+  height: var(--space-6);
+  fill: var(--colour-accent);
+}
+
+.petalLight {
+  opacity: 0.8;
+}
+
+.petalLighter {
+  opacity: 0.6;
+}
+
+.flowerHeart {
+  fill: var(--colour-surface);
+}
+
+/* The square an authenticator app scans: dark squares on white, with a quiet edge round them. */
+.qr {
+  display: block;
+  flex-shrink: 0;
+  width: var(--size-qr);
+  height: var(--size-qr);
+  padding: var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-edge);
+  color: var(--colour-text);
+}

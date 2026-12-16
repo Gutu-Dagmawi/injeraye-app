@@ -74,8 +74,9 @@ is forwarded to the backend (`INJERAYE_API_ORIGIN`, default `http://localhost:80
 - **The direction is Jacaranda** (`docs/design.md`): the main action is ink, violet marks only what is current,
   selected or focused, and a state is said in colour, a sign and words. `designTokens.test.ts` proves every pair of
   words and ground passes WCAG AA, and refuses a `var(--name)` that `tokens.css` does not declare.
-- **Build screens from `src/ui`:** `controls` (Button, TextField, ChoiceGroup, Segmented, TextLink), `content`
-  (Status, Badge, Notice, Monogram, Steps, Surface) and `icon`. Join class names with `cx` from `@/ui/classNames`:
+- **Build screens from `src/ui`:** `controls` (Button, TextField, PasswordField, CodeField, ChoiceGroup, Segmented,
+  TextLink, LanguageSwitch), `content` (Status, Badge, Notice, Alert, Checklist, Monogram, Steps, Surface, QrCode,
+  Wordmark) and `icon`. Join class names with `cx` from `@/ui/classNames`:
   a CSS module's class is `string | undefined` under our compiler settings. `pnpm dev`, then `/design`, shows them
   all; it answers 404 in production.
 - A prop that takes a keyword, not words (`variant`, `size`, `icon`, `tone`), is listed in `noHardcodedText.test.ts`;

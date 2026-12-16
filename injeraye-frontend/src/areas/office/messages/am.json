@@ -2,5 +2,21 @@
   "office.title": {
     "message": "ቢሮ",
     "source": "9e380d99"
+  },
+  "office.product": {
+    "message": "እንጀራዬ",
+    "source": "05013468"
+  },
+  "office.place": {
+    "message": "ቢሮ",
+    "source": "5cc3f828"
+  },
+  "office.sign-in.title": {
+    "message": "መግቢያ · እንጀራዬ ቢሮ",
+    "source": "e91f840e"
+  },
+  "office.language.name": {
+    "message": "አማርኛ",
+    "source": "ba118bf7"
   }
 }

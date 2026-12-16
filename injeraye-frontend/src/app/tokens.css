@@ -91,9 +91,11 @@
   --size-border: 1px;
   --size-border-strong: 1.5px; /* a selected choice, a focused field, an error */
   --size-progress: 4px;
+  --size-qr: 10rem; /* 160px: the square an authenticator app scans, readable from a screen */
   --width-phone: 22.5rem; /* 360px: the phone every public screen is drawn for first */
   --width-page: 76rem; /* 1216px: the widest a page's content runs */
   --width-reading: 40rem; /* a paragraph stays under about 80 letters a line */
+  --width-card: 30rem; /* 480px: a card that holds one form, such as staff sign-in */
 
   /* States the canvas did not draw, made from what it did: a pressed or hovered action fades a little. */
   --opacity-hover: 0.9;

@@ -226,7 +226,9 @@ sequenceDiagram
 
 - **IAM signs people in.** It is the company's shared sign-in module. Its routes live under `/api/auth/**`.
 - **Staff** sign in with an email, a password and a code from an authenticator app. IAM's second factor is required
-  for every staff role, because staff see personal details.
+  for every staff role, because staff see personal details. The screens are at `/office/sign-in`
+  (`features/staff-sign-in`): on the first sign-in they set up the app with the code IAM emails, then show the recovery
+  codes once. The first administrator chooses a password there with the code the seed emails.
 - **Jobseekers** sign in with their phone number and a one-time code, sent by Telegram first and by SMS when the
   number has no Telegram. They have no password. The confirmed phone number is the candidate's key: it is the sign-in,
   the duplicate check and the channel for every update. (Planned with Collect.)

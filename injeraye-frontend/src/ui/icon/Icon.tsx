@@ -21,10 +21,17 @@ const SHAPES = {
   ),
   check: <path d="M4.5 12.5l4.5 4.5 10.5-11" />,
   "chevron-left": <path d="M14.5 5.5L8 12l6.5 6.5" />,
+  circle: <circle cx="12" cy="12" r="7" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="8.5" />
       <path d="M12 7.5V12l3 2" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+      <path d="M15.5 8.5V6.5A1.5 1.5 0 0 0 14 5H6.5A1.5 1.5 0 0 0 5 6.5V14a1.5 1.5 0 0 0 1.5 1.5h2" />
     </>
   ),
   eye: (
@@ -45,8 +52,20 @@ const SHAPES = {
       <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
     </>
   ),
+  mail: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="M4 7l8 6 8-6" />
+    </>
+  ),
   phone: <path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  print: (
+    <>
+      <path d="M7 9V4h10v5M7 17H5.5A1.5 1.5 0 0 1 4 15.5v-5A1.5 1.5 0 0 1 5.5 9h13a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17" />
+      <rect x="7" y="14" width="10" height="6" rx="1" />
+    </>
+  ),
   search: (
     <>
       <circle cx="11" cy="11" r="6.5" />

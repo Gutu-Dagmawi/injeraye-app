@@ -1,0 +1,318 @@
+{
+  "sign-in.title": {
+    "message": "ወደ ቢሮ ይግቡ",
+    "source": "e7b1d89f"
+  },
+  "sign-in.lead": {
+    "message": "ለድርጅቱ ሠራተኞች ብቻ።",
+    "source": "94107ece"
+  },
+  "sign-in.email": {
+    "message": "ኢሜይል",
+    "source": "969ccbd3"
+  },
+  "sign-in.password": {
+    "message": "የይለፍ ቃል",
+    "source": "e7cf3ef4"
+  },
+  "sign-in.show": {
+    "message": "አሳይ",
+    "source": "0df6f1ca"
+  },
+  "sign-in.hide": {
+    "message": "ደብቅ",
+    "source": "ac20a57b"
+  },
+  "sign-in.submit": {
+    "message": "ግባ",
+    "source": "bfd402b2"
+  },
+  "sign-in.forgot": {
+    "message": "የይለፍ ቃልዎን ረሱ?",
+    "source": "afd25fdf"
+  },
+  "sign-in.wrong.title": {
+    "message": "ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።",
+    "source": "8645fd17"
+  },
+  "sign-in.wrong.body": {
+    "message": "በተከታታይ 5 ጊዜ ከተሳሳቱ መግባት ይቆማል። “የይለፍ ቃልዎን ረሱ?” በሚለው አዲስ የይለፍ ቃል ሲመርጡ እንደገና ይከፈታል።",
+    "source": "f6190750"
+  },
+  "sign-in.email.missing": {
+    "message": "የሚገቡበትን ኢሜይል ያስገቡ።",
+    "source": "7d42c814"
+  },
+  "sign-in.password.missing": {
+    "message": "የይለፍ ቃልዎን ያስገቡ።",
+    "source": "f0d4a579"
+  },
+  "sign-in.saved": {
+    "message": "የይለፍ ቃልዎ ተቀምጧል። አሁን በእሱ ይግቡ።",
+    "source": "c3217679"
+  },
+  "sign-in.expired.title": {
+    "message": "መግባቱ ብዙ ጊዜ ወሰደ።",
+    "source": "07f6d76c"
+  },
+  "sign-in.expired.body": {
+    "message": "ለደኅንነትዎ ሲባል ቆሟል። እንደገና ይግቡ።",
+    "source": "4ae1c24e"
+  },
+  "sign-in.too-many.title": {
+    "message": "በጣም ብዙ ሙከራዎች።",
+    "source": "1696a0aa"
+  },
+  "sign-in.too-many.body": {
+    "message": "አንድ ደቂቃ ይጠብቁና እንደገና ይሞክሩ።",
+    "source": "ddb32cd2"
+  },
+  "sign-in.unavailable.title": {
+    "message": "መግቢያው አሁን እየሠራ አይደለም።",
+    "source": "da9cef58"
+  },
+  "sign-in.unavailable.body": {
+    "message": "ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ። ችግሩ ከቀጠለ ለቢሮው አስተዳዳሪ ይንገሩ።",
+    "source": "a6260ec9"
+  },
+  "sign-in.code.title": {
+    "message": "ከመተግበሪያዎ ኮዱን ያስገቡ",
+    "source": "2f1e9d4c"
+  },
+  "sign-in.code.lead": {
+    "message": "የማረጋገጫ መተግበሪያዎን ይክፈቱ፤ ለእንጀራዬ የሚያሳየውን ባለ 6 አሃዝ ኮድ ያስገቡ።",
+    "source": "8f40338b"
+  },
+  "sign-in.code.label": {
+    "message": "ኮድ",
+    "source": "340f4630"
+  },
+  "sign-in.code.submit": {
+    "message": "ቀጥል",
+    "source": "31fbef16"
+  },
+  "sign-in.code.recovery": {
+    "message": "በምትኩ የመጠባበቂያ ኮድ ልጠቀም",
+    "source": "23d3441a"
+  },
+  "sign-in.code.back": {
+    "message": "በሌላ ኢሜይል ግባ",
+    "source": "90565297"
+  },
+  "sign-in.code.missing": {
+    "message": "የኮዱን 6 አሃዞች በሙሉ ያስገቡ።",
+    "source": "60aad5f1"
+  },
+  "sign-in.code.wrong": {
+    "message": "ኮዱ ትክክል አይደለም። መተግበሪያው በየ30 ሰከንዱ አዲስ ኮድ ያሳያል፤ የመጨረሻውን ያስገቡ።",
+    "source": "68e4be78"
+  },
+  "sign-in.recovery.title": {
+    "message": "የመጠባበቂያ ኮድ ያስገቡ",
+    "source": "14b61f34"
+  },
+  "sign-in.recovery.lead": {
+    "message": "መተግበሪያውን ሲያዘጋጁ ካስቀመጧቸው የመጠባበቂያ ኮዶች አንዱን ይጠቀሙ። እያንዳንዱ ኮድ የሚሠራው አንድ ጊዜ ብቻ ነው።",
+    "source": "37bdb830"
+  },
+  "sign-in.recovery.label": {
+    "message": "የመጠባበቂያ ኮድ",
+    "source": "5bda8302"
+  },
+  "sign-in.recovery.missing": {
+    "message": "ከመጠባበቂያ ኮዶችዎ አንዱን ያስገቡ።",
+    "source": "60f8dfca"
+  },
+  "sign-in.recovery.wrong": {
+    "message": "የመጠባበቂያ ኮዱ ትክክል አይደለም፣ ወይም ቀድሞ ተጠቅመውበታል።",
+    "source": "378cfcc4"
+  },
+  "sign-in.recovery.app": {
+    "message": "በምትኩ ከመተግበሪያው የሚገኘውን ኮድ ልጠቀም",
+    "source": "bada7969"
+  },
+  "sign-in.forgot.title": {
+    "message": "አዲስ የይለፍ ቃል ይምረጡ",
+    "source": "833b8512"
+  },
+  "sign-in.forgot.lead": {
+    "message": "የሚገቡበትን ኢሜይል ያስገቡ፤ ኮድ እንልክበታለን። ኮዱ ለ15 ደቂቃ ይሠራል።",
+    "source": "c9a1fe6e"
+  },
+  "sign-in.forgot.submit": {
+    "message": "ኮድ ላክልኝ",
+    "source": "b50ba388"
+  },
+  "sign-in.forgot.have": {
+    "message": "ኮድ ደርሶኛል",
+    "source": "f9baeed6"
+  },
+  "sign-in.back": {
+    "message": "ወደ መግቢያ ተመለስ",
+    "source": "71fe31cc"
+  },
+  "sign-in.choose.title": {
+    "message": "የይለፍ ቃል ይምረጡ",
+    "source": "efd02f56"
+  },
+  "sign-in.choose.sent": {
+    "message": "{$email} መግቢያ ካለው ኮድ ልከንለታል። ኮዱ ለ15 ደቂቃ ይሠራል።",
+    "source": "f202284c"
+  },
+  "sign-in.choose.code": {
+    "message": "ከኢሜይሉ የደረሰዎት ኮድ",
+    "source": "5cab1e5c"
+  },
+  "sign-in.choose.code.missing": {
+    "message": "የኮዱን 8 ፊደላትና ቁጥሮች በሙሉ ያስገቡ።",
+    "source": "90e5e4be"
+  },
+  "sign-in.choose.code.wrong": {
+    "message": "ኮዱ ትክክል አይደለም፣ ወይም ከ15 ደቂቃ በላይ ቆይቷል። ተመልሰው አዲስ ኮድ ይጠይቁ።",
+    "source": "505ee76b"
+  },
+  "sign-in.choose.new": {
+    "message": "አዲስ የይለፍ ቃል",
+    "source": "3dd9df44"
+  },
+  "sign-in.choose.again": {
+    "message": "ያንኑ የይለፍ ቃል እንደገና",
+    "source": "cfd75036"
+  },
+  "sign-in.choose.rules.unmet": {
+    "message": "የይለፍ ቃሉ በዝርዝሩ ያሉትን ሁሉ ገና አላሟላም።",
+    "source": "bdc23f55"
+  },
+  "sign-in.choose.again.differs": {
+    "message": "ሁለቱ የይለፍ ቃሎች አንድ አይደሉም።",
+    "source": "bb612d83"
+  },
+  "sign-in.choose.again.missing": {
+    "message": "ያንኑ የይለፍ ቃል እንደገና ይጻፉ።",
+    "source": "d2f9053e"
+  },
+  "sign-in.choose.reused": {
+    "message": "ይህን የይለፍ ቃል ከዚህ በፊት ተጠቅመውበታል። ያልተጠቀሙበትን ይምረጡ።",
+    "source": "2bf360b9"
+  },
+  "sign-in.choose.submit": {
+    "message": "የይለፍ ቃሉን አስቀምጥ",
+    "source": "acd9c185"
+  },
+  "sign-in.change.lead": {
+    "message": "ከመጀመርዎ በፊት የራስዎን የይለፍ ቃል ይምረጡ። ሌላ ማንም አያውቀውም።",
+    "source": "9318ab67"
+  },
+  "sign-in.rules.title": {
+    "message": "የይለፍ ቃሉ የሚያስፈልገው",
+    "source": "2498c414"
+  },
+  "sign-in.rules.length": {
+    "message": "ቢያንስ 12 ፊደላት፣ ቁጥሮች ወይም ምልክቶች",
+    "source": "eb3d243f"
+  },
+  "sign-in.rules.capital": {
+    "message": "አንድ ትልቅ የላቲን ፊደል (A–Z)",
+    "source": "a6d1c4ab"
+  },
+  "sign-in.rules.small": {
+    "message": "አንድ ትንሽ የላቲን ፊደል (a–z)",
+    "source": "8a2f066b"
+  },
+  "sign-in.rules.number": {
+    "message": "አንድ ቁጥር (0–9)",
+    "source": "c383a7af"
+  },
+  "sign-in.rules.sign": {
+    "message": "እንደ # ! ወይም ? ያለ ምልክት",
+    "source": "2398538b"
+  },
+  "sign-in.rules.done": {
+    "message": "ተሟልቷል",
+    "source": "a4c3ed04"
+  },
+  "sign-in.rules.todo": {
+    "message": "ገና ይቀራል",
+    "source": "fb7db169"
+  },
+  "sign-in.setup.step": {
+    "message": "ደረጃ {$step :trivium:count} ከ3",
+    "source": "616c91f8"
+  },
+  "sign-in.setup1.title": {
+    "message": "ሁለተኛ የመግቢያ ደረጃ ያዘጋጁ",
+    "source": "2188b5ed"
+  },
+  "sign-in.setup1.lead": {
+    "message": "ሠራተኞች የሰዎችን የግል መረጃ ያያሉ፤ ስለዚህ ሁሉም ከየይለፍ ቃሉ በተጨማሪ ከማረጋገጫ መተግበሪያ በሚገኝ ኮድ ይገባሉ። ሁለት ደቂቃ ያህል ይወስዳል።",
+    "source": "cfaa33f1"
+  },
+  "sign-in.setup1.sent": {
+    "message": "ወደ {$address} ኮድ ልከናል። ኢሜይሉ የእርስዎ መሆኑን ለማሳየት ያስገቡት።",
+    "source": "ba127436"
+  },
+  "sign-in.setup1.wrong": {
+    "message": "ኮዱ ትክክል አይደለም፣ ወይም ከ15 ደቂቃ በላይ ቆይቷል። አዲስ ኮድ ለማግኘት እንደገና ይግቡ።",
+    "source": "38f5b8a2"
+  },
+  "sign-in.setup2.title": {
+    "message": "እንጀራዬን ወደ ማረጋገጫ መተግበሪያዎ ያክሉ",
+    "source": "9f0aa6ff"
+  },
+  "sign-in.setup2.open": {
+    "message": "በስልክዎ የማረጋገጫ መተግበሪያ ይክፈቱ፤ ለምሳሌ Google Authenticator ወይም Microsoft Authenticator።",
+    "source": "287ac20d"
+  },
+  "sign-in.setup2.scan": {
+    "message": "ይህን ካሬ በመተግበሪያው ይቃኙ።",
+    "source": "7b1886aa"
+  },
+  "sign-in.setup2.cantscan": {
+    "message": "መቃኘት አልቻሉም? ይህን ቁልፍ በመተግበሪያው ይጻፉ፦",
+    "source": "fc139ea4"
+  },
+  "sign-in.setup2.copy": {
+    "message": "ቁልፉን ቅዳ",
+    "source": "30d7860a"
+  },
+  "sign-in.setup2.copied": {
+    "message": "ተቀድቷል",
+    "source": "8d525e5f"
+  },
+  "sign-in.setup2.qr": {
+    "message": "በማረጋገጫ መተግበሪያ የሚቃኝ ካሬ ኮድ",
+    "source": "f439e278"
+  },
+  "sign-in.setup2.enter": {
+    "message": "መተግበሪያው የሚያሳየውን ባለ 6 አሃዝ ኮድ ያስገቡ።",
+    "source": "d74f26ff"
+  },
+  "sign-in.setup2.submit": {
+    "message": "አረጋግጥ",
+    "source": "eebdd24a"
+  },
+  "sign-in.setup3.title": {
+    "message": "የመጠባበቂያ ኮዶችዎን ያስቀምጡ",
+    "source": "54797249"
+  },
+  "sign-in.setup3.lead": {
+    "message": "ስልክዎ ቢጠፋ እያንዳንዱ ኮድ ያለ መተግበሪያው አንድ ጊዜ ያስገባዎታል። ከስልክዎ ርቆ በሚገኝ አስተማማኝ ቦታ ያስቀምጧቸው። እንደገና አያዩዋቸውም።",
+    "source": "30ef5caa"
+  },
+  "sign-in.setup3.codes": {
+    "message": "የመጠባበቂያ ኮዶች",
+    "source": "36880d15"
+  },
+  "sign-in.setup3.copy": {
+    "message": "ኮዶቹን ቅዳ",
+    "source": "690c926f"
+  },
+  "sign-in.setup3.print": {
+    "message": "አትም",
+    "source": "df0fe798"
+  },
+  "sign-in.setup3.done": {
+    "message": "አስቀምጫለሁ፤ ቢሮውን ክፈት",
+    "source": "4f0f3b26"
+  }
+}

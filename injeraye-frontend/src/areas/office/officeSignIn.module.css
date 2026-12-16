@@ -1,0 +1,65 @@
+/* The office's front door: a quiet card on the ground colour. Every value is a token. */
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--colour-ground);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-6);
+}
+
+.main {
+  flex-grow: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-12) var(--space-4);
+}
+
+.card {
+  width: 100%;
+  max-width: var(--width-card);
+  padding: var(--space-8);
+  border-radius: var(--radius-panel);
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+/* On a phone the card's frame would cost a tenth of the screen: the form sits on the page instead. */
+@media (max-width: 30rem) {
+  .page {
+    background: var(--colour-surface);
+  }
+
+  .bar {
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-5);
+    border-bottom: var(--size-border) solid var(--colour-line);
+  }
+
+  .main {
+    padding: var(--space-6) var(--space-5) var(--space-8);
+  }
+
+  .card {
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .bar {
+    display: none;
+  }
+
+  .card {
+    box-shadow: none;
+  }
+}
