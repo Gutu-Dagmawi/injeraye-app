@@ -28,6 +28,12 @@
   cursor: default;
 }
 
+/* Sending: the button keeps its focus and words, and fades until the answer comes. */
+.button[data-pending] {
+  opacity: var(--opacity-disabled);
+  cursor: progress;
+}
+
 .primary {
   background: var(--colour-action);
   color: var(--colour-on-action);
@@ -147,6 +153,157 @@
 .description {
   font-size: var(--font-size-small);
   color: var(--colour-text-muted);
+}
+
+/* ------------------------------------------------------------------ password field: the Show button inside it */
+.reveal {
+  position: relative;
+}
+
+/* Room on the right for the Show button, so the words typed never run under it. */
+.inputReveal {
+  padding-right: calc(var(--space-12) * 2);
+}
+
+.revealButton {
+  position: absolute;
+  top: 0;
+  right: var(--space-1);
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-target);
+  margin: auto 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--colour-text);
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-title);
+  cursor: pointer;
+}
+
+.revealButton svg {
+  color: var(--colour-text-muted);
+}
+
+.revealButton[data-hovered],
+.revealButton[data-pressed] {
+  background: var(--colour-ground);
+}
+
+.revealButton[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+
+/* ------------------------------------------------------------------ code field: boxes in two groups */
+.code {
+  position: relative;
+  container-type: inline-size;
+}
+
+.codeBoxes {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.codeBox {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-control-large);
+  border: var(--size-border) solid var(--colour-field);
+  border-radius: var(--radius-control);
+  background: var(--colour-surface);
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The dash between the groups, as the app and the email print it. */
+.codeDash {
+  flex: 0 0 var(--space-4);
+  align-self: center;
+  height: var(--size-border-strong);
+  margin: 0 var(--space-1);
+  border-radius: var(--radius-round);
+  background: var(--colour-field);
+}
+
+.codeCaret {
+  width: var(--size-border-strong);
+  height: var(--space-7);
+  border-radius: var(--radius-round);
+  background: var(--colour-accent);
+}
+
+/* The one real field, over the boxes: it takes the typing, the paste and the focus, and shows nothing itself. */
+.codeInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font: inherit;
+  font-size: var(--font-size-input);
+  cursor: text;
+}
+
+.codeInput:focus-visible {
+  outline: none;
+}
+
+.codeInput::selection {
+  background: transparent;
+  color: transparent;
+}
+
+.field[data-invalid] .codeBox {
+  border-color: var(--colour-danger);
+  box-shadow: inset 0 0 0 calc(var(--size-border-strong) - var(--size-border)) var(--colour-danger);
+}
+
+/* Focus wins over an error, as in a text field: the next box to fill takes the violet edge and the halo. */
+.code:focus-within .codeBoxNext {
+  border-color: var(--colour-accent);
+  box-shadow:
+    inset 0 0 0 calc(var(--size-border-strong) - var(--size-border)) var(--colour-accent),
+    var(--focus-halo);
+}
+
+.code:not(:focus-within) .codeCaret {
+  display: none;
+}
+
+/* Eight boxes on a phone: the gaps close so each box stays wide enough for a letter. */
+@container (max-width: 22rem) {
+  .codeMany .codeBoxes {
+    gap: var(--space-1);
+  }
+
+  .codeMany .codeBox {
+    font-size: var(--font-size-title-3);
+  }
+}
+
+@media (forced-colors: active) {
+  .code:focus-within {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+  }
 }
 
 .error {
@@ -315,4 +472,13 @@
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
   border-radius: var(--radius-inner);
+}
+
+/* ------------------------------------------------------------------ language switch */
+.languageSwitch {
+  color: var(--colour-text);
+}
+
+.languageSwitch svg {
+  color: var(--colour-text-muted);
 }

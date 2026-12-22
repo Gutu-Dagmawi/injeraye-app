@@ -81,7 +81,10 @@ repository goes beside each file.
 - **Elevation** is an edge first, then a soft shadow the colour of ink: `--shadow-edge`, `--shadow-lifted`,
   `--shadow-raised`.
 - **Widths:** a phone is 360px (`--width-phone`), a page's content runs to 1216px (`--width-page`), and a paragraph
-  stays under about 80 letters a line (`--width-reading`).
+  stays under about 80 letters a line (`--width-reading`). A card that holds one form, such as staff sign-in, is 480px
+  (`--width-card`).
+- **The square to scan** (a QR code for an authenticator app) is 160px (`--size-qr`), large enough for a phone's
+  camera to read from a screen.
 
 ## 5. Components
 
@@ -91,12 +94,19 @@ with the tokens. They live in `injeraye-frontend/src/ui/`.
 | Unit | Components |
 |---|---|
 | `icon` | `Icon`: a small set of line signs. Hidden from screen readers beside words; named when it stands alone |
-| `controls` | `Button` (primary in ink, secondary, quiet; regular or large), `TextField` (one line or several), `ChoiceGroup` (answers as large radio cards, in one or two columns), `Segmented` (the stages of a list, with counts), `TextLink` |
-| `content` | `Status` and `Badge` (a state in colour, sign and words), `Notice`, `Monogram` (a person's initials), `Steps` (progress), `Surface` |
+| `controls` | `Button` (primary in ink, secondary, quiet; regular or large), `TextField` (one line or several), `PasswordField` (with a Show button inside it), `CodeField` (a code typed into boxes, in two groups), `ChoiceGroup` (answers as large radio cards, in one or two columns), `Segmented` (the stages of a list, with counts), `TextLink`, `LanguageSwitch` |
+| `content` | `Status` and `Badge` (a state in colour, sign and words), `Notice`, `Alert` (what went wrong with a whole form), `Checklist` (what something still needs, ticked off as it is met), `Monogram` (a person's initials), `Steps` (progress), `Surface`, `QrCode`, `Wordmark` |
 | `catalogue` | The `/design` page: every token and component, in both languages, with the words of real screens. It answers 404 in production |
 
 A field says what went wrong in words, under the field, tied to it for a screen reader. A choice that has not been
 made says so the same way.
+
+**A code is typed into boxes**, in two groups, the way the app or the email shows it: 3 and 3 for an authenticator
+app's six digits, 4 and 4 for an emailed code such as `K7QM-3XPA`. One real field lies over the boxes, so pasting a
+whole code, a phone's one-time-code autofill and a screen reader all meet a single field; the boxes only draw it, and
+the next box to fill takes the violet edge. The boxes take only what a code can hold: digits for the app, and for an
+emailed code the capitals and digits IAM uses, which leave out I, L, O, 0 and 1. A recovery code (ten characters) is a
+plain text field.
 
 ## 6. Patterns that arrive with their screens
 
@@ -111,16 +121,41 @@ The canvas drew these on the three screens. Each is built when its screen is, fr
 - **Triage list and detail.** The recruiter's applicant list on the left, the open applicant on the right, the stages
   above as a `Segmented` control.
 
-## 7. Where the build differs from the canvas
+## 7. Staff sign-in
+
+Chosen by the owner on 16 December 2026 from three frames drawn on the design canvas (pages "INJ-8 sign-in: A,
+revised" and "INJ-8 sign-in: set aside"): **A, a quiet card**, with two fixes the owner asked for. The fields line up
+on the card's two edges as the built `TextField` draws them, and codes are typed into boxes.
+
+- **One front door,** `/office/sign-in`: the wordmark and the language switch above one card on the ground colour. On
+  a phone the card's frame goes and the form sits on the page.
+- **One step a screen,** each with one main action: the email and password; the code from the app (or a recovery
+  code); "Forgot your password?", which asks for an emailed code; and choosing a password with that code, its rules
+  ticked off as it is typed.
+- **The first sign-in has three steps,** with a bar that says "Step 2 of 3": the code IAM emails to show the address
+  is the person's; adding the app, by the square to scan or the key typed in groups of four; and the recovery codes,
+  shown once, to copy or print.
+- **The words follow IAM.** "Forgot your password?" is word for word the link IAM's emails name, in both languages,
+  and a test holds the two together. A wrong password and a locked account get the same answer, so the screen never
+  says whether an account exists.
+- **The password rules are IAM's own,** counted as IAM counts them: 12 to 128 characters, with a capital, a small
+  letter, a number and a sign. IAM counts an Amharic letter as a sign, so a password in Amharic letters alone cannot
+  pass; that rule belongs to IAM.
+
+## 8. Where the build differs from the canvas
 
 - **Amharic at normal width.** The canvas narrowed Ethiopic to 92%; that needs the width axis (section 3).
 - **44px at the least.** The office's 36px and 40px controls on the canvas are 44px or more in the build.
 - **Spacing on the 4px step.** Odd values on the canvas, such as 14px or 18px, round to the nearest step.
 - **Hover and disabled states,** which the canvas did not draw, fade the control (`--opacity-hover`,
-  `--opacity-disabled`).
+  `--opacity-disabled`). A button that is sending fades the same way.
+- **Staff sign-in:** the card's padding is 32px (`--space-8`), where the canvas drew 40px, which is not a step. On a
+  phone its fields and main button stay 48px tall (the office is used at a desk), where the phone boards drew 54px;
+  the code boxes are 54px everywhere.
 
-## 8. Next
+## 9. Next
 
 - Cut Noto Sans Ethiopic down to the letters Amharic uses, which would shrink the 194 KB file.
+- Send a person who is not signed in from the office's pages to `/office/sign-in`, with the office's shell (INJ-9).
 - Let a phone that already has Noto Sans Ethiopic use its own copy, through `local()` in `fonts.css`, once checked
   on the cheap Android phones the pilot's jobseekers use.

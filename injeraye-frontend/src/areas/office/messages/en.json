@@ -2,5 +2,21 @@
   "office.title": {
     "message": "Office",
     "description": "The heading of the Company's own staff area, where recruiters, the desk and finance work."
+  },
+  "office.product": {
+    "message": "injeraye",
+    "description": "The product's name, in the wordmark at the top of the office's sign-in page."
+  },
+  "office.place": {
+    "message": "office",
+    "description": "Beside the product's name in the wordmark: which part of the product this is, the Company's own office. Small letters, as the wordmark writes it."
+  },
+  "office.sign-in.title": {
+    "message": "Sign in · injeraye office",
+    "description": "The browser tab's title on the office's sign-in page."
+  },
+  "office.language.name": {
+    "message": "English",
+    "description": "This language's own name, written in it. The language switch at the top of the office's sign-in page shows the other language's name, so a reader of that language finds it."
   }
 }

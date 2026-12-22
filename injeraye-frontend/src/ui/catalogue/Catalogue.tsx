@@ -1,7 +1,7 @@
-import type { Language } from "@/shared/i18n";
+import { LANGUAGES, type Language } from "@/shared/i18n";
 import { cx } from "@/ui/classNames";
-import { Badge, Monogram, Notice, Status, Steps, Surface } from "@/ui/content";
-import { Button, ChoiceGroup, Segmented, TextField, TextLink } from "@/ui/controls";
+import { Alert, Badge, Checklist, Monogram, Notice, QrCode, Status, Steps, Surface, Wordmark } from "@/ui/content";
+import { Button, ChoiceGroup, CodeField, LanguageSwitch, PasswordField, Segmented, TextField, TextLink } from "@/ui/controls";
 import styles from "./catalogue.module.css";
 import { catalogueMessages } from "./messages";
 
@@ -33,6 +33,11 @@ const SIZES = [
   { token: "--font-size-small", name: "catalogue.type.small", style: "small" },
   { token: "--font-size-caption", name: "catalogue.type.caption", style: "caption" },
 ] as const;
+
+/** Invented codes and an invented authenticator address, to show the code boxes and the square to scan. */
+const SAMPLE_APP_CODE = "4829";
+const SAMPLE_EMAILED_CODE = "K7QM3XPA";
+const SAMPLE_OTPAUTH = "otpauth://totp/injeraye:hana%40injeraye.test?secret=JBSWY3DPEHPK3PXP&issuer=injeraye";
 
 /** The sample answer already chosen, to show a selected choice. */
 const YEARS_ANSWERED = "one-to-two";
@@ -118,6 +123,32 @@ export function Catalogue({ language }: { readonly language: Language }) {
             />
             <TextField label={t("catalogue.field.email.label")} type="email" isInvalid errorMessage={t("catalogue.field.email.error")} />
             <TextField label={t("catalogue.field.note.label")} defaultValue={t("catalogue.field.note.value")} multiline rows={3} />
+          </div>
+
+          <div className={cx(styles.group)}>
+            <h3>{t("catalogue.controls.codes")}</h3>
+            <CodeField label={t("catalogue.code.app")} groups={[3, 3]} characters="digits" defaultValue={SAMPLE_APP_CODE} />
+            <CodeField
+              label={t("catalogue.code.email")}
+              groups={[4, 4]}
+              characters="letters"
+              defaultValue={SAMPLE_EMAILED_CODE}
+              isInvalid
+              errorMessage={t("catalogue.code.wrong")}
+            />
+            <PasswordField
+              label={t("catalogue.password.label")}
+              autoComplete="new-password"
+              showLabel={t("catalogue.password.show")}
+              hideLabel={t("catalogue.password.hide")}
+            />
+            <div className={cx(styles.row)}>
+              {LANGUAGES.map((each) => (
+                <LanguageSwitch key={each} to={each}>
+                  {catalogueMessages.translator(each)("catalogue.language.name")}
+                </LanguageSwitch>
+              ))}
+            </div>
           </div>
 
           <div className={cx(styles.group)}>
@@ -214,6 +245,26 @@ export function Catalogue({ language }: { readonly language: Language }) {
                 </span>
               </div>
             </Surface>
+          </div>
+
+          <div className={cx(styles.group)}>
+            <h3>{t("catalogue.content.problems")}</h3>
+            <Alert title={t("catalogue.alert.title")}>{t("catalogue.alert.body")}</Alert>
+            <Checklist
+              title={t("catalogue.checklist.title")}
+              doneLabel={t("catalogue.checklist.done")}
+              todoLabel={t("catalogue.checklist.todo")}
+              items={[
+                { text: t("catalogue.checklist.length"), done: true },
+                { text: t("catalogue.checklist.sign"), done: false },
+              ]}
+            />
+          </div>
+
+          <div className={cx(styles.group)}>
+            <h3>{t("catalogue.content.sign-in")}</h3>
+            <Wordmark product={t("catalogue.wordmark.product")} place={t("catalogue.wordmark.place")} />
+            <QrCode value={SAMPLE_OTPAUTH} label={t("catalogue.qr.label")} />
           </div>
 
           <div className={cx(styles.group)}>
