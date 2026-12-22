@@ -19,3 +19,4 @@ once accepted; a new record supersedes it and says so.
 | [0012](0012-aletcloud-and-the-cost-path.md) | Hosted on AletCloud in Ethiopia, with costs that grow with the service |
 | [0013](0013-trunk-based-one-required-check.md) | Trunk-based work, with one required check, `ci-pass` |
 | [0014](0014-youtrack.md) | Project tracking lives in YouTrack, never in the repository |
+| [0015](0015-marvels-first.md) | What another product could use starts in Trivium-Marvels; published marvels are reused first |

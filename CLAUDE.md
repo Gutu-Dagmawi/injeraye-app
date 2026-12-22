@@ -19,7 +19,7 @@ repository.
 | `compose.yaml`, `dev` | Local PostgreSQL 17 and Mailpit; the one entry point for local work |
 
 Read-only neighbours, for reference only: `../injeraye-business` (the private business documents; **never copy
-anything from it here**), `../trivium-marvels`, `../iam-parent`, `../martreza`, `../documed`.
+anything from it here**), `../trivium-marvels` (where reusable work is built, in its own session and pull request), `../iam-parent`, `../martreza`, `../documed`.
 
 ## Laws
 
@@ -34,7 +34,10 @@ anything from it here**), `../trivium-marvels`, `../iam-parent`, `../martreza`, 
    from pieces. Amharic is reviewed by a person before a release.
 6. **Design first.** No screen changes until its design is proposed on a canvas (`/propose-design`) from the current
    tokens and chosen by the owner. Colours, sizes and spacing come only from tokens.
-7. **Pull shared modules, never copy them.** A fix to IAM or a Marvel is made there and republished.
+7. **Marvels first.** Anything another Trivium product could use starts in `../trivium-marvels` as a marvel, and a
+   published marvel is reused before anything is written here. Only recruitment itself is built in this repository.
+   Pull shared modules, never copy them; a fix to IAM or a marvel is made there and republished
+   ([0015](docs/decisions/0015-marvels-first.md)).
 8. **No new dependency without asking the owner first**, in either half.
 9. **No credit to an AI tool** in a commit, pull request or comment: no `Co-Authored-By`, no "generated with". The
    commit hook and CI refuse it.
@@ -63,7 +66,7 @@ running app).
 - **Commits:** `type(scope): what changed` (feat, fix, docs, refactor, test, build, ci, chore, perf, revert), and
   `Refs: INJ-<n>` when there is an issue. Stage explicit paths, never `git add -A` or `git add .`.
 - **Docs describe the system as it is** and change in the same pull request as the code they describe.
-- **Architectural changes ask first:** a new module, a migration that changes existing rows, a change to a published
+- **Architectural changes ask first:** a new module or marvel, a migration that changes existing rows, a change to a published
   `api`/`spi`/`event` package, a new permission, anything touching money or the disclosure rule. Run the
   `boundary-reviewer` agent on them before the pull request.
 - **Skills:** `/propose-design` (before any UI work), `/new-module`, `/migration`, `/api-change`, `/pre-pr`.

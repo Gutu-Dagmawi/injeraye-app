@@ -9,6 +9,10 @@ argument-hint: [module name, e.g. candidates]
 A new module is architectural: **confirm with the owner first** that it should exist, what it holds and what it
 publishes (`docs/architecture.md` §3.2 lists the planned ones).
 
+**First ask whether it is a marvel** (decision 0015). If a published marvel already does it, pull that instead. If
+another Trivium product could use it, it is born in `../trivium-marvels`, not here: stop and tell the owner. Only
+recruitment itself becomes an injeraye module.
+
 1. **Package** `org.trivium.injeraye.<module>`, with a `package-info.java` carrying
    `@ApplicationModule(displayName = "...")` and a paragraph: its one job, what it owns, who may use it.
 2. **Published packages**, each with `package-info.java` carrying `@NamedInterface("<name>")`:
