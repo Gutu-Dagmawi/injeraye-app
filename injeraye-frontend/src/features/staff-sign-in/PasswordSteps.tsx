@@ -7,7 +7,7 @@ import { Button, CodeField, PasswordField, TextField, TextLink } from "@/ui/cont
 import { changePassword, type Refusal, type SignedIn, type SignInApi } from "./api";
 import { emailedCode } from "./codes";
 import { signInMessages } from "./messages";
-import { passwordAcceptable, passwordRulesMet, PASSWORD_RULES, type PasswordRule } from "./rules";
+import { emailMissingOrInvalid, looksLikeEmail, passwordAcceptable, passwordRulesMet, PASSWORD_RULES, type PasswordRule } from "./rules";
 import { Actions, Group, Links, RefusalAlert, StepForm } from "./StepForm";
 
 export interface ForgotStepProps {
@@ -26,14 +26,18 @@ export function ForgotStep({ api, email, onEmail, takeFocus, onCode, onBack }: F
   const [tried, setTried] = useState(false);
   const [refusal, setRefusal] = useState<"too-many" | "unavailable" | undefined>(undefined);
   const [pending, setPending] = useState(false);
+  const [emailRefused, setEmailRefused] = useState(false);
+  const emailProblem = emailRefused ? "invalid" : emailMissingOrInvalid(tried, email);
 
   async function submit() {
     setTried(true);
-    if (email.trim() === "") return;
+    if (!looksLikeEmail(email)) return;
     setPending(true);
+    setRefusal(undefined);
     const outcome = await api.requestPasswordCode(email.trim());
     setPending(false);
     if (outcome.kind === "sent") onCode(true);
+    else if (outcome.refusal === "email") setEmailRefused(true);
     else setRefusal(outcome.refusal === "too-many" ? "too-many" : "unavailable");
   }
 
@@ -42,9 +46,7 @@ export function ForgotStep({ api, email, onEmail, takeFocus, onCode, onBack }: F
       title={t("sign-in.forgot.title")}
       lead={t("sign-in.forgot.lead")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {refusal !== undefined && <RefusalAlert refusal={refusal} />}
       <TextField
@@ -52,9 +54,12 @@ export function ForgotStep({ api, email, onEmail, takeFocus, onCode, onBack }: F
         type="email"
         autoComplete="username"
         value={email}
-        onChange={onEmail}
-        isInvalid={tried && email.trim() === ""}
-        errorMessage={t("sign-in.email.missing")}
+        onChange={(next) => {
+          onEmail(next);
+          setEmailRefused(false);
+        }}
+        isInvalid={emailProblem !== undefined}
+        errorMessage={emailProblem === "invalid" ? t("sign-in.email.invalid") : t("sign-in.email.missing")}
       />
       <Actions>
         <Button variant="primary" type="submit" wide isPending={pending}>
@@ -209,9 +214,7 @@ export function ChooseStep({ api, email, sent, takeFocus, onSaved, onBack }: Cho
     <StepForm
       title={t("sign-in.choose.title")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {refusal !== undefined && <RefusalAlert refusal={refusal} />}
       {sent && email.trim() !== "" && <Notice role="status" items={[{ icon: "mail", text: t("sign-in.choose.sent", { email: email.trim() }) }]} />}
@@ -259,10 +262,12 @@ export interface ChangeStepProps {
   readonly currentPassword: string;
   readonly takeFocus: boolean;
   readonly onSaved: () => void;
+  /** The session ran out before the password was saved: sign in again. */
+  readonly onExpired: () => void;
 }
 
 /** IAM asked a person signed in with a password someone gave them to choose their own before anything else. */
-export function ChangeStep({ session, currentPassword, takeFocus, onSaved }: ChangeStepProps) {
+export function ChangeStep({ session, currentPassword, takeFocus, onSaved, onExpired }: ChangeStepProps) {
   const t = useTranslator(signInMessages);
   const [password, setPassword] = useState("");
   const [again, setAgain] = useState("");
@@ -284,8 +289,10 @@ export function ChangeStep({ session, currentPassword, takeFocus, onSaved }: Cha
       return;
     }
     setRefusal(undefined);
-    if (outcome.refusal === "reused") setPasswordProblem("reused");
+    if (outcome.refusal === "expired") onExpired();
+    else if (outcome.refusal === "reused") setPasswordProblem("reused");
     else if (outcome.refusal === "rules") setPasswordProblem("unmet");
+    else if (outcome.refusal === "differs") setAgainProblem("differs");
     else setRefusal(stepRefusal(outcome.refusal));
   }
 
@@ -294,9 +301,7 @@ export function ChangeStep({ session, currentPassword, takeFocus, onSaved }: Cha
       title={t("sign-in.choose.title")}
       lead={t("sign-in.change.lead")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {refusal !== undefined && <RefusalAlert refusal={refusal} />}
       <NewPassword

@@ -31,3 +31,18 @@ export function passwordAcceptable(password: string): boolean {
   const met = passwordRulesMet(password);
   return PASSWORD_RULES.every((rule) => met[rule]);
 }
+
+/**
+ * Whether an email looks like one: something, an @, then a domain. IAM checks it properly; this catches the typo
+ * before it is sent, so a missing @ is said under the field rather than as a refused request.
+ */
+export function looksLikeEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+$/u.test(email.trim());
+}
+
+/** What is wrong with the email, once the person has tried to go on: nothing typed, or not an email address. */
+export function emailMissingOrInvalid(tried: boolean, email: string): "missing" | "invalid" | undefined {
+  if (!tried) return undefined;
+  if (email.trim() === "") return "missing";
+  return looksLikeEmail(email) ? undefined : "invalid";
+}

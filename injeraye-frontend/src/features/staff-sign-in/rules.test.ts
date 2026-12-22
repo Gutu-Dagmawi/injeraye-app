@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emailedCode, keyGroups } from "./codes";
-import { passwordAcceptable, passwordRulesMet } from "./rules";
+import { emailMissingOrInvalid, looksLikeEmail, passwordAcceptable, passwordRulesMet } from "./rules";
 
 /** The password rules shown while a person types are IAM's own (`StrongPassword`), character for character. */
 describe("password rules", () => {
@@ -32,5 +32,17 @@ describe("codes", () => {
 
   it("sets the app's key out in groups of four", () => {
     expect(keyGroups("JBSWY3DPEHPK3PXPMZXW6YTBOI4GK5QA")).toEqual(["JBSW", "Y3DP", "EHPK", "3PXP", "MZXW", "6YTB", "OI4G", "K5QA"]);
+  });
+});
+
+describe("the email", () => {
+  it("catches a missing @ before it is sent, and says nothing before the first try", () => {
+    expect(looksLikeEmail(" hana@injeraye.test ")).toBe(true);
+    expect(looksLikeEmail("hana.injeraye.test")).toBe(false);
+    expect(looksLikeEmail("hana@")).toBe(false);
+    expect(emailMissingOrInvalid(false, "")).toBeUndefined();
+    expect(emailMissingOrInvalid(true, " ")).toBe("missing");
+    expect(emailMissingOrInvalid(true, "hana.injeraye.test")).toBe("invalid");
+    expect(emailMissingOrInvalid(true, "hana@injeraye.test")).toBeUndefined();
   });
 });

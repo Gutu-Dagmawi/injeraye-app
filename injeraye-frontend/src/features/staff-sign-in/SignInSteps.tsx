@@ -2,20 +2,24 @@
 
 import { useState } from "react";
 import { useTranslator } from "@/shared/i18n";
-import { Notice } from "@/ui/content";
+import { Notice as NoticeBox } from "@/ui/content";
 import { Button, CodeField, PasswordField, TextField, TextLink } from "@/ui/controls";
 import type { Refusal, SignedIn, SignInApi } from "./api";
 import { signInMessages } from "./messages";
+import { emailMissingOrInvalid, looksLikeEmail } from "./rules";
 import { Actions, Links, RefusalAlert, StepForm } from "./StepForm";
 
-type StepRefusal = Exclude<Refusal, "reused" | "rules" | "differs">;
+type StepRefusal = Exclude<Refusal, "reused" | "rules" | "differs" | "email">;
+
+/** What the sign-in step says above its fields when another step sent the person back to it. */
+export type Notice = "saved" | "set-up" | "expired";
 
 export interface SignInStepProps {
   readonly api: SignInApi;
   readonly email: string;
   readonly onEmail: (email: string) => void;
-  /** Said above the fields: a password just saved, or a sign-in that ran out of time. */
-  readonly notice?: "saved" | "expired";
+  /** Said above the fields: a password just saved, the app just set up, or a sign-in that ran out of time. */
+  readonly notice?: Notice;
   readonly takeFocus: boolean;
   readonly onCode: (challenge: string, password: string) => void;
   readonly onEnrol: (challenge: string, codeSentTo: string, password: string) => void;
@@ -30,12 +34,13 @@ export function SignInStep({ api, email, onEmail, notice, takeFocus, onCode, onE
   const [tried, setTried] = useState(false);
   const [refusal, setRefusal] = useState<StepRefusal | undefined>(undefined);
   const [pending, setPending] = useState(false);
-  const emailMissing = tried && email.trim() === "";
+  const [emailRefused, setEmailRefused] = useState(false);
+  const emailProblem = emailRefused ? "invalid" : emailMissingOrInvalid(tried, email);
   const passwordMissing = tried && password === "";
 
   async function submit() {
     setTried(true);
-    if (email.trim() === "" || password === "") return;
+    if (!looksLikeEmail(email) || password === "") return;
     setPending(true);
     setRefusal(undefined);
     const outcome = await api.signIn(email.trim(), password);
@@ -51,6 +56,10 @@ export function SignInStep({ api, email, onEmail, notice, takeFocus, onCode, onE
         onSignedIn(outcome, password);
         return;
       case "refused":
+        if (outcome.refusal === "email") {
+          setEmailRefused(true);
+          return;
+        }
         setRefusal(outcome.refusal === "wrong" || outcome.refusal === "too-many" ? outcome.refusal : "unavailable");
         // A refused password is cleared for the next try; the refusal above says why, so the field asks nothing yet.
         if (outcome.refusal === "wrong") {
@@ -66,20 +75,23 @@ export function SignInStep({ api, email, onEmail, notice, takeFocus, onCode, onE
       title={t("sign-in.title")}
       lead={t("sign-in.lead")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {shown !== undefined && <RefusalAlert refusal={shown} />}
-      {shown === undefined && notice === "saved" && <Notice role="status" items={[{ icon: "check", tone: "ok", text: t("sign-in.saved") }]} />}
+      {shown === undefined && (notice === "saved" || notice === "set-up") && (
+        <NoticeBox role="status" items={[{ icon: "check", tone: "ok", text: notice === "saved" ? t("sign-in.saved") : t("sign-in.set-up") }]} />
+      )}
       <TextField
         label={t("sign-in.email")}
         type="email"
         autoComplete="username"
         value={email}
-        onChange={onEmail}
-        isInvalid={emailMissing}
-        errorMessage={t("sign-in.email.missing")}
+        onChange={(next) => {
+          onEmail(next);
+          setEmailRefused(false);
+        }}
+        isInvalid={emailProblem !== undefined}
+        errorMessage={emailProblem === "invalid" ? t("sign-in.email.invalid") : t("sign-in.email.missing")}
       />
       <PasswordField
         label={t("sign-in.password")}
@@ -146,9 +158,7 @@ export function CodeStep({ api, challenge, takeFocus, onSignedIn, onRecovery, on
       title={t("sign-in.code.title")}
       lead={t("sign-in.code.lead")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {refusal !== undefined && <RefusalAlert refusal={refusal} />}
       <CodeField
@@ -220,9 +230,7 @@ export function RecoveryStep({ api, challenge, takeFocus, onSignedIn, onApp, onB
       title={t("sign-in.recovery.title")}
       lead={t("sign-in.recovery.lead")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {refusal !== undefined && <RefusalAlert refusal={refusal} />}
       <TextField

@@ -43,6 +43,10 @@
     "message": "የሚገቡበትን ኢሜይል ያስገቡ።",
     "source": "7d42c814"
   },
+  "sign-in.email.invalid": {
+    "message": "ይህ የኢሜይል አድራሻ አይመስልም። @ እንዳልጎደለ ወይም የፊደል ስህተት እንደሌለ ያረጋግጡ።",
+    "source": "60e7f74c"
+  },
   "sign-in.password.missing": {
     "message": "የይለፍ ቃልዎን ያስገቡ።",
     "source": "f0d4a579"
@@ -50,6 +54,10 @@
   "sign-in.saved": {
     "message": "የይለፍ ቃልዎ ተቀምጧል። አሁን በእሱ ይግቡ።",
     "source": "c3217679"
+  },
+  "sign-in.set-up": {
+    "message": "መተግበሪያዎ ተዘጋጅቷል። ከመተግበሪያው በሚያገኙት ኮድ እንደገና ይግቡ።",
+    "source": "28bae915"
   },
   "sign-in.expired.title": {
     "message": "መግባቱ ብዙ ጊዜ ወሰደ።",

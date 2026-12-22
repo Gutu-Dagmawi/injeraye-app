@@ -43,6 +43,10 @@
     "message": "Enter the email you sign in with.",
     "description": "Under the email field when it was left empty."
   },
+  "sign-in.email.invalid": {
+    "message": "That does not look like an email address. Check it for a missing @ or a typing mistake.",
+    "description": "Under the email field on the staff sign-in and forgotten-password pages when what was typed is not an email address."
+  },
   "sign-in.password.missing": {
     "message": "Enter your password.",
     "description": "Under the password field on the sign-in page when it was left empty."
@@ -50,6 +54,10 @@
   "sign-in.saved": {
     "message": "Your password is saved. Sign in with it now.",
     "description": "A notice on the sign-in page after a person chose a new password."
+  },
+  "sign-in.set-up": {
+    "message": "Your app is set up. Sign in again, with a code from the app.",
+    "description": "A notice on the sign-in page when the authenticator app was set up and the recovery codes shown, but finishing the sign-in failed, so the person signs in once more."
   },
   "sign-in.expired.title": {
     "message": "Signing in took too long.",

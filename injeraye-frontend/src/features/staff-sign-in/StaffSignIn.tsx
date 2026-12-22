@@ -5,14 +5,14 @@ import { useState } from "react";
 import { signInApi, type SignedIn } from "./api";
 import { ChangeStep, ChooseStep, ForgotStep } from "./PasswordSteps";
 import { InboxStep, RecoveryCodesStep, ScanStep } from "./SetupSteps";
-import { CodeStep, RecoveryStep, SignInStep } from "./SignInSteps";
+import { CodeStep, RecoveryStep, SignInStep, type Notice } from "./SignInSteps";
 
 /**
  * Where a person is in signing in. The password a person signed in with stays in memory only until IAM has said
  * whether it must be replaced; the session itself is the cookie IAM sets, which no script can read.
  */
 type Step =
-  | { readonly name: "sign-in"; readonly notice?: "saved" | "expired" }
+  | { readonly name: "sign-in"; readonly notice?: Notice }
   | { readonly name: "code"; readonly challenge: string; readonly password: string }
   | { readonly name: "recovery"; readonly challenge: string; readonly password: string }
   | { readonly name: "forgot" }
@@ -25,7 +25,13 @@ type Step =
       readonly otpauthUri: string;
       readonly password: string;
     }
-  | { readonly name: "codes"; readonly recoveryCodes: readonly string[]; readonly session: SignedIn; readonly password: string }
+  | {
+      readonly name: "codes";
+      readonly recoveryCodes: readonly string[];
+      /** Missing when the app was set up but finishing the sign-in failed. */
+      readonly session: SignedIn | undefined;
+      readonly password: string;
+    }
   | { readonly name: "change"; readonly session: SignedIn; readonly password: string };
 
 export interface StaffSignInProps {
@@ -180,7 +186,8 @@ export function StaffSignIn({ home }: StaffSignInProps) {
           recoveryCodes={step.recoveryCodes}
           takeFocus={takeFocus}
           onDone={() => {
-            enter(step.session, step.password);
+            if (step.session === undefined) go({ name: "sign-in", notice: "set-up" });
+            else enter(step.session, step.password);
           }}
         />
       );
@@ -194,6 +201,7 @@ export function StaffSignIn({ home }: StaffSignInProps) {
           onSaved={() => {
             router.replace(home);
           }}
+          onExpired={expired}
         />
       );
   }

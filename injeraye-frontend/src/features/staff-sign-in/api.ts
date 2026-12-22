@@ -1,4 +1,4 @@
-import { authClient, type AuthClient } from "@/clients/api";
+import { authClient, type AuthClient, type ClientOptions } from "@/clients/api";
 
 /**
  * IAM's sign-in routes, and what each answer means for the screen. IAM refuses with a problem document whose `type`
@@ -20,6 +20,8 @@ export type Refusal =
   | "rules"
   /** The two passwords differ. */
   | "differs"
+  /** The email is not an email address. */
+  | "email"
   /** Anything else: the network, the server, a reason the screen has no words for. */
   | "unavailable";
 
@@ -34,6 +36,13 @@ export interface SignedIn {
   readonly accessToken: string | undefined;
   /** IAM asks the person to choose their own password before anything else. */
   readonly mustChangePassword: boolean;
+}
+
+/** The app is set up: its recovery codes, and the session, unless finishing the sign-in failed. */
+export interface Enrolled {
+  readonly kind: "enrolled";
+  readonly recoveryCodes: readonly string[];
+  readonly session: SignedIn | undefined;
 }
 
 export type SignInOutcome =
@@ -68,15 +77,36 @@ const REFUSALS: Readonly<Record<string, Refusal>> = {
   "invalid-challenge": "expired",
   "password-reused": "reused",
   "passwords-do-not-match": "differs",
-  "validation-failed": "rules",
   "rate-limit-exceeded": "too-many",
   "second-factor-paused": "too-many",
 };
+
+/** Which field each of IAM's request fields is on the screen, for a refused request's `violations`. */
+const FIELDS: Readonly<Record<string, Refusal>> = {
+  email: "email",
+  ott: "wrong",
+  inboxCode: "wrong",
+  code: "wrong",
+  newPassword: "rules",
+  confirmPassword: "differs",
+};
+
+/** A request IAM found malformed: its `violations` name the fields, so the screen can point at the right one. */
+function invalidField(body: unknown): Refusal {
+  const violations = field(body, "violations");
+  const fields = Array.isArray(violations) ? violations.map((violation) => text(violation, "field")) : [];
+  for (const name of ["ott", "inboxCode", "code", "email", "newPassword", "confirmPassword"]) {
+    const refusal = FIELDS[name];
+    if (fields.includes(name) && refusal !== undefined) return refusal;
+  }
+  return "unavailable";
+}
 
 /** What a refused answer means for the screen. */
 export function refusalOf(status: number, body: unknown): Refusal {
   if (status === 429) return "too-many";
   const reason = iamReason(body);
+  if (reason === "validation-failed") return invalidField(body);
   return (reason === undefined ? undefined : REFUSALS[reason]) ?? "unavailable";
 }
 
@@ -139,19 +169,17 @@ export function signInApi(client: AuthClient = authClient()) {
 
     /**
      * The first sign-in, step 2: the app's first code proves it is set up. IAM answers with the recovery codes; the
-     * sign-in is then finished at once, before the challenge can run out while the person keeps the codes.
+     * sign-in is then finished at once, before the challenge can run out while the person keeps the codes. The app is
+     * set up whatever the finishing answer, so the codes are never lost: without a session, the person signs in again
+     * with the app once they have kept them.
      */
-    async confirmEnrolment(
-      challenge: string,
-      code: string,
-    ): Promise<{ readonly kind: "enrolled"; readonly recoveryCodes: readonly string[]; readonly session: SignedIn } | Refused> {
+    async confirmEnrolment(challenge: string, code: string): Promise<Enrolled | Refused> {
       const answer = await ask(() => client.POST("/auth/second-factor/enrolment/confirm", { body: { challenge, kind: "TOTP", code } }));
       if (answer?.response.ok !== true) return refused(answer);
       const codes = field(answer.data, "recoveryCodes");
       const recoveryCodes = Array.isArray(codes) ? codes.filter((one): one is string => typeof one === "string") : [];
       const finished = await ask(() => client.POST("/auth/second-factor", { body: { challenge } }));
-      if (finished?.response.ok !== true) return refused(finished);
-      return { kind: "enrolled", recoveryCodes, session: signedIn(finished.data) };
+      return { kind: "enrolled", recoveryCodes, session: finished?.response.ok === true ? signedIn(finished.data) : undefined };
     },
 
     /** "Forgot your password?": IAM emails a code if the address has a sign-in, and answers the same either way. */
@@ -168,14 +196,27 @@ export function signInApi(client: AuthClient = authClient()) {
   };
 }
 
-/** A password IAM asked the person to change, once signed in: their current one and the new. */
+/**
+ * A password IAM asked the person to change, once signed in: their current one and the new. The access token from
+ * sign-in lives 15 minutes; when it has run out, it is renewed once from the session cookie and the change sent again.
+ * A session that has run out too means signing in again.
+ */
 export async function changePassword(
   accessToken: string | undefined,
   currentPassword: string,
   newPassword: string,
-  client: AuthClient = authClient({ accessToken: () => accessToken }),
+  options: Omit<ClientOptions, "accessToken"> = {},
 ): Promise<{ readonly kind: "saved" } | Refused> {
-  const answer = await ask(() => client.POST("/auth/change-password", { body: { currentPassword, newPassword } }));
+  let token = accessToken;
+  const client = authClient({ ...options, accessToken: () => token });
+  const change = () => ask(() => client.POST("/auth/change-password", { body: { currentPassword, newPassword } }));
+  let answer = await change();
+  if (answer?.response.status === 401) {
+    const renewed = await ask(() => client.POST("/auth/refresh", { body: {} }));
+    token = text(renewed?.data, "accessToken");
+    if (renewed?.response.ok !== true || token === undefined) return { kind: "refused", refusal: "expired" };
+    answer = await change();
+  }
   return answer?.response.ok === true ? { kind: "saved" } : refused(answer);
 }
 

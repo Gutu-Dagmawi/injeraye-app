@@ -102,6 +102,7 @@ describe("CodeField", () => {
     expect(normaliseCode(" k7qm-3xpa ", "letters", 8)).toBe("K7QM3XPA");
     expect(normaliseCode("482 931 7", "digits", 6)).toBe("482931");
     expect(normaliseCode("48a2", "digits", 6)).toBe("482");
+    expect(normaliseCode("K7QM-3XP0 1IL0", "letters", 8)).toBe("K7QM3XP");
   });
 });
 

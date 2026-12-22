@@ -13,7 +13,10 @@ import { cx } from "@/ui/classNames";
 import { Icon } from "@/ui/icon";
 import styles from "./controls.module.css";
 
-/** What a code is made of: the authenticator app's digits, or an emailed code's capital letters and digits. */
+/**
+ * What a code is made of: the authenticator app's digits, or an emailed code's capitals and digits. An emailed code
+ * leaves out the characters easily taken for another (I, L, O, 0 and 1), so the boxes never take one either.
+ */
 export type CodeCharacters = "digits" | "letters";
 
 /**
@@ -21,7 +24,7 @@ export type CodeCharacters = "digits" | "letters";
  * from an email pasted whole is forgiven, and nothing past the last box is kept.
  */
 export function normaliseCode(raw: string, characters: CodeCharacters, length: number): string {
-  const kept = characters === "digits" ? raw.replace(/[^0-9]/g, "") : raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const kept = characters === "digits" ? raw.replace(/[^0-9]/g, "") : raw.toUpperCase().replace(/[^A-HJKMNP-Z2-9]/g, "");
   return kept.slice(0, length);
 }
 

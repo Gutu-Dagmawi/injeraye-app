@@ -104,7 +104,9 @@ made says so the same way.
 **A code is typed into boxes**, in two groups, the way the app or the email shows it: 3 and 3 for an authenticator
 app's six digits, 4 and 4 for an emailed code such as `K7QM-3XPA`. One real field lies over the boxes, so pasting a
 whole code, a phone's one-time-code autofill and a screen reader all meet a single field; the boxes only draw it, and
-the next box to fill takes the violet edge. A recovery code (ten characters) is a plain text field.
+the next box to fill takes the violet edge. The boxes take only what a code can hold: digits for the app, and for an
+emailed code the capitals and digits IAM uses, which leave out I, L, O, 0 and 1. A recovery code (ten characters) is a
+plain text field.
 
 ## 6. Patterns that arrive with their screens
 

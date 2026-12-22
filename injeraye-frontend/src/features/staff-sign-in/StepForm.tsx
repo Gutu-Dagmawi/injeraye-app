@@ -18,7 +18,8 @@ export interface StepFormProps {
    * and a screen reader follow. The first step a page opens on takes no focus.
    */
   readonly takeFocus: boolean;
-  readonly onSubmit: () => void;
+  /** Sends the step. A second press of Enter while it is still sending is ignored, so nothing is sent twice. */
+  readonly onSubmit: () => void | Promise<void>;
   readonly children: ReactNode;
 }
 
@@ -27,6 +28,7 @@ export function StepForm({ title, lead, setupStep, takeFocus, onSubmit, children
   const t = useTranslator(signInMessages);
   const headingId = useId();
   const form = useRef<HTMLFormElement>(null);
+  const sending = useRef(false);
   useEffect(() => {
     if (!takeFocus) return;
     // The first field still to fill: after a saved password, the email is already there and the password is next.
@@ -42,7 +44,11 @@ export function StepForm({ title, lead, setupStep, takeFocus, onSubmit, children
       className={cx(styles.form)}
       onSubmit={(event) => {
         event.preventDefault();
-        onSubmit();
+        if (sending.current) return;
+        sending.current = true;
+        void Promise.resolve(onSubmit()).finally(() => {
+          sending.current = false;
+        });
       }}
     >
       {setupStep !== undefined && (
@@ -63,7 +69,7 @@ export function StepForm({ title, lead, setupStep, takeFocus, onSubmit, children
 }
 
 /** A refusal that concerns the whole step rather than one field, said above the fields. */
-export function RefusalAlert({ refusal }: { readonly refusal: Exclude<Refusal, "reused" | "rules" | "differs"> }) {
+export function RefusalAlert({ refusal }: { readonly refusal: Exclude<Refusal, "reused" | "rules" | "differs" | "email"> }) {
   const t = useTranslator(signInMessages);
   switch (refusal) {
     case "wrong":

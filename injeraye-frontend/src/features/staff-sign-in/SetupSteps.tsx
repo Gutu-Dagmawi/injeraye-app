@@ -77,9 +77,7 @@ export function InboxStep({ api, challenge, codeSentTo, takeFocus, onKey, onExpi
       title={t("sign-in.setup1.title")}
       lead={t("sign-in.setup1.lead")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {refusal !== undefined && <RefusalAlert refusal={refusal} />}
       <Notice items={[{ icon: "mail", text: t("sign-in.setup1.sent", { address: codeSentTo }) }]} />
@@ -122,7 +120,8 @@ export interface ScanStepProps {
   readonly secret: string;
   readonly otpauthUri: string;
   readonly takeFocus: boolean;
-  readonly onEnrolled: (recoveryCodes: readonly string[], session: SignedIn) => void;
+  /** The app is set up. Without a session, finishing the sign-in failed: the codes are still shown, then sign in again. */
+  readonly onEnrolled: (recoveryCodes: readonly string[], session: SignedIn | undefined) => void;
   readonly onExpired: () => void;
 }
 
@@ -154,9 +153,7 @@ export function ScanStep({ api, challenge, secret, otpauthUri, takeFocus, onEnro
       setupStep={2}
       title={t("sign-in.setup2.title")}
       takeFocus={takeFocus}
-      onSubmit={() => {
-        void submit();
-      }}
+      onSubmit={submit}
     >
       {refusal !== undefined && <RefusalAlert refusal={refusal} />}
       <ol className={cx(styles.instructions)}>
