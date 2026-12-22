@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -28,19 +28,19 @@
         <argLine>-Xmx1024m -XX:MaxMetaspaceSize=384m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError -Dfile.encoding=UTF-8 -Duser.timezone=UTC</argLine>
 
         <!-- The correctness gates, in one place. -->
-        <errorprone.version>2.52.0</errorprone.version>
-        <nullaway.version>0.14.3</nullaway.version>
+        <errorprone.version>2.54.0</errorprone.version>
+        <nullaway.version>0.14.4</nullaway.version>
         <jacoco.version>0.8.16</jacoco.version>
         <coverage.line.min>0.70</coverage.line.min>
         <coverage.check.skip>false</coverage.check.skip>
 
         <!-- The company's shared modules, tested together in Trivium-Marvels. IAM is not in the BOM, so it is pinned. -->
-        <trivium-bom.version>1.42.1</trivium-bom.version>
+        <trivium-bom.version>1.50.0</trivium-bom.version>
         <iam.version>5.8.0</iam.version>
 
-        <spring-modulith.version>2.1.1</spring-modulith.version>
+        <spring-modulith.version>2.2.0</spring-modulith.version>
         <springdoc.version>3.3.0</springdoc.version>
-        <archunit.version>1.4.1</archunit.version>
+        <archunit.version>1.5.1</archunit.version>
     </properties>
 
     <!--
@@ -266,7 +266,7 @@
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>
-                <version>3.8.0</version>
+                <version>3.12.0</version>
                 <configuration>
                     <java>
                         <palantirJavaFormat/>
