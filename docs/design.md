@@ -155,12 +155,14 @@ without cutting a word, and is the shape the Jacaranda direction drew for the ap
 - **A section shows once it exists,** and only to the roles that may use it. Today there is the first page alone; the
   rest arrive with their screens.
 - **The person is shown by email and role,** because IAM's `/office/me` sends nothing else. Pressed, they open a menu
-  to switch the language or sign out. Signing out ends the session in IAM and returns to sign-in.
+  to switch the language or sign out. Signing out ends the session in IAM and returns to sign-in; if IAM cannot be
+  reached, the page says plainly that the person is still signed in, so nobody leaves a shared computer signed in.
 - **On a phone, or any window under 768px,** the rail goes. A bar with a Menu button opens it as a sheet over the
   dimmed page, with the person and their actions laid out in full at its foot.
 - **Nothing of the office shows to someone signed out.** A browser with no session cookie is sent to sign-in before
   the page is sent; otherwise only the ground and the wordmark show while the session is renewed and IAM asked who is
-  signed in. A session that has ended returns to sign-in with a notice, then to the page the person was on.
+  signed in. A session that has ended returns to sign-in with a notice, then to the page the person was on. This is
+  checked once, when the office opens: moving between its pages keeps the frame and what is on the page.
 - **For the keyboard,** a "Skip to the page" link comes first, and shows only when reached.
 
 The owner left the board's open questions to the defaults drawn: no name for staff (IAM has none), the three tokens

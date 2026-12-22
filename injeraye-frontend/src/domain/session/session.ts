@@ -91,15 +91,20 @@ export function createSession(options: Omit<ClientOptions, "accessToken"> = {}) 
       return second === "expired" ? { kind: "signed-out" } : second;
     },
 
-    /** Ends the session in IAM, and forgets the token here whatever IAM answers. */
-    async signOut(): Promise<void> {
+    /**
+     * Ends the session in IAM. True once IAM has ended it, or it had ended already; false when IAM could not be
+     * reached or refused, so the session may still be alive: the person must be told, not shown sign-in as if they
+     * had left. On a computer shared at the office, the next person would otherwise walk into this session.
+     */
+    async signOut(): Promise<boolean> {
       try {
-        await auth.POST("/auth/logout", { body: {} });
+        const answer = await auth.POST("/auth/logout", { body: {} });
+        if (!answer.response.ok && answer.response.status !== 401) return false;
       } catch {
-        // Unreachable: the token is forgotten all the same, and the cookie runs out on its own.
-      } finally {
-        accessToken = undefined;
+        return false;
       }
+      accessToken = undefined;
+      return true;
     },
   };
 }

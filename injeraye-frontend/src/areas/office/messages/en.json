@@ -47,6 +47,14 @@
     "message": "Sign out",
     "description": "In the person's account menu in the office, the Company's own staff area: ends their session and returns to the sign-in page."
   },
+  "office.sign-out.failed.title": {
+    "message": "You are still signed in.",
+    "description": "Shown at the top of an office page when the person pressed Sign out but it did not reach the server, so their session may still be open on this computer."
+  },
+  "office.sign-out.failed.body": {
+    "message": "Signing out did not reach the server. Check your connection, then sign out again before you leave this computer.",
+    "description": "Under the line above. Staff may share a computer at the office, so they must not walk away while still signed in."
+  },
   "office.checking": {
     "message": "Checking your sign-in…",
     "description": "Read by a screen reader while the office checks the person is still signed in, before it shows anything in the office, the Company's own staff area."

@@ -33,18 +33,22 @@ export function OfficeShell({ language, children }: OfficeShellProps) {
   const [who, setWho] = useState<WhoIsSignedIn | undefined>(undefined);
   const [attempt, setAttempt] = useState(0);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [signOutFailed, setSignOutFailed] = useState(false);
 
+  // Once, when the office opens (and again on Try again): moving between its pages keeps the frame and what is on the
+  // page. A session that ends later is met by the next request the page makes.
   useEffect(() => {
     let live = true;
     void session.whoIsSignedIn().then((answer) => {
       if (!live) return;
-      if (answer.kind === "signed-out") router.replace(signInAddress(pathname, "ended"));
+      const here = `${window.location.pathname}${window.location.search}`;
+      if (answer.kind === "signed-out") router.replace(signInAddress(here, "ended"));
       else setWho(answer);
     });
     return () => {
       live = false;
     };
-  }, [attempt, pathname, router]);
+  }, [attempt, router]);
 
   if (who?.kind !== "signed-in") {
     return (
@@ -88,8 +92,10 @@ export function OfficeShell({ language, children }: OfficeShellProps) {
       icon: "exit",
       label: t("office.sign-out"),
       onAction: () => {
-        void session.signOut().then(() => {
-          router.replace(OFFICE_SIGN_IN);
+        setSignOutFailed(false);
+        void session.signOut().then((ended) => {
+          if (ended) router.replace(OFFICE_SIGN_IN);
+          else setSignOutFailed(true);
         });
       },
     },
@@ -150,6 +156,11 @@ export function OfficeShell({ language, children }: OfficeShellProps) {
         {wordmark}
       </header>
       <main id="office-page" tabIndex={-1} className={cx(styles.page)}>
+        {signOutFailed && (
+          <div className={cx(styles.signOutFailed)}>
+            <Alert title={t("office.sign-out.failed.title")}>{t("office.sign-out.failed.body")}</Alert>
+          </div>
+        )}
         {children}
       </main>
     </div>

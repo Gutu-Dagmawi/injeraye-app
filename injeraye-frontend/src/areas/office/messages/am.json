@@ -47,6 +47,14 @@
     "message": "ይውጡ",
     "source": "48f0d3d3"
   },
+  "office.sign-out.failed.title": {
+    "message": "አሁንም እንደገቡ ነዎት።",
+    "source": "7695e78e"
+  },
+  "office.sign-out.failed.body": {
+    "message": "መውጣቱ አገልጋዩ ጋር አልደረሰም። ግንኙነትዎን ያረጋግጡና ይህን ኮምፒውተር ከመተውዎ በፊት እንደገና ይውጡ።",
+    "source": "203b303a"
+  },
   "office.checking": {
     "message": "መግባትዎ እየተረጋገጠ ነው…",
     "source": "d677c4c2"

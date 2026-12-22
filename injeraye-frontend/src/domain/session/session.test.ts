@@ -73,15 +73,21 @@ describe("the office's session", () => {
   it("ends the session in IAM when signing out, and forgets the token", async () => {
     const { session, calls } = backend(json(200, {}));
     session.remember("t-1");
-    await session.signOut();
+    expect(await session.signOut()).toBe(true);
     expect(calls).toEqual([{ path: "/api/auth/logout", bearer: "Bearer t-1" }]);
     expect(session.accessToken()).toBeUndefined();
   });
 
-  it("forgets the token even when IAM cannot be reached", async () => {
-    const { session } = backend(new TypeError("offline"));
-    session.remember("t-1");
-    await session.signOut();
-    expect(session.accessToken()).toBeUndefined();
+  it("counts a session that had already ended as signed out", async () => {
+    expect(await backend(json(401, {})).session.signOut()).toBe(true);
+  });
+
+  it("says when signing out did not happen, so nobody walks away from a live session", async () => {
+    for (const answer of [new TypeError("offline"), json(503, {}), json(403, {})]) {
+      const { session } = backend(answer);
+      session.remember("t-1");
+      expect(await session.signOut()).toBe(false);
+      expect(session.accessToken()).toBe("t-1");
+    }
   });
 });

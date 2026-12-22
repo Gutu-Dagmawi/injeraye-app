@@ -27,6 +27,11 @@
   outline: none;
 }
 
+.signOutFailed {
+  max-width: var(--width-page);
+  margin-bottom: var(--space-6);
+}
+
 .content {
   display: flex;
   flex-direction: column;
