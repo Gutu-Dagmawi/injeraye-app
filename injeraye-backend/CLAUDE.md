@@ -26,9 +26,10 @@ Everything is under `org.trivium.injeraye`. Each top-level package is a Spring M
 ## Habits
 
 - **Time:** inject `Clock` (Africa/Addis_Ababa). Never `now()` without it. The JVM runs in UTC and refuses otherwise.
-- **The activity log:** every business step records itself in its own transaction, by the `Caller` it checked or an
-  `Automation`: `trail.record(VERB).by(actor).on(type, id).commit()`. Verbs are a module's own enum implementing
-  `AuditAction`. `config` answers the ledger's questions (`AuditConfig`).
+- **The activity log:** every business step records itself inside its `@Transactional`, by the `Caller` it checked or
+  an `Automation`: `trail.record(VERB).by(actor).on(type, id).commit()`. A read of personal details adds `asRead()`
+  and ends with `commitOrRefuse()`. A record carries ids and codes only, never a personal detail. Verbs are a module's
+  own enum implementing `AuditAction`. `config` answers the ledger's questions (`AuditConfig`).
 - **Errors:** JSON:API documents through `trivium-api`; IAM's routes keep IAM's format.
 - **Permissions:** every route checks one with `@PreAuthorize`; a new permission is declared in `config` and asked
   about first.

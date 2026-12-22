@@ -52,7 +52,8 @@ class ActivityLogIT implements TestDatabase {
 
         Map<String, @Nullable Object> record = recordOf(step);
         assertThat(record)
-                .containsEntry("actor_id", "hanna.recruiter@injeraye.test")
+                .containsEntry("actor_id", "account-41")
+                .containsEntry("actor_name", "hanna.recruiter@injeraye.test")
                 .containsEntry("actor_account_id", 41L)
                 .containsEntry("actor_role", "RECRUITER")
                 .containsEntry("plane", "PLATFORM")
@@ -67,7 +68,7 @@ class ActivityLogIT implements TestDatabase {
         assertThat(record)
                 .containsEntry("actor_id", "invoice-on-start-date")
                 .containsEntry("actor_name", "invoice-on-start-date")
-                .containsEntry("actor_role", "AUTOMATION")
+                .containsEntry("actor_role", "SYSTEM")
                 .containsEntry("actor_account_id", null);
     }
 
@@ -94,6 +95,7 @@ class ActivityLogIT implements TestDatabase {
                 .isInstanceOf(DataAccessException.class);
         assertThatThrownBy(() -> jdbc.update("delete from audit.audit_events where resource_id = ?", step))
                 .isInstanceOf(DataAccessException.class);
+        assertThatThrownBy(() -> jdbc.execute("truncate audit.audit_events")).isInstanceOf(DataAccessException.class);
         assertThat(recordOf(step)).containsEntry("actor_name", "hanna.recruiter@injeraye.test");
     }
 

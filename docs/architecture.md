@@ -115,8 +115,8 @@ Seven rules decide the rest. Each is held by a test or by the database, not by t
 2. **The disclosure rule lives in one place, on the server.** What an employer may see is decided by the stage of the
    introduction, in the domain, before an answer is built. The employer entrance can only return the fields that stage
    allows. The screen never hides a field the server sent. See [Section 5](#5-who-sees-what-and-when).
-3. **Personal details have one home.** Names, phone numbers, ID numbers and documents live in `candidates` alone. Every
-   other module holds a candidate id. Every read of personal details is logged. See [Section 6](#6-personal-details-have-one-home).
+3. **Personal details have one home.** Names, phone numbers, ID numbers and documents are owned by `candidates` alone:
+   kept in its schema, or in a marvel only it calls (decision 0015). Every other module holds a candidate id. Every read of personal details is logged. See [Section 6](#6-personal-details-have-one-home).
 4. **Facts are written once.** Introductions, consent, evidence, accepted terms, outcomes and frozen fees are never
    edited. A correction is a new record that points to the one it corrects. These are plain tables, not event
    sourcing; the database refuses an update or a delete on them.
@@ -148,10 +148,16 @@ This is how the system holds them:
 
 ## 6. Personal details have one home
 
-- **`candidates` is the only module that stores personal details.** Others refer to a person by an opaque id, or by the
-  candidate code an employer sees.
+- **`candidates` is the only module that owns personal details.** It keeps them in its schema, or in a marvel that only
+  it calls, which offers a copy and an erasure so a request for a person's data is answered whole (decision 0015).
+  Others refer to a person by an opaque id, or by the candidate code an employer sees.
 - **Every read of personal details is logged** (NF-07), with who read what and when, in the company's activity log
   (`trivium-audit`), from the first module that keeps them. The log cannot be changed afterwards.
+- **What the activity log keeps about people.** It names every actor by an opaque id (`account-<id>`). For the
+  Company's staff it also keeps the address they signed in with when they acted, and their staff role, for as long as
+  the log is kept, so a reader knows who did what; IAM already holds that address. For anyone else it keeps no name at
+  all: a jobseeker's phone number never reaches a table nobody can delete from. It keeps no address or browser of a
+  request. How long the log is kept is decided with the retention rules (CR-02).
 - **A request to copy or delete a person's data** (JS-10) is answered in one module.
 - **Personal details never reach a log line, an error message, a URL or a CI log.** This repository is public, and its
   CI logs are public too.
@@ -168,12 +174,19 @@ The rule: **every business step is one action, and automation is just another ac
 - **Who triggers it is separate.** Today a person on a screen. Later a scheduled job, a payment provider's callback,
   or another module reacting to an event. The record says which: a named person, or a named automation such as
   `invoice-on-start-date` (OP-32).
-- **Every step writes its record in the activity log** (`trivium-audit`), in the step's own transaction, so the record
-  commits with the step or not at all: `trail.record(VERB).by(actor).on(type, id).commit()`. The actor is the
-  `Caller` the step checked, or an `Automation` (`shared`), never looked up again. Each module keeps its verbs in an
-  enum of its own that implements `AuditAction`. The Company's staff act on the platform's plane, in no business; a
-  record names a person by the address they sign in with and their first staff role. Nobody can change or remove a
-  record: the database refuses it for every role, and the records are sealed in a chain every ten minutes.
+- **Every step writes its record in the activity log** (`trivium-audit`), inside the step's `@Transactional`, so the
+  record commits with the step or not at all: `trail.record(VERB).by(actor).on(type, id).commit()`.
+  - The actor is the `Caller` the step checked, or an `Automation` (`shared`), never looked up again. An automation is
+    recorded as the ledger's `SYSTEM`, under its own code.
+  - Each module keeps its verbs in an enum of its own that implements `AuditAction`.
+  - `commit()` never fails the step: a record that cannot be kept is logged as `AUDIT RECORD LOST`. A read of personal
+    details uses `commitOrRefuse()` and is marked as a read (`asRead()`), so the details are never handed out
+    unrecorded (NF-07).
+  - A record keeps ids and codes only: its resource id, context and failure reason never carry a personal detail,
+    because nothing can delete them and its lost-record line reaches the logs.
+  - The application can never change or remove a record: its role may only read and add, and the table's triggers
+    refuse a change from every role. The database's owner could only by turning the triggers off, which the chain of
+    seals made every ten minutes reveals unless the chain is rebuilt too.
 - **An action cannot run twice by mistake.** Each carries an idempotency key: a value that marks one intent, so a
   double click, a callback delivered twice, or a person and an automation acting together give one result.
 - **When to act automatically is a setting**, with a default and a per-client override (OP-33). Every client starts on

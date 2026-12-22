@@ -8,7 +8,9 @@ import java.time.ZoneId;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.RestController;
 import org.trivium.injeraye.support.BootedApplication;
 import org.trivium.injeraye.support.Http;
 import org.trivium.injeraye.support.PostgresContainer;
@@ -29,6 +31,9 @@ class ApplicationBootsIT implements TestDatabase {
 
     @Autowired
     Clock clock;
+
+    @Autowired
+    ApplicationContext context;
 
     @Test
     void theHealthProbeSaysUpAndNothingMore() {
@@ -61,6 +66,13 @@ class ApplicationBootsIT implements TestDatabase {
                         "select count(*) from pg_tables where schemaname = 'iam' and tablename = 'flyway_schema_history'",
                         Integer.class))
                 .isOne();
+    }
+
+    @Test
+    void noRouteOfTheActivityLogIsServed() {
+        // Its routes stay off until the screen that reads the log, and the permission it checks, are agreed.
+        assertThat(context.getBeansWithAnnotation(RestController.class).values())
+                .noneMatch(controller -> controller.getClass().getName().startsWith("org.trivium.audit"));
     }
 
     @Test

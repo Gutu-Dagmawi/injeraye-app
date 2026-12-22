@@ -25,7 +25,7 @@ class LedgerReadersTest implements AuditReadersContract {
         Reader reader = new LedgerReaders(() -> Optional.of(lead)).current();
 
         assertThat(reader.accountId()).isEqualTo(7L);
-        assertThat(reader.name()).isEqualTo("meron.lead@injeraye.test");
+        assertThat(reader.name()).isEqualTo("account-7");
         assertThat(reader.permissions()).containsExactly("OFFICE_ACCESS");
         assertThat(reader.businessId()).isNull();
     }

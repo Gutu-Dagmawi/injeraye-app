@@ -41,9 +41,12 @@ would be written again, differently, in the next product.
 - **A new marvel is architectural.** The owner agrees to it first. It is built in its own session and pull request in
   `trivium-marvels`, under that repository's rules, and never edited from this repository. The YouTrack issue that
   needs it names the marvel it waits on.
-- **Personal details still have one home (law 2).** A marvel that sends to a person takes an opaque id and asks its
-  host for the address through a port. A marvel that keeps personal details, such as consent evidence or a scanned
-  ID, is called only from `candidates`.
+- **Personal details still have one home (law 2).**
+  - A marvel that other modules call keeps no personal details at rest: none in its tables, delivery records or logs.
+    A marvel that sends to a person takes an opaque id and asks its host for the address through a port when it sends.
+  - A marvel that must keep personal details, such as consent evidence or a scanned ID, is called only from
+    `candidates`. It offers a copy and an erasure in its `api`, so `candidates` answers a request for a person's data
+    (JS-10) whole. When the first one arrives, `ArchitectureRulesTest` holds that only `candidates` uses it.
 - **When it is unclear whether something is recruitment or general, the owner decides.**
 
 ### Collect, sorted by this rule

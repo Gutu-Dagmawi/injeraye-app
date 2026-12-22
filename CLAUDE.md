@@ -25,7 +25,8 @@ anything from it here**), `../trivium-marvels` (where reusable work is built, in
 
 1. **The server decides what each party sees.** The disclosure rule lives in one place in the domain. The screen never
    hides a field the server sent; the server never sends what the stage does not allow.
-2. **Personal details have one home:** the `candidates` module. Every other module holds an id.
+2. **Personal details have one home:** the `candidates` module owns them, kept in its schema or in a marvel only it
+   calls. Every other module holds an id, and a marvel others call keeps none at rest.
 3. **Facts are written once.** Introductions, consent, evidence, accepted terms, outcomes and frozen fees are never
    edited; a correction is a new record pointing to the old.
 4. **Automation is another actor.** Every business step is one idempotent command that a person triggers today and an

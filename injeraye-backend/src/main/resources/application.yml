@@ -141,8 +141,8 @@ trivium:
       password: ${spring.flyway.password}
       app-role: ${spring.datasource.username}
   tenancy:
-    # Which business a thread works for. Nothing binds one until employers' rows are kept apart (Shortlist); the
-    # setting and root value are the ones IAM's migrations read (trivium.iam.migration).
+    # Which business a thread works for. Nothing binds one until employers' rows are kept apart (Shortlist). No schema
+    # has row security yet; the setting and root value are the ones every row-secured schema's policies will read.
     setting: app.current_tenant
     root-value: 0
   i18n:
