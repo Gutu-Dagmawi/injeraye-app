@@ -1,8 +1,8 @@
 # injeraye backend
 
 Java 25 · Spring Boot 4.1 · Spring Modulith · PostgreSQL 17 · Flyway · IAM 5.8 and the Trivium shared modules
-(`trivium-api`, `-foundation`, `-blocks`, `-i18n`). The rules that are costly to miss; the whole picture is
-[docs/architecture.md](../docs/architecture.md).
+(`trivium-api`, `-foundation`, `-blocks`, `-i18n`, `-audit`, `-tenancy`). The rules that are costly to miss; the whole
+picture is [docs/architecture.md](../docs/architecture.md).
 
 ## Layout
 
@@ -11,7 +11,7 @@ Everything is under `org.trivium.injeraye`. Each top-level package is a Spring M
 | Package | Kind | Rule |
 |---|---|---|
 | `config` | wiring | The **only** place IAM's types appear. Spring configuration, the `Clock`, IAM's roles, permissions and emails, the first-administrator seed |
-| `shared` | kernel | Plain values every module may use (`Callers`, `StaffRole`, `Permissions`). Depends on no module |
+| `shared` | kernel | Plain values every module may use (`Callers`, `Automation`, `StaffRole`, `Permissions`). Depends on no module |
 | `office`, `employer`, `jobseeker`, `publicsite` | entrance | One audience's routes, under `/api/<audience>/**`. Never depend on each other |
 | domain modules | domain | Publish only `api`, `spi`, `event` sub-packages; the rest is private. Use `/new-module` |
 
@@ -26,6 +26,9 @@ Everything is under `org.trivium.injeraye`. Each top-level package is a Spring M
 ## Habits
 
 - **Time:** inject `Clock` (Africa/Addis_Ababa). Never `now()` without it. The JVM runs in UTC and refuses otherwise.
+- **The activity log:** every business step records itself in its own transaction, by the `Caller` it checked or an
+  `Automation`: `trail.record(VERB).by(actor).on(type, id).commit()`. Verbs are a module's own enum implementing
+  `AuditAction`. `config` answers the ledger's questions (`AuditConfig`).
 - **Errors:** JSON:API documents through `trivium-api`; IAM's routes keep IAM's format.
 - **Permissions:** every route checks one with `@PreAuthorize`; a new permission is declared in `config` and asked
   about first.
