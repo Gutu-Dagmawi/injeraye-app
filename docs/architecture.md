@@ -49,13 +49,13 @@ flowchart TB
     EVI["evidence"]
     SCR["screening"]
     HIR["hiring"]
-    MSG["messaging"]
     CAS["cases"]
     BIL["billing"]
   end
   subgraph PULL["Shared modules, pulled from Trivium-Marvels"]
     IAM["IAM: sign-in and permissions"]
-    MARV["trivium-api, -foundation, -blocks, -i18n, and more as needed"]
+    MARV["trivium-api, -foundation, -blocks, -i18n, -audit, -tenancy, and more as needed"]
+    NEW["new marvels: messaging, consent, documents, links, work queue"]
   end
   CFG["config: wiring and the clock"]
   KER["shared: the kernel"]
@@ -93,12 +93,11 @@ other module asks the kernel who is calling.
 | `public` | entrance | Routes anyone may call, under `/api/public/**`: open vacancies and the application form. Its package is `publicsite`, because `public` is a word Java keeps for itself | Collect (planned) |
 | `jobseeker` | entrance | A signed-in jobseeker's routes, under `/api/jobseeker/**` | Collect (planned) |
 | `employer` | entrance | An employer user's routes, under `/api/employer/**` | Shortlist (planned) |
-| `employers` | domain | Organizations, their verification and sites, the service agreement and every terms version accepted | Collect (planned) |
+| `employers` | domain | Employers' verification and service agreements, on `trivium-usm`'s businesses and sites | Collect (planned) |
 | `requests` | domain | Requests: the brief, the salary, the number of people, deadlines | Collect (planned) |
-| `postings` | domain | Anonymous vacancy posts, channels and their tracked links | Collect (planned) |
-| `candidates` | domain | Candidate profiles, consent, desk intake, the duplicate check, the ready list. **The only home of personal details** | Collect (planned) |
+| `postings` | domain | Anonymous vacancy posts and the channels they go to; the tracked links come from a marvel | Collect (planned) |
+| `candidates` | domain | Candidate profiles, desk intake, the duplicate check, the ready list. **The only home of personal details**; it keeps consent and scans through marvels it alone calls | Collect (planned) |
 | `screening` | domain | Applications, the must-have filter, ranking, stages and call notes | Collect (planned) |
-| `messaging` | domain | SMS, Telegram and email in both languages, and the record of what was delivered | Collect (planned) |
 | `billing` | domain | Rate cards, the fee frozen at hire, when to invoice; it calls Trade for the documents | Collect, Hire and Bill (planned) |
 | `evidence` | domain | Checks (ID, references, originals seen) and the trust level calculated from them | Shortlist (planned) |
 | `hiring` | domain | Shortlists, introductions (permanent), interviews, outcomes, placements, guarantee cases | Shortlist and Hire (planned) |
@@ -116,8 +115,8 @@ Seven rules decide the rest. Each is held by a test or by the database, not by t
 2. **The disclosure rule lives in one place, on the server.** What an employer may see is decided by the stage of the
    introduction, in the domain, before an answer is built. The employer entrance can only return the fields that stage
    allows. The screen never hides a field the server sent. See [Section 5](#5-who-sees-what-and-when).
-3. **Personal details have one home.** Names, phone numbers, ID numbers and documents live in `candidates` alone. Every
-   other module holds a candidate id. Every read of personal details is logged. See [Section 6](#6-personal-details-have-one-home).
+3. **Personal details have one home.** Names, phone numbers, ID numbers and documents are owned by `candidates` alone:
+   kept in its schema, or in a marvel only it calls (decision 0015). Every other module holds a candidate id. Every read of personal details is logged. See [Section 6](#6-personal-details-have-one-home).
 4. **Facts are written once.** Introductions, consent, evidence, accepted terms, outcomes and frozen fees are never
    edited. A correction is a new record that points to the one it corrects. These are plain tables, not event
    sourcing; the database refuses an update or a delete on them.
@@ -149,10 +148,16 @@ This is how the system holds them:
 
 ## 6. Personal details have one home
 
-- **`candidates` is the only module that stores personal details.** Others refer to a person by an opaque id, or by the
-  candidate code an employer sees.
+- **`candidates` is the only module that owns personal details.** It keeps them in its schema, or in a marvel that only
+  it calls, which offers a copy and an erasure so a request for a person's data is answered whole (decision 0015).
+  Others refer to a person by an opaque id, or by the candidate code an employer sees.
 - **Every read of personal details is logged** (NF-07), with who read what and when, in the company's activity log
-  (`trivium-audit`, planned with Collect). The log cannot be changed afterwards.
+  (`trivium-audit`), from the first module that keeps them. The log cannot be changed afterwards.
+- **What the activity log keeps about people.** It names every actor by an opaque id (`account-<id>`). For the
+  Company's staff it also keeps the address they signed in with when they acted, and their staff role, for as long as
+  the log is kept, so a reader knows who did what; IAM already holds that address. For anyone else it keeps no name at
+  all: a jobseeker's phone number never reaches a table nobody can delete from. It keeps no address or browser of a
+  request. How long the log is kept is decided with the retention rules (CR-02).
 - **A request to copy or delete a person's data** (JS-10) is answered in one module.
 - **Personal details never reach a log line, an error message, a URL or a CI log.** This repository is public, and its
   CI logs are public too.
@@ -168,7 +173,20 @@ The rule: **every business step is one action, and automation is just another ac
   module. It checks the rules, writes the facts and announces what happened as an event.
 - **Who triggers it is separate.** Today a person on a screen. Later a scheduled job, a payment provider's callback,
   or another module reacting to an event. The record says which: a named person, or a named automation such as
-  "issue on start date" (OP-32).
+  `invoice-on-start-date` (OP-32).
+- **Every step writes its record in the activity log** (`trivium-audit`), inside the step's `@Transactional`, so the
+  record commits with the step or not at all: `trail.record(VERB).by(actor).on(type, id).commit()`.
+  - The actor is the `Caller` the step checked, or an `Automation` (`shared`), never looked up again. An automation is
+    recorded as the ledger's `SYSTEM`, under its own code.
+  - Each module keeps its verbs in an enum of its own that implements `AuditAction`.
+  - `commit()` never fails the step: a record that cannot be kept is logged as `AUDIT RECORD LOST`. A read of personal
+    details uses `commitOrRefuse()` and is marked as a read (`asRead()`), so the details are never handed out
+    unrecorded (NF-07).
+  - A record keeps ids and codes only: its resource id, context and failure reason never carry a personal detail,
+    because nothing can delete them and its lost-record line reaches the logs.
+  - The application can never change or remove a record: its role may only read and add, and the table's triggers
+    refuse a change from every role. The database's owner could only by turning the triggers off, which the chain of
+    seals made every ten minutes reveals unless the chain is rebuilt too.
 - **An action cannot run twice by mistake.** Each carries an idempotency key: a value that marks one intent, so a
   double click, a callback delivered twice, or a person and an automation acting together give one result.
 - **When to act automatically is a setting**, with a default and a per-client override (OP-33). Every client starts on
@@ -181,7 +199,7 @@ The rule: **every business step is one action, and automation is just another ac
 | Hire confirmed | The employer confirms in the portal, or staff confirm after a call | Also closed by the candidate's own Telegram answer | The "confirm placement" action |
 | Fee worked out | The system, at confirmation | The same | The rate cards |
 | Invoice issued | The finance officer clicks Issue | Issued on the start date | The "issue invoice" action |
-| Invoice sent | The finance officer sends it | Sent when issued | `messaging` |
+| Invoice sent | The finance officer sends it | Sent when issued | `billing`, through the messaging marvel |
 | Payment recorded | The finance officer enters the reference and any tax withheld | A payment provider's callback, or a bank statement import | The "record payment" action |
 | Overdue | A list | Reminders sent | What is owed |
 
@@ -290,7 +308,7 @@ sequenceDiagram
   until it arrives, so it never holds up the first view on 3G ([design.md](design.md)). Ethiopic text needs a line
   height of at least 1.5. Printed papers embed Noto Sans Ethiopic through `trivium-document`.
 - **Amharic SMS cost more.** An SMS in Amharic uses Unicode, which fits 70 characters per message instead of 160. A
-  test checks that each SMS template fits one message in both languages. (Planned with `messaging`.)
+  test checks that each SMS template fits one message in both languages. (Planned with the messaging marvel.)
 - **The language comes from Telegram or the browser,** and a person can switch it at any time.
 
 ## 13. Time
@@ -306,7 +324,7 @@ Each sits behind one adapter, and messages to it wait in the outbox (rule 6).
 | Service | For | When |
 |---|---|---|
 | Telegram | The bot, the channel, the Mini App; sign-in codes through Telegram Gateway (IAM sends them) | Collect (planned) |
-| An Ethiopian SMS provider | Sign-in codes for numbers without Telegram, and status messages, with a registered sender name | Collect (planned) |
+| An Ethiopian SMS provider | Sign-in codes for numbers without Telegram, and status messages, with a registered sender name; through a connector for `trivium-connections` | Collect (planned) |
 | Email | IAM's own mail, and invoices | Ground (IAM), Bill |
 | Fayda (the national digital ID) | Identity checks through its eSignet service | Planned. Until then, staff record an ID check by hand as evidence |
 | Payments: bank transfer, Telebirr, CBE Birr | Recording and later receiving fee payments | Bill (recorded by hand); automatic later |
@@ -341,7 +359,8 @@ shared modules. The servers have little bandwidth, which is one more reason to k
 ## 17. Shared modules
 
 injeraye pulls the company's shared modules and never copies them. When one needs a change, the change is asked for in
-its own repository.
+its own repository. Anything another product could use starts there as a new marvel, and only recruitment itself is
+built here (decision 0015).
 
 | Module | For | Taken |
 |---|---|---|
@@ -350,8 +369,16 @@ its own repository.
 | `trivium-foundation` | Values: money, business dates, Ethiopian phone numbers and TINs | Ground |
 | `trivium-blocks` | Building blocks: paging, search, each library's migrations | Ground |
 | `trivium-i18n` | The language engine, Java and TypeScript halves | Ground |
-| `trivium-audit` | The activity log that cannot be changed | Collect (planned) |
-| `trivium-tenancy` | Keeping each employer's rows apart | Shortlist (planned) |
+| `trivium-audit` | The activity log that cannot be changed. No route reads it yet | Collect |
+| `trivium-usm` | A business and its sites: each employer | Collect (planned) |
+| `trivium-email` | Email through the outbox | Collect (planned) |
+| Messaging (new marvel) | SMS, Telegram and email in both languages, and the record of what was delivered | Collect (planned) |
+| An SMS provider's connector (new) | Sends SMS through `trivium-connections` | Collect (planned) |
+| Consent (new marvel) | What a person agreed to, which text, when, and the evidence; terms accepted | Collect (planned) |
+| Documents (new marvel) | Stored scans, each read recorded, kept for a set time | Collect (planned) |
+| Links (new marvel) | Tracked links and where each arrival came from | Collect (planned) |
+| Work queue (new marvel) | Items assigned, worked and closed: the desk's intake queue | Collect (planned) |
+| `trivium-tenancy` | Which business a thread works for; it keeps each employer's rows apart from Shortlist. Nothing is bound yet | Collect |
 | `trivium-document` | Printed papers in Ge'ez and Latin script | With the first printed paper (planned) |
 | `trivium-tax-figures` | VAT, with its working | Bill (planned) |
 | Trade | Invoices, settlements and what is owed | Bill, once it moves to Trivium-Marvels (planned) |

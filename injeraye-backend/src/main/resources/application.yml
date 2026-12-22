@@ -129,6 +129,22 @@ trivium:
       app-role: ${spring.datasource.username}
       root-tenant: 0
       tenant-setting: app.current_tenant
+  audit:
+    # The activity log keeps its own schema and history (audit, audit.flyway_schema_history), migrated as the database's
+    # owner; the application's role may only read and add. No route reads it yet: that screen and its permission come
+    # later, agreed first.
+    web:
+      enabled: false
+    migration:
+      url: ${spring.flyway.url}
+      user: ${spring.flyway.user}
+      password: ${spring.flyway.password}
+      app-role: ${spring.datasource.username}
+  tenancy:
+    # Which business a thread works for. Nothing binds one until employers' rows are kept apart (Shortlist). No schema
+    # has row security yet; the setting and root value are the ones every row-secured schema's policies will read.
+    setting: app.current_tenant
+    root-value: 0
   i18n:
     # The server's words (today, IAM's emails), from every catalog under messages/. It refuses to start if a
     # catalog lacks a language, a message or a variable.
