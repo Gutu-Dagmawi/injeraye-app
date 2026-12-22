@@ -189,3 +189,24 @@
   gap: var(--space-2);
   max-width: var(--width-phone);
 }
+
+/* The office's rail beside an empty page, at the height of a short screen. */
+.navigationSample {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-start;
+  min-height: calc(var(--width-rail) * 2);
+  box-shadow: var(--shadow-edge);
+  border-radius: var(--radius-large);
+  overflow: hidden;
+}
+
+.navigationSample > nav {
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.navigationSample > :last-child {
+  flex-grow: 1;
+  margin: var(--space-6) var(--space-6) var(--space-6) 0;
+}

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { session } from "@/domain/session";
 import { signInApi, type SignedIn } from "./api";
 import { ChangeStep, ChooseStep, ForgotStep } from "./PasswordSteps";
 import { InboxStep, RecoveryCodesStep, ScanStep } from "./SetupSteps";
@@ -35,27 +36,31 @@ type Step =
   | { readonly name: "change"; readonly session: SignedIn; readonly password: string };
 
 export interface StaffSignInProps {
-  /** Where a person goes once signed in: the office's first page. */
+  /** Where a person goes once signed in: the page they asked for, or the office's first page. */
   readonly home: string;
+  /** Why the person is here: their session ended while they were in the office. */
+  readonly reason?: "ended";
 }
 
 /**
  * Staff sign-in, from the email and password to the office: the code from the authenticator app (or a recovery
  * code), a forgotten password, and the first day's set-up of the app and its recovery codes.
  */
-export function StaffSignIn({ home }: StaffSignInProps) {
+export function StaffSignIn({ home, reason }: StaffSignInProps) {
   const router = useRouter();
   const [api] = useState(signInApi);
   const [email, setEmail] = useState("");
-  const [step, setStep] = useState<Step>({ name: "sign-in" });
+  const [step, setStep] = useState<Step>(reason === undefined ? { name: "sign-in" } : { name: "sign-in", notice: reason });
   const [moves, setMoves] = useState(0);
 
   const go = (next: Step) => {
     setStep(next);
     setMoves(moves + 1);
   };
-  const enter = (session: SignedIn, password: string) => {
-    if (session.mustChangePassword) go({ name: "change", session, password });
+  const enter = (signedIn: SignedIn, password: string) => {
+    // The office takes the token from here, so it need not renew the session the moment it opens.
+    if (signedIn.accessToken !== undefined) session.remember(signedIn.accessToken);
+    if (signedIn.mustChangePassword) go({ name: "change", session: signedIn, password });
     else router.replace(home);
   };
   const expired = () => {

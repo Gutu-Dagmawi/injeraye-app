@@ -12,13 +12,16 @@ import { Actions, Links, RefusalAlert, StepForm } from "./StepForm";
 type StepRefusal = Exclude<Refusal, "reused" | "rules" | "differs" | "email">;
 
 /** What the sign-in step says above its fields when another step sent the person back to it. */
-export type Notice = "saved" | "set-up" | "expired";
+export type Notice = "saved" | "set-up" | "expired" | "ended";
 
 export interface SignInStepProps {
   readonly api: SignInApi;
   readonly email: string;
   readonly onEmail: (email: string) => void;
-  /** Said above the fields: a password just saved, the app just set up, or a sign-in that ran out of time. */
+  /**
+   * Said above the fields: a password just saved, the app just set up, a sign-in that ran out of time, or a session
+   * that ended while the person was in the office.
+   */
   readonly notice?: Notice;
   readonly takeFocus: boolean;
   readonly onCode: (challenge: string, password: string) => void;
@@ -78,6 +81,7 @@ export function SignInStep({ api, email, onEmail, notice, takeFocus, onCode, onE
       onSubmit={submit}
     >
       {shown !== undefined && <RefusalAlert refusal={shown} />}
+      {shown === undefined && notice === "ended" && <NoticeBox role="status" items={[{ icon: "exit", text: t("sign-in.ended") }]} />}
       {shown === undefined && (notice === "saved" || notice === "set-up") && (
         <NoticeBox role="status" items={[{ icon: "check", tone: "ok", text: notice === "saved" ? t("sign-in.saved") : t("sign-in.set-up") }]} />
       )}

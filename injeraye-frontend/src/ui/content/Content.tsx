@@ -148,9 +148,9 @@ export function initials(name: string): string {
 }
 
 /** A person's initials in bloom. The name is always written beside it, so a screen reader skips it. */
-export function Monogram({ name }: { readonly name: string }) {
+export function Monogram({ name, size = "regular" }: { readonly name: string; readonly size?: "regular" | "small" }) {
   return (
-    <span aria-hidden="true" className={cx(styles.monogram)}>
+    <span aria-hidden="true" className={cx(styles.monogram, size === "small" && styles.monogramSmall)}>
       {initials(name)}
     </span>
   );
@@ -181,4 +181,24 @@ export function Steps({ done, total, label }: StepsProps) {
 /** A raised surface that holds a table or a comparison. */
 export function Surface({ children }: { readonly children: ReactNode }) {
   return <div className={cx(styles.surface)}>{children}</div>;
+}
+
+export interface EmptyStateProps {
+  readonly icon: IconName;
+  readonly title: string;
+  /** What will appear here, and what brings it. */
+  readonly children: ReactNode;
+}
+
+/** A place with nothing in it yet: says so plainly, and what will fill it. */
+export function EmptyState({ icon, title, children }: EmptyStateProps) {
+  return (
+    <div className={cx(styles.empty)}>
+      <span className={cx(styles.emptyIcon)}>
+        <Icon name={icon} />
+      </span>
+      <span className={cx(styles.emptyTitle)}>{title}</span>
+      <span className={cx(styles.emptyBody)}>{children}</span>
+    </div>
+  );
 }

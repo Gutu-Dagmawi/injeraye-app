@@ -26,6 +26,7 @@
   --colour-warn-tint: #fbf0dc;
   --colour-danger: #b42318; /* 6.6:1 */
   --colour-watermark: rgb(74 48 184 / 4.5%); /* the shortlist's watermark: present, never in the way */
+  --colour-scrim: rgb(27 23 36 / 32%); /* dims the page behind a sheet opened over it, such as the office menu on a phone */
 
   /* Elevation: an edge first, then a soft shadow the colour of ink. */
   --shadow-edge: 0 0 0 1px var(--colour-line);
@@ -88,6 +89,7 @@
   --size-icon: 1.125rem; /* 18px */
   --size-icon-small: 1rem; /* 16px */
   --size-monogram: 3rem; /* 48px */
+  --size-monogram-small: 2rem; /* 32px: a person beside their email, such as at the foot of the office navigation */
   --size-border: 1px;
   --size-border-strong: 1.5px; /* a selected choice, a focused field, an error */
   --size-progress: 4px;
@@ -96,6 +98,7 @@
   --width-page: 76rem; /* 1216px: the widest a page's content runs */
   --width-reading: 40rem; /* a paragraph stays under about 80 letters a line */
   --width-card: 30rem; /* 480px: a card that holds one form, such as staff sign-in */
+  --width-rail: 15rem; /* 240px: the office navigation down the left */
 
   /* States the canvas did not draw, made from what it did: a pressed or hovered action fades a little. */
   --opacity-hover: 0.9;

@@ -374,5 +374,41 @@
   "catalogue.language.name": {
     "message": "English",
     "description": "This language's own name, written in it, on a sample language switch on the design system page, which shows staff and developers what every screen is built from. Each switch shows its language's name in that language."
+  },
+  "catalogue.content.navigation": {
+    "message": "Navigation and empty places",
+    "description": "A section heading on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.nav.label": {
+    "message": "Office",
+    "description": "Read by a screen reader as the name of the sample navigation on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.nav.home": {
+    "message": "Home",
+    "description": "A sample section of the navigation, the page open now, on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.nav.requests": {
+    "message": "Requests",
+    "description": "A sample section of the navigation on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.nav.role": {
+    "message": "Administrator",
+    "description": "A sample staff role under a sample email on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.nav.signed-in": {
+    "message": "Signed in as",
+    "description": "Above the email in the sample account menu on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.nav.sign-out": {
+    "message": "Sign out",
+    "description": "In the sample account menu on the design system page, which shows staff and developers what every screen is built from. Here it does nothing."
+  },
+  "catalogue.empty.title": {
+    "message": "Nothing to do yet",
+    "description": "A sample empty place on the design system page, which shows staff and developers what every screen is built from."
+  },
+  "catalogue.empty.body": {
+    "message": "Each part of the work arrives here as it is built.",
+    "description": "Under the sample empty place on the design system page, which shows staff and developers what every screen is built from."
   }
 }

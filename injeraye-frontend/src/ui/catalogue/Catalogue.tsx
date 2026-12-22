@@ -4,6 +4,7 @@ import { Alert, Badge, Checklist, Monogram, Notice, QrCode, Status, Steps, Surfa
 import { Button, ChoiceGroup, CodeField, LanguageSwitch, PasswordField, Segmented, TextField, TextLink } from "@/ui/controls";
 import styles from "./catalogue.module.css";
 import { catalogueMessages } from "./messages";
+import { NavigationSample } from "./NavigationSample";
 
 /** The colour tokens, each with the name a person reads. */
 const COLOURS = [
@@ -37,6 +38,7 @@ const SIZES = [
 /** Invented codes and an invented authenticator address, to show the code boxes and the square to scan. */
 const SAMPLE_APP_CODE = "4829";
 const SAMPLE_EMAILED_CODE = "K7QM3XPA";
+const SAMPLE_EMAIL = "hana@injeraye.test";
 const SAMPLE_OTPAUTH = "otpauth://totp/injeraye:hana%40injeraye.test?secret=JBSWY3DPEHPK3PXP&issuer=injeraye";
 
 /** The sample answer already chosen, to show a selected choice. */
@@ -265,6 +267,26 @@ export function Catalogue({ language }: { readonly language: Language }) {
             <h3>{t("catalogue.content.sign-in")}</h3>
             <Wordmark product={t("catalogue.wordmark.product")} place={t("catalogue.wordmark.place")} />
             <QrCode value={SAMPLE_OTPAUTH} label={t("catalogue.qr.label")} />
+          </div>
+
+          <div className={cx(styles.group, styles.wide)}>
+            <h3>{t("catalogue.content.navigation")}</h3>
+            <NavigationSample
+              email={SAMPLE_EMAIL}
+              words={{
+                nav: t("catalogue.nav.label"),
+                product: t("catalogue.wordmark.product"),
+                place: t("catalogue.wordmark.place"),
+                home: t("catalogue.nav.home"),
+                requests: t("catalogue.nav.requests"),
+                role: t("catalogue.nav.role"),
+                signedIn: t("catalogue.nav.signed-in"),
+                language: t("catalogue.language.name"),
+                signOut: t("catalogue.nav.sign-out"),
+                emptyTitle: t("catalogue.empty.title"),
+                emptyBody: t("catalogue.empty.body"),
+              }}
+            />
           </div>
 
           <div className={cx(styles.group)}>

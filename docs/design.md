@@ -40,6 +40,7 @@ streets. Type and spacing do the work; there is almost no decoration.
 | `--colour-accent-wash` | A selected row or choice |
 | `--colour-ok`, `--colour-warn`, `--colour-danger` | Done or met; still awaited; went wrong. `--colour-warn-tint` is the ground of a deadline |
 | `--colour-watermark` | The shortlist's watermark: present, never in the way |
+| `--colour-scrim` | Ink at 32%, dimming the page behind a sheet opened over it, such as the office's menu on a phone |
 
 Every pair of words and ground the design uses passes WCAG AA: 4.5:1 for words, 3:1 for the edge of a control.
 `designTokens.test.ts` works the ratios out from `tokens.css`, so a colour that breaks a pair fails the build. A raw
@@ -82,7 +83,7 @@ repository goes beside each file.
   `--shadow-raised`.
 - **Widths:** a phone is 360px (`--width-phone`), a page's content runs to 1216px (`--width-page`), and a paragraph
   stays under about 80 letters a line (`--width-reading`). A card that holds one form, such as staff sign-in, is 480px
-  (`--width-card`).
+  (`--width-card`). The office's navigation down the left is 240px (`--width-rail`).
 - **The square to scan** (a QR code for an authenticator app) is 160px (`--size-qr`), large enough for a phone's
   camera to read from a screen.
 
@@ -95,7 +96,8 @@ with the tokens. They live in `injeraye-frontend/src/ui/`.
 |---|---|
 | `icon` | `Icon`: a small set of line signs. Hidden from screen readers beside words; named when it stands alone |
 | `controls` | `Button` (primary in ink, secondary, quiet; regular or large), `TextField` (one line or several), `PasswordField` (with a Show button inside it), `CodeField` (a code typed into boxes, in two groups), `ChoiceGroup` (answers as large radio cards, in one or two columns), `Segmented` (the stages of a list, with counts), `TextLink`, `LanguageSwitch` |
-| `content` | `Status` and `Badge` (a state in colour, sign and words), `Notice`, `Alert` (what went wrong with a whole form), `Checklist` (what something still needs, ticked off as it is met), `Monogram` (a person's initials), `Steps` (progress), `Surface`, `QrCode`, `Wordmark` |
+| `content` | `Status` and `Badge` (a state in colour, sign and words), `Notice`, `Alert` (what went wrong with a whole form), `Checklist` (what something still needs, ticked off as it is met), `Monogram` (a person's initials; regular, or small beside an email), `Steps` (progress), `Surface`, `QrCode`, `Wordmark`, `EmptyState` (a place with nothing in it yet, and what will fill it) |
+| `navigation` | `SideNav` and `NavLink` (an area's sections down the left, the page open now marked), `AccountMenu` (the person signed in, opening their account's actions), `AccountPanel` (the same laid out in full), `NavSheet` (the navigation as a sheet over the page, on a phone) |
 | `catalogue` | The `/design` page: every token and component, in both languages, with the words of real screens. It answers 404 in production |
 
 A field says what went wrong in words, under the field, tied to it for a screen reader. A choice that has not been
@@ -142,7 +144,29 @@ on the card's two edges as the built `TextField` draws them, and codes are typed
   letter, a number and a sign. IAM counts an Amharic letter as a sign, so a password in Amharic letters alone cannot
   pass; that rule belongs to IAM.
 
-## 8. Where the build differs from the canvas
+## 8. The office shell
+
+Chosen by the owner on 22 December 2026 from two frames drawn on the design canvas (page "INJ-9 office shell:
+proposed"): **A, the rail**, over B, a top bar. The rail holds every section the office will have, in Amharic,
+without cutting a word, and is the shape the Jacaranda direction drew for the applicant list.
+
+- **The rail** runs down the left on the ground colour: the wordmark, then the sections, then the person signed in at
+  its foot. The page open now is a lifted white tab with a violet sign.
+- **A section shows once it exists,** and only to the roles that may use it. Today there is the first page alone; the
+  rest arrive with their screens.
+- **The person is shown by email and role,** because IAM's `/office/me` sends nothing else. Pressed, they open a menu
+  to switch the language or sign out. Signing out ends the session in IAM and returns to sign-in.
+- **On a phone, or any window under 768px,** the rail goes. A bar with a Menu button opens it as a sheet over the
+  dimmed page, with the person and their actions laid out in full at its foot.
+- **Nothing of the office shows to someone signed out.** A browser with no session cookie is sent to sign-in before
+  the page is sent; otherwise only the ground and the wordmark show while the session is renewed and IAM asked who is
+  signed in. A session that has ended returns to sign-in with a notice, then to the page the person was on.
+- **For the keyboard,** a "Skip to the page" link comes first, and shows only when reached.
+
+The owner left the board's open questions to the defaults drawn: no name for staff (IAM has none), the three tokens
+the board named, and the new icons (`home`, `menu`, `close`, `exit`, `up`).
+
+## 9. Where the build differs from the canvas
 
 - **Amharic at normal width.** The canvas narrowed Ethiopic to 92%; that needs the width axis (section 3).
 - **44px at the least.** The office's 36px and 40px controls on the canvas are 44px or more in the build.
@@ -152,10 +176,11 @@ on the card's two edges as the built `TextField` draws them, and codes are typed
 - **Staff sign-in:** the card's padding is 32px (`--space-8`), where the canvas drew 40px, which is not a step. On a
   phone its fields and main button stay 48px tall (the office is used at a desk), where the phone boards drew 54px;
   the code boxes are 54px everywhere.
+- **The office shell:** the main area's padding is 32px by 48px, where the canvas drew 40px by 48px. The person's
+  initial is the first letter of their email, since staff have no name in IAM.
 
-## 9. Next
+## 10. Next
 
 - Cut Noto Sans Ethiopic down to the letters Amharic uses, which would shrink the 194 KB file.
-- Send a person who is not signed in from the office's pages to `/office/sign-in`, with the office's shell (INJ-9).
 - Let a phone that already has Noto Sans Ethiopic use its own copy, through `local()` in `fonts.css`, once checked
   on the cheap Android phones the pilot's jobseekers use.

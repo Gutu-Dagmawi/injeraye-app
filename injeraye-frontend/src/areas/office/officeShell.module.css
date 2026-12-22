@@ -1,0 +1,148 @@
+/* The office: the rail down the left, the page beside it. */
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  font-size: var(--font-size-small);
+}
+
+.rail {
+  flex: 0 0 auto;
+  display: flex;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.phoneBar {
+  display: none;
+}
+
+.page {
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--space-8) var(--space-12);
+  outline: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  max-width: var(--width-page);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-title-1);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-title);
+  letter-spacing: var(--tracking-title);
+}
+
+.lead {
+  margin: 0;
+  color: var(--colour-text-muted);
+  font-size: var(--font-size-label);
+}
+
+/* The first press of Tab finds this before the navigation; it shows only then. */
+.skip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-small);
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-raised);
+  color: var(--colour-accent-text);
+  font-weight: var(--font-weight-medium);
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+/* While the session is checked: the ground and the wordmark only, so the office never flashes for the signed-out. */
+.waiting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-6);
+  background: var(--colour-ground);
+}
+
+.problem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: var(--width-card);
+  margin: 0 auto;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sheetLinks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* A phone, or a narrow window: the rail goes, and a bar with a Menu button opens it as a sheet. */
+@media (max-width: 48rem) {
+  .shell {
+    flex-direction: column;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .phoneBar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--size-control-large);
+    padding: var(--space-1) var(--space-2);
+    background: var(--colour-ground);
+    box-shadow: inset 0 calc(-1 * var(--size-border)) 0 var(--colour-line);
+  }
+
+  .page {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .title {
+    font-size: var(--font-size-title-2);
+  }
+}
+
+@media print {
+  .rail,
+  .phoneBar,
+  .skip {
+    display: none;
+  }
+}
