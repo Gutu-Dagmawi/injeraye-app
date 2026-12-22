@@ -1,8 +1,4 @@
 {
-  "office.title": {
-    "message": "Office",
-    "description": "The heading of the Company's own staff area, where recruiters, the desk and finance work."
-  },
   "office.product": {
     "message": "injeraye",
     "description": "The product's name, in the wordmark at the top of the office's sign-in page."
@@ -18,5 +14,101 @@
   "office.language.name": {
     "message": "English",
     "description": "This language's own name, written in it. The language switch at the top of the office's sign-in page shows the other language's name, so a reader of that language finds it."
+  },
+  "office.home.title": {
+    "message": "Home · injeraye office",
+    "description": "The browser tab's title on the office's first page."
+  },
+  "office.nav": {
+    "message": "Office",
+    "description": "Read by a screen reader as the name of the navigation down the left in the office, the Company's own staff area."
+  },
+  "office.skip": {
+    "message": "Skip to the page",
+    "description": "A link that shows when a keyboard user first presses Tab in the office, the Company's own staff area, to jump past the navigation to the page itself."
+  },
+  "office.home": {
+    "message": "Home",
+    "description": "The first section of the navigation in the office, the Company's own staff area: the first page after signing in."
+  },
+  "office.menu": {
+    "message": "Menu",
+    "description": "Read by a screen reader for the button that opens the navigation on a phone in the office, the Company's own staff area."
+  },
+  "office.close": {
+    "message": "Close",
+    "description": "Read by a screen reader for the button that closes the navigation on a phone in the office, the Company's own staff area."
+  },
+  "office.signed-in-as": {
+    "message": "Signed in as",
+    "description": "Above the person's email in their account menu in the office, the Company's own staff area."
+  },
+  "office.sign-out": {
+    "message": "Sign out",
+    "description": "In the person's account menu in the office, the Company's own staff area: ends their session and returns to the sign-in page."
+  },
+  "office.sign-out.failed.title": {
+    "message": "You are still signed in.",
+    "description": "Shown at the top of an office page when the person pressed Sign out but it did not reach the server, so their session may still be open on this computer."
+  },
+  "office.sign-out.failed.body": {
+    "message": "Signing out did not reach the server. Check your connection, then sign out again before you leave this computer.",
+    "description": "Under the line above. Staff may share a computer at the office, so they must not walk away while still signed in."
+  },
+  "office.checking": {
+    "message": "Checking your sign-in…",
+    "description": "Read by a screen reader while the office checks the person is still signed in, before it shows anything in the office, the Company's own staff area."
+  },
+  "office.unavailable.title": {
+    "message": "The office cannot be reached just now.",
+    "description": "Shown when the office could not check the person's sign-in because the server did not answer in the office, the Company's own staff area."
+  },
+  "office.unavailable.body": {
+    "message": "Check your connection, then try again. If it keeps happening, tell the office's administrator.",
+    "description": "Under the problem above in the office, the Company's own staff area."
+  },
+  "office.retry": {
+    "message": "Try again",
+    "description": "The button under the problem above in the office, the Company's own staff area."
+  },
+  "office.welcome": {
+    "message": "Welcome to the office",
+    "description": "The heading of the office's first page, after signing in."
+  },
+  "office.welcome.lead": {
+    "message": "Requests, candidates and employers come here next.",
+    "description": "Under the heading of the office's first page, while the office has no work in it yet."
+  },
+  "office.empty.title": {
+    "message": "Nothing to do yet",
+    "description": "On the office's first page while the office has no work in it yet."
+  },
+  "office.empty.body": {
+    "message": "This is the office's frame. Each part of the work arrives in it as it is built.",
+    "description": "Under the line above, on the office's first page."
+  },
+  "office.role.administrator": {
+    "message": "Administrator",
+    "description": "A staff role, under the person's email in the office: runs users, permissions, settings, role standards and channels."
+  },
+  "office.role.operations-lead": {
+    "message": "Operations lead",
+    "description": "A staff role, under the person's email in the office: priorities, quality, complaints, licence records and reports."
+  },
+  "office.role.account-manager": {
+    "message": "Account manager",
+    "description": "A staff role, under the person's email in the office: brings on and checks employers, takes their requests."
+  },
+  "office.role.recruiter": {
+    "message": "Recruiter",
+    "description": "A staff role, under the person's email in the office: writes posts, screens, shortlists, books interviews."
+  },
+  "office.role.desk-officer": {
+    "message": "Desk officer",
+    "description": "A staff role, under the person's email in the office: registers jobseekers who come to the desk or send documents."
+  },
+  "office.role.finance-officer": {
+    "message": "Finance officer",
+    "description": "A staff role, under the person's email in the office: deposits, invoices, collections and receipts."
   }
 }

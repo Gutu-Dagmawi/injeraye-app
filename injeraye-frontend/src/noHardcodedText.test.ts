@@ -28,6 +28,7 @@ const NON_TEXT_PROPS = [
   "translate",
   "autoCapitalize",
   "autoCorrect",
+  "placement",
 ];
 
 describe("no screen text in code", () => {

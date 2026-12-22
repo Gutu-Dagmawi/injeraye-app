@@ -40,6 +40,9 @@ is forwarded to the backend (`INJERAYE_API_ORIGIN`, default `http://localhost:80
 - Two features, or two areas, never import each other. Move the shared part down, or compose them one layer up.
 - No import cycles between units. A new top-level folder under `src/` needs its line in `layers.ts`.
 - The areas are `public`, `employer` and `office`, one per entrance.
+- **The session** is `domain/session`: one per tab, its access token in memory only, renewed from IAM's HttpOnly
+  cookie one call at a time (the refresh token is single-use). An office screen takes its token from there; nothing
+  ever writes a token to storage. `src/proxy.ts` sends a browser with no session cookie to `/office/sign-in`.
 - There is no baseline and no exception list. A violation fails with the import line and the fix: restructure.
 
 ## Strict by default
@@ -76,7 +79,7 @@ is forwarded to the backend (`INJERAYE_API_ORIGIN`, default `http://localhost:80
   words and ground passes WCAG AA, and refuses a `var(--name)` that `tokens.css` does not declare.
 - **Build screens from `src/ui`:** `controls` (Button, TextField, PasswordField, CodeField, ChoiceGroup, Segmented,
   TextLink, LanguageSwitch), `content` (Status, Badge, Notice, Alert, Checklist, Monogram, Steps, Surface, QrCode,
-  Wordmark) and `icon`. Join class names with `cx` from `@/ui/classNames`:
+  Wordmark, EmptyState), `navigation` (SideNav, NavLink, AccountMenu, AccountPanel, NavSheet) and `icon`. Join class names with `cx` from `@/ui/classNames`:
   a CSS module's class is `string | undefined` under our compiler settings. `pnpm dev`, then `/design`, shows them
   all; it answers 404 in production.
 - A prop that takes a keyword, not words (`variant`, `size`, `icon`, `tone`), is listed in `noHardcodedText.test.ts`;

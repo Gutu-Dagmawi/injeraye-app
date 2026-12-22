@@ -1,0 +1,267 @@
+/* The rail: paper down the left, the sections, and the person at the foot. */
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: var(--width-rail);
+  min-height: 100%;
+  padding: var(--space-3);
+  background: var(--colour-ground);
+  box-shadow: inset calc(-1 * var(--size-border)) 0 0 var(--colour-line);
+}
+
+.railHead {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-target);
+  padding: 0 var(--space-3);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.railFoot {
+  margin-top: auto;
+}
+
+/* A section: muted at rest; the page open now is a lifted white tab with a violet sign. */
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-small);
+  color: var(--colour-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-title);
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--colour-surface);
+  color: var(--colour-text);
+}
+
+.link:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.current,
+.current:hover {
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-lifted);
+  color: var(--colour-text);
+  font-weight: var(--font-weight-strong);
+}
+
+.current svg {
+  color: var(--colour-accent);
+}
+
+/* The person at the foot, a button that opens their menu. */
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--size-target) + var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--colour-text-muted);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.account[data-hovered],
+.account[data-pressed] {
+  background: var(--colour-surface);
+}
+
+.account[aria-expanded="true"] {
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-lifted);
+}
+
+.account[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+  line-height: var(--line-height-title);
+}
+
+.email {
+  overflow: hidden;
+  color: var(--colour-text);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role,
+.caption {
+  color: var(--colour-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+/* The open menu: a raised white panel above the person. */
+.popover {
+  box-sizing: border-box;
+  width: calc(var(--width-rail) + var(--space-8));
+  max-width: calc(100vw - var(--space-8));
+  padding: var(--space-2);
+  border-radius: var(--radius-large);
+  background: var(--colour-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.menuHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  margin-bottom: var(--space-1);
+  box-shadow: inset 0 calc(-1 * var(--size-border)) 0 var(--colour-line);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  outline: none;
+}
+
+/* An action on the account: in the open menu, or laid out in the phone's sheet. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--colour-text);
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+
+.item svg {
+  color: var(--colour-text-muted);
+}
+
+.item[data-hovered],
+.item[data-focused],
+.item[data-pressed] {
+  background: var(--colour-ground);
+}
+
+.item[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: calc(-1 * var(--focus-offset));
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  box-shadow: inset 0 var(--size-border) 0 var(--colour-line);
+}
+
+.panelWho {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+/* The phone: a Menu button, and the rail as a sheet over the dimmed page. */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-target);
+  height: var(--size-target);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--colour-text);
+  cursor: pointer;
+}
+
+.iconButton[data-hovered],
+.iconButton[data-pressed] {
+  background: var(--colour-surface);
+}
+
+.iconButton[data-focus-visible] {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--colour-scrim);
+}
+
+.sheet {
+  position: fixed;
+  inset: 0 auto 0 0;
+  box-sizing: border-box;
+  width: min(calc(var(--width-rail) + var(--space-12)), calc(100vw - var(--space-12)));
+  background: var(--colour-ground);
+  box-shadow: var(--shadow-raised);
+}
+
+.sheetDialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-3) var(--space-4);
+  outline: none;
+}
+
+.sheetDialog > .panel {
+  margin-top: auto;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-left: var(--space-2);
+}
+
+@media (forced-colors: active) {
+  .current {
+    outline: var(--size-border-strong) solid;
+  }
+}

@@ -40,12 +40,20 @@ const SHAPES = {
       <circle cx="12" cy="12" r="2.8" />
     </>
   ),
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  exit: (
+    <>
+      <path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4" />
+      <path d="M9.5 8l-4 4 4 4M5.5 12H15" />
+    </>
+  ),
   globe: (
     <>
       <circle cx="12" cy="12" r="8.5" />
       <path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z" />
     </>
   ),
+  home: <path d="M4 11l8-6.5 8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" />,
   lock: (
     <>
       <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
@@ -58,6 +66,7 @@ const SHAPES = {
       <path d="M4 7l8 6 8-6" />
     </>
   ),
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   phone: <path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z" />,
   plus: <path d="M12 5v14M5 12h14" />,
   print: (
@@ -73,6 +82,7 @@ const SHAPES = {
     </>
   ),
   sort: <path d="M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3" />,
+  up: <path d="M7 14.5l5-5 5 5" />,
 } satisfies Record<string, ReactElement>;
 
 export type IconName = keyof typeof SHAPES;

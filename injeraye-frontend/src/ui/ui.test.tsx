@@ -1,8 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Alert, Checklist, initials, QrCode, qrPath, Steps } from "@/ui/content";
+import { Alert, Checklist, EmptyState, initials, Monogram, QrCode, qrPath, Steps } from "@/ui/content";
 import { Button, ChoiceGroup, CodeField, normaliseCode, PasswordField, TextField } from "@/ui/controls";
 import { Icon } from "@/ui/icon";
+import { AccountMenu, AccountPanel, NavLink, SideNav } from "@/ui/navigation";
 
 /**
  * The base components keep the promises a screen relies on: every control is named by words a person can see, an
@@ -144,5 +145,58 @@ describe("QrCode", () => {
     const markup = html(<QrCode value={value} label="Square code to scan" />);
     expect(attribute(markup, "svg", "role")).toBe("img");
     expect(attribute(markup, "svg", "aria-label")).toBe("Square code to scan");
+  });
+});
+
+describe("navigation", () => {
+  const noop = () => undefined;
+  const actions = [
+    { id: "language", icon: "globe" as const, label: "አማርኛ", lang: "am", onAction: noop },
+    { id: "sign-out", icon: "exit" as const, label: "Sign out", onAction: noop },
+  ];
+
+  it("names the rail, and marks the page open now for a screen reader as well as the eye", () => {
+    const markup = html(
+      <SideNav label="Office" header="injeraye office" footer="Hana">
+        <NavLink href="/office" icon="home" current>
+          Home
+        </NavLink>
+        <NavLink href="/office/requests" icon="home" current={false}>
+          Requests
+        </NavLink>
+      </SideNav>,
+    );
+    expect(attribute(markup, "nav", "aria-label")).toBe("Office");
+    expect(markup).toMatch(/<a(?=[^>]*aria-current="page")[^>]*href="\/office"/);
+    expect(markup).not.toMatch(/<a(?=[^>]*aria-current)[^>]*href="\/office\/requests"/);
+  });
+
+  it("shows the person by email and their first role, on a button that opens their menu", () => {
+    const markup = html(
+      <AccountMenu email="hana@injeraye.test" roles={["Administrator", "Recruiter"]} actions={actions} signedInLabel="Signed in as" />,
+    );
+    expect(markup).toContain("hana@injeraye.test");
+    expect(markup).toContain("Administrator");
+    expect(markup).not.toContain("Recruiter");
+    expect(attribute(markup, "button", "aria-haspopup")).toBe("true");
+  });
+
+  it("lays every action out as a button in the phone's sheet, a language's name marked in that language", () => {
+    const markup = html(<AccountPanel email="hana@injeraye.test" roles={["Administrator", "Recruiter"]} actions={actions} />);
+    expect(markup.match(/<button/g)).toHaveLength(2);
+    expect(markup).toContain('<span lang="am">አማርኛ</span>');
+    expect(markup).toContain("Recruiter");
+  });
+});
+
+describe("Monogram and EmptyState", () => {
+  it("hides the initials, which the words beside them already say", () => {
+    expect(attribute(html(<Monogram name="hana@injeraye.test" size="small" />), "span", "aria-hidden")).toBe("true");
+  });
+
+  it("says what will fill an empty place, its sign hidden", () => {
+    const markup = html(<EmptyState icon="home" title="Nothing to do yet">Each part arrives as it is built.</EmptyState>);
+    expect(markup).toContain("Nothing to do yet");
+    expect(attribute(markup, "svg", "aria-hidden")).toBe("true");
   });
 });

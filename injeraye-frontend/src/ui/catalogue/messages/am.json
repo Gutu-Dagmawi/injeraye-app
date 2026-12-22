@@ -374,5 +374,41 @@
   "catalogue.language.name": {
     "message": "አማርኛ",
     "source": "ba118bf7"
+  },
+  "catalogue.content.navigation": {
+    "message": "ማውጫና ባዶ ቦታዎች",
+    "source": "ffdfaccb"
+  },
+  "catalogue.nav.label": {
+    "message": "ቢሮ",
+    "source": "9e380d99"
+  },
+  "catalogue.nav.home": {
+    "message": "መነሻ",
+    "source": "3a786953"
+  },
+  "catalogue.nav.requests": {
+    "message": "ጥያቄዎች",
+    "source": "ada27592"
+  },
+  "catalogue.nav.role": {
+    "message": "አስተዳዳሪ",
+    "source": "e7d3e769"
+  },
+  "catalogue.nav.signed-in": {
+    "message": "የገቡበት መለያ",
+    "source": "abc50e33"
+  },
+  "catalogue.nav.sign-out": {
+    "message": "ይውጡ",
+    "source": "48f0d3d3"
+  },
+  "catalogue.empty.title": {
+    "message": "ገና የሚሠራ ነገር የለም",
+    "source": "b9c4344d"
+  },
+  "catalogue.empty.body": {
+    "message": "እያንዳንዱ የሥራ ክፍል ሲሠራ እዚህ ይገባል።",
+    "source": "e854bfa3"
   }
 }

@@ -1,8 +1,4 @@
 {
-  "office.title": {
-    "message": "ቢሮ",
-    "source": "9e380d99"
-  },
   "office.product": {
     "message": "እንጀራዬ",
     "source": "05013468"
@@ -18,5 +14,101 @@
   "office.language.name": {
     "message": "አማርኛ",
     "source": "ba118bf7"
+  },
+  "office.home.title": {
+    "message": "መነሻ · እንጀራዬ ቢሮ",
+    "source": "aeaddb26"
+  },
+  "office.nav": {
+    "message": "ቢሮ",
+    "source": "9e380d99"
+  },
+  "office.skip": {
+    "message": "ወደ ገጹ ይለፉ",
+    "source": "c1da0f15"
+  },
+  "office.home": {
+    "message": "መነሻ",
+    "source": "3a786953"
+  },
+  "office.menu": {
+    "message": "ማውጫ",
+    "source": "99af6606"
+  },
+  "office.close": {
+    "message": "ዝጋ",
+    "source": "7d9eb7ac"
+  },
+  "office.signed-in-as": {
+    "message": "የገቡበት መለያ",
+    "source": "abc50e33"
+  },
+  "office.sign-out": {
+    "message": "ይውጡ",
+    "source": "48f0d3d3"
+  },
+  "office.sign-out.failed.title": {
+    "message": "አሁንም እንደገቡ ነዎት።",
+    "source": "7695e78e"
+  },
+  "office.sign-out.failed.body": {
+    "message": "መውጣቱ አገልጋዩ ጋር አልደረሰም። ግንኙነትዎን ያረጋግጡና ይህን ኮምፒውተር ከመተውዎ በፊት እንደገና ይውጡ።",
+    "source": "203b303a"
+  },
+  "office.checking": {
+    "message": "መግባትዎ እየተረጋገጠ ነው…",
+    "source": "d677c4c2"
+  },
+  "office.unavailable.title": {
+    "message": "ቢሮው አሁን ሊደረስበት አልቻለም።",
+    "source": "8ea4d45d"
+  },
+  "office.unavailable.body": {
+    "message": "ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ። ከቀጠለ ለቢሮው አስተዳዳሪ ይንገሩ።",
+    "source": "a742c065"
+  },
+  "office.retry": {
+    "message": "እንደገና ይሞክሩ",
+    "source": "d8b8392e"
+  },
+  "office.welcome": {
+    "message": "እንኳን ወደ ቢሮው በደህና መጡ",
+    "source": "2b66f074"
+  },
+  "office.welcome.lead": {
+    "message": "ጥያቄዎች፣ እጩዎችና ቀጣሪዎች ቀጥሎ እዚህ ይመጣሉ።",
+    "source": "9992d5e8"
+  },
+  "office.empty.title": {
+    "message": "ገና የሚሠራ ነገር የለም",
+    "source": "b9c4344d"
+  },
+  "office.empty.body": {
+    "message": "ይህ የቢሮው መዋቅር ነው። እያንዳንዱ የሥራ ክፍል ሲሠራ እዚህ ይገባል።",
+    "source": "da1bf27d"
+  },
+  "office.role.administrator": {
+    "message": "አስተዳዳሪ",
+    "source": "e7d3e769"
+  },
+  "office.role.operations-lead": {
+    "message": "የሥራ ክንውን መሪ",
+    "source": "83b2543a"
+  },
+  "office.role.account-manager": {
+    "message": "የደንበኛ አስተዳዳሪ",
+    "source": "85c0ca88"
+  },
+  "office.role.recruiter": {
+    "message": "መልማይ",
+    "source": "b25031e2"
+  },
+  "office.role.desk-officer": {
+    "message": "የዴስክ ኃላፊ",
+    "source": "832bb16a"
+  },
+  "office.role.finance-officer": {
+    "message": "የፋይናንስ ኃላፊ",
+    "source": "f2fc7ee2"
   }
 }

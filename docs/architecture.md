@@ -235,7 +235,11 @@ sequenceDiagram
 - **Employer users** belong to their organization, which is a business in IAM. They are invited by phone or email.
   (Planned with Shortlist.)
 - **The session.** The refresh token lives in an httpOnly cookie that page scripts cannot read. The access token is
-  kept in the page's memory only, never in browser storage.
+  kept in the page's memory only, never in browser storage (`domain/session`). A page renews it from the cookie when
+  it opens, and only once at a time, because IAM's refresh token is single-use.
+- **The office's door.** A request for an office page without the session cookie is sent to `/office/sign-in` by the
+  frontend's proxy (`src/proxy.ts`), with the page to return to. This is a quick first check only: the office shell
+  then renews the session and asks `/api/office/me` who is signed in, and every API request is checked on the server.
 - **The server decides.** The organization a request acts for comes from the signed-in session, never from the request.
   Permission checks in the browser only shape the screen.
 - **Employers are kept apart in the database.** Each employer organization's rows carry its id, and PostgreSQL's

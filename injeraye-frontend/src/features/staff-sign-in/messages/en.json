@@ -59,6 +59,10 @@
     "message": "Your app is set up. Sign in again, with a code from the app.",
     "description": "A notice on the sign-in page when the authenticator app was set up and the recovery codes shown, but finishing the sign-in failed, so the person signs in once more."
   },
+  "sign-in.ended": {
+    "message": "Your session ended, so you were signed out. Sign in again to go back to where you were.",
+    "description": "A notice on the staff sign-in page when a person's session ended while they were in the office, and the office sent them here. After signing in they return to the page they were on."
+  },
   "sign-in.expired.title": {
     "message": "Signing in took too long.",
     "description": "Shown on the sign-in page when a sign-in in progress ran out of time, such as when the code step was left open."
