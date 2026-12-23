@@ -168,7 +168,40 @@ without cutting a word, and is the shape the Jacaranda direction drew for the ap
 The owner left the board's open questions to the defaults drawn: no name for staff (IAM has none), the three tokens
 the board named, and the new icons (`home`, `menu`, `close`, `exit`, `up`).
 
-## 9. Where the build differs from the canvas
+## 9. Employers in the office
+
+Chosen by the owner on 23 December 2026 from two options drawn on the design canvas (page "INJ-20 employers:
+proposed"): **A, a list, then each employer's own page**, over B, the list and the employer side by side. The pilot has
+a handful of founding partners, verified over days, so each employer gets the whole page.
+
+- **The list** shows each employer with its location, its sites, what it still needs before its first post, and its
+  state: being verified, or ready for posts. A `Segmented` control filters by state, and a search field finds one by
+  name.
+- **Recording an employer** is a page of its own: the legal name as on the trade licence, the location, the TIN and at
+  least one site. A field says what is wrong under it, such as a TIN that is not 10 digits. Recording starts nothing
+  outside the office: no post, no account, no message. The employer's people get their accounts later, in Shortlist.
+- **The employer's page** puts the posting rule first, on the warn tint while posts are not yet allowed, as a
+  `Checklist` of what is met and what is not. Below it, in two columns: the service agreement and the sites, then the
+  trade licence and the TIN.
+- **The posting rule (BR-07):** the trade licence and the TIN checked, at least one site visited and found suitable,
+  and the service agreement signed. A site not yet visited says that it gets no post until it is.
+- **Every check, visit and signature is a fact written once,** shown with its date and the person who recorded it.
+  "Correct this" adds a new record beside it; the page shows the latest.
+- **A site visit** is recorded in a dialog: the date, what was found (suitable or not, as two large choices) and an
+  optional note for recruiters. On a phone, at the site, the same form is a page of its own.
+
+The owner left the board's open questions to the defaults drawn:
+
+- **The licence** is its number and expiry date, checked by eye against the original. No scan is kept yet. Its expiry
+  is shown, not enforced.
+- **One name,** as recorded. A site is a name only, as usm's branch holds it.
+- **The agreement** is recorded as signed on paper, with its date and the terms version. Fees, the signatory and
+  signing in Shortlist arrive with the agreement record.
+- **Dates** follow the person's calendar (NF-05). Until that setting is built, Amharic shows the Ethiopian calendar
+  and English the Gregorian.
+- **New icons:** search, pin, back, chevron, document, signature, visit and clock. No new token.
+
+## 10. Where the build differs from the canvas
 
 - **Amharic at normal width.** The canvas narrowed Ethiopic to 92%; that needs the width axis (section 3).
 - **44px at the least.** The office's 36px and 40px controls on the canvas are 44px or more in the build.
@@ -181,7 +214,7 @@ the board named, and the new icons (`home`, `menu`, `close`, `exit`, `up`).
 - **The office shell:** the main area's padding is 32px by 48px, where the canvas drew 40px by 48px. The person's
   initial is the first letter of their email, since staff have no name in IAM.
 
-## 10. Next
+## 11. Next
 
 - Cut Noto Sans Ethiopic down to the letters Amharic uses, which would shrink the 194 KB file.
 - Let a phone that already has Noto Sans Ethiopic use its own copy, through `local()` in `fonts.css`, once checked
