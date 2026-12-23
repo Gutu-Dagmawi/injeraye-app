@@ -10,7 +10,7 @@ import java.util.Set;
  * @param roles the staff roles they hold, by name
  * @param permissions what they may do here, by name
  */
-public record Caller(long accountId, String email, Set<String> roles, Set<String> permissions) {
+public record Caller(long accountId, String email, Set<String> roles, Set<String> permissions) implements Actor {
 
     public Caller {
         roles = Set.copyOf(roles);

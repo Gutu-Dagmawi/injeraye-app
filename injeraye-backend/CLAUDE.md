@@ -30,6 +30,9 @@ Everything is under `org.trivium.injeraye`. Each top-level package is a Spring M
   an `Automation`: `trail.record(VERB).by(actor).on(type, id).commit()`. A read of personal details adds `asRead()`
   and ends with `commitOrRefuse()`. A record carries ids and codes only, never a personal detail. Verbs are a module's
   own enum implementing `AuditAction`. `config` answers the ledger's questions (`AuditConfig`).
+- **Row security:** an employer's rows carry its id, and PostgreSQL shows them only to a thread bound to it or to the
+  root. An office request runs on the root (`StaffTenants`); an unbound thread reads nothing. A test binds the root
+  (`TenantContext.runAsRoot`) before its transaction opens.
 - **Errors:** JSON:API documents through `trivium-api`; IAM's routes keep IAM's format.
 - **Permissions:** every route checks one with `@PreAuthorize`; a new permission is declared in `config` and asked
   about first.

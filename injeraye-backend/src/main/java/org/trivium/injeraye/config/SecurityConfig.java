@@ -13,10 +13,13 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.trivium.jsonapi.JsonApiDocument;
 import org.trivium.jsonapi.JsonApiResponse;
 import org.trivium.property.IamProperties;
 import org.trivium.spi.IamHttpSecurityCustomizer;
+import org.trivium.tenancy.RequestTenants;
+import org.trivium.tenancy.TenantContextFilter;
 import tools.jackson.databind.ObjectMapper;
 
 /**
@@ -29,7 +32,8 @@ import tools.jackson.databind.ObjectMapper;
  *   <li><b>IAM's own routes</b>, under its prefix: sign-in, the second factor, the session cookie, password reset.
  *       IAM's customizer decides which are open, and guards the cookie routes against other sites.
  *   <li><b>Everything else</b>, the entrances: a signed-in person, and each route checks its own permission. A refusal
- *       is a JSON:API error, as every other error is.
+ *       is a JSON:API error, as every other error is. Before the check, the request is bound to the businesses it works
+ *       across ({@link StaffTenants}), which row-level security reads.
  * </ol>
  *
  * <p>Every chain is stateless: the sign-in is a bearer header, which a cross-site form cannot send, so there is no
@@ -39,6 +43,11 @@ import tools.jackson.databind.ObjectMapper;
 @EnableWebSecurity
 @EnableMethodSecurity
 class SecurityConfig {
+
+    @Bean
+    RequestTenants requestTenants() {
+        return new StaffTenants();
+    }
 
     @Bean
     @Order(1)
@@ -74,9 +83,12 @@ class SecurityConfig {
 
     @Bean
     @Order(4)
-    SecurityFilterChain entrancesChain(HttpSecurity http, IamHttpSecurityCustomizer iam, ObjectMapper json)
+    SecurityFilterChain entrancesChain(
+            HttpSecurity http, IamHttpSecurityCustomizer iam, ObjectMapper json, RequestTenants tenants)
             throws Exception {
         iam.customize(http);
+        // After sign-in and before the permission checks: the request's businesses are bound before any route runs.
+        http.addFilterBefore(new TenantContextFilter(tenants, json), AuthorizationFilter.class);
         // After IAM's, so these replace IAM's refusals on this chain alone, which serves none of IAM's routes.
         http.exceptionHandling(refusals -> refusals.authenticationEntryPoint((request, response, refused) -> refuse(
                         json,

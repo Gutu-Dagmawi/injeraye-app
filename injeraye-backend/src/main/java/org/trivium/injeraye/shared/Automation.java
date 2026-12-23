@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
  * @param name a code that names the automation in the activity log, lowercase words joined by hyphens, such as {@code
  *     invoice-on-start-date}; never words a person reads
  */
-public record Automation(String name) {
+public record Automation(String name) implements Actor {
 
     private static final Pattern CODE = Pattern.compile("[a-z0-9]+(-[a-z0-9]+)*");
 

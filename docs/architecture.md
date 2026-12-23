@@ -93,7 +93,7 @@ other module asks the kernel who is calling.
 | `public` | entrance | Routes anyone may call, under `/api/public/**`: open vacancies and the application form. Its package is `publicsite`, because `public` is a word Java keeps for itself | Collect (planned) |
 | `jobseeker` | entrance | A signed-in jobseeker's routes, under `/api/jobseeker/**` | Collect (planned) |
 | `employer` | entrance | An employer user's routes, under `/api/employer/**` | Shortlist (planned) |
-| `employers` | domain | Employers' verification and service agreements, on `trivium-usm`'s businesses and sites | Collect (planned) |
+| `employers` | domain | What makes an employer ready for posts (BR-07): its licence and TIN checked, its sites visited, its agreement signed, each a fact written once. The one posting rule (`PostingRule`). The employer and its sites are `trivium-usm`'s businesses and branches | Collect: the facts and the rule are built; the business, its sites and the office's screens arrive with `trivium-usm` |
 | `requests` | domain | Requests: the brief, the salary, the number of people, deadlines | Collect (planned) |
 | `postings` | domain | Anonymous vacancy posts and the channels they go to; the tracked links come from a marvel | Collect (planned) |
 | `candidates` | domain | Candidate profiles, desk intake, the duplicate check, the ready list. **The only home of personal details**; it keeps consent and scans through marvels it alone calls | Collect (planned) |
@@ -261,7 +261,12 @@ sequenceDiagram
 - **The server decides.** The organization a request acts for comes from the signed-in session, never from the request.
   Permission checks in the browser only shape the screen.
 - **Employers are kept apart in the database.** Each employer organization's rows carry its id, and PostgreSQL's
-  row-level security refuses another organization's rows (`trivium-tenancy`, planned with Shortlist).
+  row-level security refuses another organization's rows (`trivium-tenancy`). A request is bound before any route
+  runs (`StaffTenants` in `config`): staff work across every employer, on the root; anyone else is unbound and reads
+  no employer's rows, until the employer portal binds its users to their own organization (Shortlist).
+- **Who may do what with employers:** account managers and operations leads record employers and verify them
+  (`EMPLOYERS_RECORD`, `EMPLOYERS_VERIFY`); recruiters and administrators see them (`EMPLOYERS_READ`). Verifying is
+  marked sensitive, because it is what lets posts begin.
 
 ## 10. The HTTP surface
 

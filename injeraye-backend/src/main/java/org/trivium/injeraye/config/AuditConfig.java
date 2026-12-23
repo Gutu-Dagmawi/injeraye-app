@@ -15,8 +15,8 @@ import org.trivium.injeraye.shared.Callers;
  *   <li><b>Who acted</b> ({@link LedgerActors}): a person by their checked {@code Caller}, an automation by its {@code
  *       Automation} (decision 0010).
  *   <li><b>Who is reading</b> ({@link LedgerReaders}). No route reads the log yet.
- *   <li><b>Which business a thread works for</b>: the tenancy kit's {@code Tenancy}, which nothing binds until
- *       employers' rows are kept apart. Until then every record is filed in no business.
+ *   <li><b>Which business a thread works for</b>: the tenancy kit's {@code Tenancy}. An office request runs on the root
+ *       ({@link StaffTenants}), so a record is filed in the business its step names ({@code forCompany}), or in none.
  *   <li><b>Its migrations</b> run as the database's owner and grant the application's role only reading and adding
  *       ({@code trivium.audit.migration.*}).
  *   <li><b>Scheduling is on</b>, for the job that seals the records every ten minutes.

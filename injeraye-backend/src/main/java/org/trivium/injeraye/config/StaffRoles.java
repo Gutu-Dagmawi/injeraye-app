@@ -9,7 +9,7 @@ import org.trivium.spi.RoleDefinitionProvider;
 
 /**
  * The Company's staff roles, declared to IAM as platform roles: held across the whole service and in no employer's
- * business. Every one opens the office today; what each may do beyond that arrives with the module that needs it.
+ * business. Every one opens the office; what each may do beyond that arrives with the module that needs it.
  * Employers' own roles are business roles, declared when the employer portal opens.
  */
 final class StaffRoles implements RoleDefinitionProvider {
@@ -20,10 +20,28 @@ final class StaffRoles implements RoleDefinitionProvider {
                 .map(role -> RoleDefinition.builder()
                         .name(role.name())
                         .description(describe(role))
-                        .permissionNames(Set.of(Permissions.OFFICE_ACCESS))
+                        .permissionNames(permissionsOf(role))
                         .platform(true)
                         .build())
                 .collect(Collectors.toUnmodifiableSet());
+    }
+
+    /**
+     * What a role may do. Every role opens the office. Account managers and operations leads record employers and what
+     * makes them ready for posts; recruiters and administrators see them. An administrator who also verifies holds the
+     * account manager's role as well.
+     */
+    static Set<String> permissionsOf(StaffRole role) {
+        return switch (role) {
+            case ACCOUNT_MANAGER, OPERATIONS_LEAD ->
+                Set.of(
+                        Permissions.OFFICE_ACCESS,
+                        Permissions.EMPLOYERS_READ,
+                        Permissions.EMPLOYERS_RECORD,
+                        Permissions.EMPLOYERS_VERIFY);
+            case RECRUITER, ADMINISTRATOR -> Set.of(Permissions.OFFICE_ACCESS, Permissions.EMPLOYERS_READ);
+            case DESK_OFFICER, FINANCE_OFFICER -> Set.of(Permissions.OFFICE_ACCESS);
+        };
     }
 
     /** A role's words in IAM's own records; a person reads the catalogs' words instead. */

@@ -10,10 +10,30 @@ final class StaffPermissions implements PermissionCatalogProvider {
 
     @Override
     public Set<PermissionDefinition> getPermissionDefinitions() {
-        return Set.of(PermissionDefinition.builder()
-                .name(Permissions.OFFICE_ACCESS)
-                .group("office")
-                .risk(PermissionRisk.ROUTINE)
-                .build());
+        return Set.of(
+                PermissionDefinition.builder()
+                        .name(Permissions.OFFICE_ACCESS)
+                        .group("office")
+                        .risk(PermissionRisk.ROUTINE)
+                        .build(),
+                PermissionDefinition.builder()
+                        .name(Permissions.EMPLOYERS_READ)
+                        .group("employers")
+                        .requires(Set.of(Permissions.OFFICE_ACCESS))
+                        .risk(PermissionRisk.ROUTINE)
+                        .build(),
+                PermissionDefinition.builder()
+                        .name(Permissions.EMPLOYERS_RECORD)
+                        .group("employers")
+                        .requires(Set.of(Permissions.EMPLOYERS_READ))
+                        .risk(PermissionRisk.ROUTINE)
+                        .build(),
+                // Sensitive: what it records is what lets an employer's vacancies be posted (BR-07).
+                PermissionDefinition.builder()
+                        .name(Permissions.EMPLOYERS_VERIFY)
+                        .group("employers")
+                        .requires(Set.of(Permissions.EMPLOYERS_READ))
+                        .risk(PermissionRisk.SENSITIVE)
+                        .build());
     }
 }
